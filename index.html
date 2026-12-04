@@ -195,6 +195,8 @@
       .inside-group li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}
       .inside-group li svg{flex:none;width:20px;height:20px;margin-top:5px}
     
+      .shot-img.locked{position:relative;display:block}
+      .lock-badge{position:absolute;inset:auto 12px 12px 12px;background:rgba(67,39,18,.88);color:#fff;border-radius:999px;padding:6px 12px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:14px;text-align:center}
       /* ===== motion & polish ===== */
       html{scroll-behavior:smooth}
       #scrollbar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--mustard));z-index:100;transition:width .1s linear}
@@ -790,11 +792,11 @@
                 <div class="shot-d">خمس خطوات مرسومة للطفل، وخانة علامة لكل خطوة — ودي العينة المجانية</div>
               </figcaption>
             </button>
-            <button class="shot" type="button" data-full="assets/lunchbox.webp" data-cap="أفكار لانش بوكس — 30 فكرة مصرية اقتصادية من الباقة">
-              <span class="shot-img"><img src="assets/lunchbox.webp" alt="صفحة أفكار اللانش بوكس من داخل الباقة" width="1241" height="1754" loading="lazy" /></span>
+            <button class="shot" type="button" data-full="assets/lunchbox-locked.webp" data-cap="أفكار اللانش بوكس — بقية الصفحة في الباقة الكاملة">
+              <span class="shot-img locked"><img src="assets/lunchbox-locked.webp" alt="صفحة أفكار اللانش بوكس — مقفولة، الأفكار في الباقة" width="1241" height="1754" loading="lazy" /><span class="lock-badge">🔒 الأفكار في الباقة</span></span>
               <figcaption>
                 <div class="shot-t">أفكار اللانش بوكس</div>
-                <div class="shot-d">30 فكرة مصرية اقتصادية، كل فكرة بمكوناتها — وهتتجهز من بالليل ولا الصبح</div>
+                <div class="shot-d">أفكار جاهزة بمكوناتها — بتوصلك بعد الطلب على واتساب</div>
               </figcaption>
             </button>
           </div>
