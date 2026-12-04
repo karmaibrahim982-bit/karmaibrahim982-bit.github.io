@@ -194,7 +194,53 @@
       .inside-group ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
       .inside-group li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}
       .inside-group li svg{flex:none;width:20px;height:20px;margin-top:5px}
-    </style>
+    
+      /* ===== motion & polish ===== */
+      html{scroll-behavior:smooth}
+      #scrollbar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--mustard));z-index:100;transition:width .1s linear}
+      header.scrolled{box-shadow:0 6px 24px rgba(67,39,18,.10)}
+      @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      @keyframes floaty2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+      @keyframes popin{0%{opacity:0;transform:scale(.6) translateY(10px)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+      @keyframes riseup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+      @keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(220%) skewX(-20deg)}}
+      @keyframes spinslow{to{transform:rotate(360deg)}}
+      .hero-art .arch{animation:floaty 6s ease-in-out infinite}
+      .hero-art .bubble{animation:popin .7s .9s both, floaty2 5s 1.6s ease-in-out infinite}
+      .hero h1,.hero .lead,.hero .hero-note,.hero .hero-cta,.hero .tag{animation:riseup .8s both}
+      .hero h1{animation-delay:.1s}.hero .lead{animation-delay:.25s}.hero .hero-ctas{animation-delay:.4s}.hero .hero-note{animation-delay:.55s}
+      .deco{position:absolute;pointer-events:none;z-index:0;opacity:.85}
+      .deco.d1{top:12%;right:4%;width:34px;animation:floaty 5s ease-in-out infinite}
+      .deco.d2{top:62%;left:3%;width:26px;animation:floaty2 6s .5s ease-in-out infinite}
+      .deco.d3{top:30%;left:8%;width:20px;animation:floaty 7s 1s ease-in-out infinite}
+      .deco.d4{bottom:10%;right:10%;width:28px;animation:spinslow 18s linear infinite}
+      .hero{position:relative}
+      @media (max-width:700px){.deco.d3,.deco.d2{display:none}}
+      .btn-primary{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+      .btn-primary:hover{transform:translateY(-2px) scale(1.03)}
+      .btn-primary::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.6s 1.5s infinite}
+      .btn-wa{transition:transform .2s}.btn-wa:hover{transform:translateY(-2px) scale(1.03)}
+      .lcard,.el,.faq details,.pay-steps li,.num{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+      .lcard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(67,39,18,.16)}
+      .el:hover,.num:hover{transform:translateY(-4px)}
+      .pcover .pc-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+      .lcard:hover .pc-art{transform:scale(1.07) rotate(-2deg)}
+      .lcard .l-cover{transition:transform .5s}.lcard:hover .l-cover{transform:scale(1.03)}
+      .l-badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-inline-end:6px;animation:pulse 1.6s infinite}
+      @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+      .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+      .js .rv.in{opacity:1;transform:none}
+      .js .rv-l{opacity:0;transform:translateX(-30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+      .js .rv-l.in{opacity:1;transform:none}
+      .js .rv-r{opacity:0;transform:translateX(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+      .js .rv-r.in{opacity:1;transform:none}
+      .sticky-cta,.stickybar{transition:transform .3s}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .hero-art .arch,.hero-art .bubble,.deco,.btn-primary::after,.l-badge.live::before,.hero h1,.hero .lead,.hero .hero-ctas,.hero .hero-note{animation:none!important}
+        .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none;transition:none}
+      }
+</style>
   </head>
   <body>
     <style>
@@ -1153,6 +1199,48 @@ var NANI = {
   if (dl) dl.addEventListener("click", function(){ track("Lead", {content_name: "free_sample"}); });
   var cp = document.getElementById("copy-number");
   if (cp) cp.addEventListener("click", function(){ track("InitiateCheckout", {value: 199, currency: "EGP"}); });
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // reveal targets
+  var sel=".sec-head,section h2,.lead,.pain-card,.el,.lcard,.preview-card,.shot,.step,.pay-steps li,.faq details,.order-card,.sample-box,.cmp,.why-item,.ver-card,.how li,.pointer,.card";
+  var seen=new Set(), els=[];
+  document.querySelectorAll("main section:not(.hero) *, section:not(.hero) *").forEach(function(){});
+  document.querySelectorAll("section:not(.hero)").forEach(function(sec){
+    sec.querySelectorAll(sel).forEach(function(el,i){
+      if(seen.has(el)||el.closest("header"))return; seen.add(el);
+      el.classList.add("rv"); el.style.setProperty("--d",(Math.min(i%4,3)*0.08)+"s"); els.push(el);
+    });
+  });
+  if(reduce||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add("in")})},1200);
+  }
+  // scroll progress + header shadow
+  var bar=document.createElement("div");bar.id="scrollbar";document.body.appendChild(bar);
+  var hd=document.querySelector("header");
+  function onS(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;bar.style.width=(m>0?Math.min(100,scrollY/m*100):0)+"%";if(hd)hd.classList.toggle("scrolled",scrollY>10);}
+  addEventListener("scroll",onS,{passive:true});onS();
+  // floating decorations in hero
+  var hero=document.querySelector(".hero");
+  if(hero&&!reduce){
+    var svg={
+      d1:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.7-9C.7 8.9 2.4 5 5.9 5c2 0 3.4 1.1 4.1 2.3h4C14.7 6.1 16.1 5 18.1 5c3.5 0 5.2 3.9 3.6 7-2.2 4.3-9.7 9-9.7 9Z" fill="#E79FB0"/></svg>',
+      d2:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#E3A72F"/></svg>',
+      d3:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#7A8450" stroke-width="3"/></svg>',
+      d4:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#C96F4A"/></svg>'};
+    Object.keys(svg).forEach(function(k){var d=document.createElement("div");d.className="deco "+k;d.innerHTML=svg[k];d.setAttribute("aria-hidden","true");hero.appendChild(d);});
+  }
+  // parallax tilt on hero art
+  var art=document.querySelector(".hero-art .arch");
+  if(art&&!reduce&&matchMedia("(pointer:fine)").matches){
+    document.addEventListener("mousemove",function(e){var x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*6;art.style.transform="translate("+x+"px,"+y+"px)";});
+  }
 })();
 </script>
 </body>
