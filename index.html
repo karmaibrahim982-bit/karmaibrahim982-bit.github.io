@@ -250,6 +250,10 @@
       .lcard .l-price{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:30px;color:var(--terra);line-height:1}
       .lcard .l-price small{font-size:16px;color:var(--choc);font-weight:700}
       .lcard .l-soon-note{color:var(--muted);font-size:15px}
+      .lcard .l-cover{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
+      .lcard .l-badge.bundle{background:var(--olive);color:#FFF7EA}
+      .lcard .l-was{color:var(--muted);text-decoration:line-through;font-size:15px}
+      .lcard-bundle{border:2px solid var(--olive)}
 
       /* ---------- versions ---------- */
       .versions-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -606,14 +610,12 @@
           <div class="sec-head">
             <span class="tag">تشكيلة ناني</span>
             <h2>باقات ناني</h2>
-            <p>كل باقة نظام جاهز لجزء من يومك — مكتوب ومتقسم، مش بلانر فاضي تستنّي تملّيه. الأولى وصلت ومتاحة دلوقتي، والباقي في الطريق.</p>
+            <p>كل باقة نظام جاهز لجزء من حياتك — مكتوب ومتقسم، مش بلانر فاضي تستنّي تملّيه. خمس باقات متاحة دلوقتي، وكمان باقة كاملة بخصم.</p>
           </div>
           <div class="lineup-grid">
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <span class="l-ic" style="background:color-mix(in srgb, var(--olive) 18%, transparent)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="7" width="24" height="34" rx="4" stroke="#7A8450" stroke-width="3"/><path d="M19 7v34" stroke="#7A8450" stroke-width="2.4"/><path d="m23 24 3.4 3.4L34 20" stroke="#C96F4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+              <img class="l-cover" src="assets/cover.webp" alt="غلاف باقة المذاكرة مش خناقة" width="600" height="800" loading="lazy" />
               <h3>المذاكرة مش خناقة</h3>
               <div class="l-sub">باقة الأسبوع المدرسي</div>
               <p class="l-desc">أسبوع المدرسة كله مترتّب برّه دماغك: بلانر مذاكرة وواجبات، روتين صبح، أفكار لانش بوكس، وخطط مراجعة وامتحانات — وبنسختي ابتدائي وإعدادي/ثانوي في نفس الباقة.</p>
@@ -624,32 +626,67 @@
               </div>
             </div>
             <div class="lcard">
-              <span class="l-badge soon">قريبًا</span>
-              <span class="l-ic" style="background:color-mix(in srgb, var(--mustard) 22%, transparent)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 22h28l-2.4 14.2a4 4 0 0 1-4 3.3H16.4a4 4 0 0 1-4-3.3L10 22Z" stroke="#7A8450" stroke-width="3"/><path d="M7 22h34" stroke="#6B4226" stroke-width="3" stroke-linecap="round"/><path d="M19 15c0-2.4 2-2.4 2-4.8M27 15c0-2.4 2-2.4 2-4.8" stroke="#E3A72F" stroke-width="3" stroke-linecap="round"/></svg>
-              </span>
-              <h3>30 فكرة غدا وعشا</h3>
-              <div class="l-sub">«هنطبخ إيه النهاردة؟» اتحسمت</div>
-              <p class="l-desc">شهر كامل من الأكلات البيتية المصرية الاقتصادية، مكتوب ومتوزّع على 4 أسابيع: 18 غدا + 12 عشا خفيف بمكونات من السوق العادي وحركة توفير في كل أكلة — وبواقي امبارح بتتحوّل لأكلة النهاردة.</p>
-              <div class="l-meta">٣٠ فكرة — ١٢ صفحة + قائمة مشتريات شهرية</div>
+              <span class="l-badge live">متاحة الآن</span>
+              <img class="l-cover" src="assets/cover-exams.webp" alt="غلاف باقة الامتحانات مش كابوس" width="600" height="800" loading="lazy" />
+              <h3>الامتحانات مش كابوس</h3>
+              <div class="l-sub">خطة الامتحانات خطوة بخطوة</div>
+              <p class="l-desc">تقويم امتحانات، خطة مراجعة أسبوعين، متابع دروس، ورقة «غلطاتي»، مراجعة متباعدة، خطة الأسبوع الأخير وليلة الامتحان — وأكل وشنطة ومكافآت.</p>
+              <div class="l-meta">٢٧ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
               <div class="l-foot">
-                <span class="l-soon-note">قريبًا — تابعي الصفحة عشان توصلك أول ما تنزل</span>
+                <span class="l-price">149 <small>جنيه</small></span>
+                <a class="btn btn-primary" data-wa="order-exams" href="#" target="_blank" rel="noopener">اطلبيها</a>
               </div>
             </div>
             <div class="lcard">
-              <span class="l-badge soon">قريبًا</span>
-              <span class="l-ic" style="background:color-mix(in srgb, var(--terra) 16%, transparent)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 22 24 9l16 13" stroke="#6B4226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 20v19h22V20" stroke="#7A8450" stroke-width="3" stroke-linejoin="round"/><path d="M24 33.5s-5.2-3.2-5.2-6.4c0-1.8 1.4-3 2.9-3 1 0 1.9.6 2.3 1.3.4-.7 1.3-1.3 2.3-1.3 1.5 0 2.9 1.2 2.9 3 0 3.2-5.2 6.4-5.2 6.4Z" fill="#C96F4A" transform="translate(0,-1.5)"/></svg>
-              </span>
-              <h3>البيت مش مشروع تخرّج</h3>
-              <div class="l-sub">خطة تنضيف البيت</div>
-              <p class="l-desc">نظام تنضيف واقعي لبيت عادي: ١٠ دقائق صبح و١٠ بالليل، مهمة تقيلة واحدة في اليوم، تنضيف عميق بالتدوير من غير يوم مرعب — وقوائم غرفة غرفة، ومنظفات من البيت، وخطة إنقاذ ٣٠ دقيقة للزيارات المفاجئة.</p>
-              <div class="l-meta">٢٤ صفحة — نظام يومي وأسبوعي وشهري</div>
+              <span class="l-badge live">متاحة الآن</span>
+              <img class="l-cover" src="assets/cover-ramadan.webp" alt="غلاف باقة رمضان مرتب" width="600" height="800" loading="lazy" />
+              <h3>رمضان مرتب</h3>
+              <div class="l-sub">البيت والأكل والعبادة والعيد</div>
+              <p class="l-desc">روتين اليوم الرمضاني، قوائم مؤونة ومشتريات، ٣٠ فكرة للطبق الرئيسي وسحور وحلويات، ميزانية رمضان، متابع عبادة للأسرة ونجوم للأطفال، وتجهيزات العيد.</p>
+              <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
               <div class="l-foot">
-                <span class="l-soon-note">قريبًا — تابعي الصفحة عشان توصلك أول ما تنزل</span>
+                <span class="l-price">149 <small>جنيه</small></span>
+                <a class="btn btn-primary" data-wa="order-ramadan" href="#" target="_blank" rel="noopener">اطلبيها</a>
+              </div>
+            </div>
+            <div class="lcard">
+              <span class="l-badge live">متاحة الآن</span>
+              <img class="l-cover" src="assets/cover-budget.webp" alt="غلاف باقة فلوس البيت مش بتكفي" width="600" height="800" loading="lazy" />
+              <h3>فلوس البيت مش بتكفي؟</h3>
+              <div class="l-sub">ميزانية البيت الشهرية</div>
+              <p class="l-desc">دخل ومصاريف ثابتة ومتغيرة، ميزانية الشهر في صفحة، متابع يومي ومراجعة أسبوعية، بقالة، جمعية وأقساط، مصاريف الدراسة، صندوق طوارئ وخطة «لو الشهر ضاق».</p>
+              <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <div class="l-foot">
+                <span class="l-price">129 <small>جنيه</small></span>
+                <a class="btn btn-primary" data-wa="order-budget" href="#" target="_blank" rel="noopener">اطلبيها</a>
+              </div>
+            </div>
+            <div class="lcard">
+              <span class="l-badge live">متاحة الآن</span>
+              <img class="l-cover" src="assets/cover-vacation.webp" alt="غلاف باقة الإجازة مش فوضى" width="600" height="800" loading="lazy" />
+              <h3>الإجازة مش فوضى</h3>
+              <div class="l-sub">إجازة منظّمة وممتعة من غير زهق</div>
+              <p class="l-desc">روتين الإجازة، جدول أسبوعي، ٣٠ نشاط، ٦ تجارب علمية آمنة، اتفاق الشاشات، تحدي قراءة، مسؤوليات ومكافآت، وأسبوع العودة للمدرسة.</p>
+              <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <div class="l-foot">
+                <span class="l-price">129 <small>جنيه</small></span>
+                <a class="btn btn-primary" data-wa="order-vacation" href="#" target="_blank" rel="noopener">اطلبيها</a>
+              </div>
+            </div>
+            <div class="lcard lcard-bundle">
+              <span class="l-badge bundle">وفّري مع الباقة الكاملة</span>
+              <img class="l-cover" src="assets/cover-bundle.webp" alt="الباقات الخمس مع بعض" width="600" height="800" loading="lazy" />
+              <h3>الباقة الكاملة</h3>
+              <div class="l-sub">الخمس باقات في طلب واحد</div>
+              <p class="l-desc">المذاكرة + الامتحانات + رمضان + فلوس البيت + الإجازة. تبدأي بالأنسب لك دلوقتي وتفضلي مجهزة طول السنة.</p>
+              <div class="l-meta">١٢٥ صفحة تقريبًا — خمس ملفات PDF</div>
+              <div class="l-foot">
+                <span class="l-price">499 <small>جنيه</small></span><span class="l-was">بدل 755</span>
+                <a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اطلبيها</a>
               </div>
             </div>
           </div>
+          <p class="launch-note">الدفع والاستلام بنفس الخطوات: حوّلي سعر الباقة عبر InstaPay أو Vodafone Cash، وابعتي الإثبات على واتساب، ويوصلك لينك الملف في نفس اليوم. <a href="#order">تفاصيل الدفع</a></p>
         </div>
       </section>
 
@@ -846,7 +883,7 @@
             </details>
             <details class="faq-item">
               <summary>هستلم الباقة إزاي؟<span class="plus" aria-hidden="true">+</span></summary>
-              <div class="faq-a">الباقة منتج رقمي: حوّلي 199 جنيه عبر InstaPay أو Vodafone Cash على 01282030002، وابعتي صورة إثبات التحويل على واتساب (أو في رسائل صفحة ناني على فيسبوك) — وبعد ما نتأكد من التحويل يوصلك لينك ملف الـPDF الكامل (فيه نسخة الطباعة ونسخة الموبايل) على نفس المحادثة في نفس اليوم، من غير شحن.</div>
+              <div class="faq-a">الباقة منتج رقمي: حوّلي سعر الباقة عبر InstaPay أو Vodafone Cash على 01282030002، وابعتي صورة إثبات التحويل على واتساب (أو في رسائل صفحة ناني على فيسبوك) — وبعد ما نتأكد من التحويل يوصلك لينك ملف الـPDF الكامل (فيه نسخة الطباعة ونسخة الموبايل) على نفس المحادثة في نفس اليوم، من غير شحن.</div>
             </details>
           </div>
         </div>
@@ -1048,7 +1085,12 @@ var NANI = {
   function wa(text){ return "https://wa.me/" + NANI.whatsapp + "?text=" + encodeURIComponent(text); }
   var msgs = {
     order: "أهلًا ناني 👋 عايزة أطلب باقة «المذاكرة مش خناقة» (١٩٩ جنيه).",
-    proof: "أهلًا ناني 👋 حوّلت ١٩٩ جنيه لباقة «المذاكرة مش خناقة» وده إثبات التحويل:"
+    "order-exams": "أهلًا ناني 👋 عايزة أطلب باقة «الامتحانات مش كابوس» (١٤٩ جنيه).",
+    "order-ramadan": "أهلًا ناني 👋 عايزة أطلب باقة «رمضان مرتب» (١٤٩ جنيه).",
+    "order-budget": "أهلًا ناني 👋 عايزة أطلب باقة «فلوس البيت مش بتكفي؟» (١٢٩ جنيه).",
+    "order-vacation": "أهلًا ناني 👋 عايزة أطلب باقة «الإجازة مش فوضى» (١٢٩ جنيه).",
+    "order-bundle": "أهلًا ناني 👋 عايزة أطلب الباقة الكاملة (٤٩٩ جنيه).",
+    proof: "أهلًا ناني 👋 حوّلت المبلغ لباقة (اكتبي اسم الباقة) وده إثبات التحويل:"
   };
   document.querySelectorAll("[data-wa]").forEach(function(a){
     a.setAttribute("href", wa(msgs[a.getAttribute("data-wa")] || msgs.order));
