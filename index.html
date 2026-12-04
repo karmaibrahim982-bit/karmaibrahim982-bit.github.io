@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="ناني | NANI — أنظمة جاهزة لحياة الأم والبيت. أول باقة: «المذاكرة مش خناقة» — باقة الأسبوع المدرسي. ناني.. نرتبها سوا." />
     <link rel="icon" href="data:," />
     <title>ناني | NANI — نرتبها سوا</title>
@@ -28,25 +28,6 @@
         --line:#E7D5B8;
         --card-shadow:0 10px 30px rgba(67,39,18,.10);
         --radius:20px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --cream:#221305;
-          --paper:#2C1A09;
-          --cream-deep:#3A2410;
-          --choc:#F3E3CB;
-          --brown:#E8B98A;
-          --ink:#F1E4CE;
-          --muted:#C9AB84;
-          --olive:#A9B478;
-          --olive-deep:#BEC98F;
-          --terra:#E08E63;
-          --mustard:#EFB84A;
-          --pink:#E79FB0;
-          --blush:#4A2C17;
-          --line:#4A3016;
-          --card-shadow:0 10px 30px rgba(0,0,0,.45);
-        }
       }
       html{scroll-behavior:smooth}
       body{
@@ -75,8 +56,6 @@
         font-weight:700;font-size:14px;
         padding:6px 14px;border-radius:999px;margin-bottom:14px;
       }
-      @media (prefers-color-scheme: dark){ .tag{color:var(--mustard)} }
-
       /* ---------- wordmark ---------- */
       .wm{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
       .wm-ar{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--choc);font-size:34px;line-height:.95}
@@ -141,16 +120,12 @@
         padding:10px 16px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;
         color:var(--brown);font-size:17px;box-shadow:var(--card-shadow);
       }
-      @media (prefers-color-scheme: dark){ .hero-art .bubble{color:var(--mustard)} }
-
       /* ---------- numbers ---------- */
-      .numbers{background:var(--choc);padding:40px 0}
-      @media (prefers-color-scheme: dark){ .numbers{background:#170C02} }
+      .numbers{background:color-mix(in srgb, var(--mustard) 16%, var(--cream));border-block:1px solid var(--line);padding:40px 0}
       .numbers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
       @media (max-width:760px){ .numbers-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-      .num .n{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(34px,5vw,48px);color:var(--mustard);line-height:1.1}
-      .num .t{color:#F7E8CF;font-size:16px}
-      @media (prefers-color-scheme: dark){ .num .t{color:#E9D6B4} }
+      .num .n{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(34px,5vw,48px);color:var(--terra);line-height:1.1}
+      .num .t{color:var(--ink);font-size:16px}
 
       /* ---------- identity elements ---------- */
       .elements{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
@@ -199,7 +174,6 @@
       }
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
       .chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:500;color:var(--brown)}
-      @media (prefers-color-scheme: dark){ .chip{color:var(--ink)} }
       .inside{display:grid;gap:20px;margin-top:8px}
       .inside-group h3{font-size:20px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px}
       .inside-group h3 .swatch{width:14px;height:14px;border-radius:5px;flex:none}
@@ -273,7 +247,6 @@
         font-size:16px;
       }
       .rhythm .r b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--brown);display:block;font-size:17.5px}
-      @media (prefers-color-scheme: dark){ .rhythm .r b{color:var(--mustard)} }
 
       /* ---------- why ---------- */
       .why-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:44px;align-items:center}
@@ -337,13 +310,12 @@
       .copy-btn{min-height:40px;padding:4px 16px;font-size:15px}
 
       /* ---------- final cta / footer ---------- */
-      .final{background:var(--choc);color:#F7E8CF;padding:64px 0}
-      @media (prefers-color-scheme: dark){ .final{background:#170C02} }
+      .final{background:color-mix(in srgb, var(--mustard) 26%, var(--cream));color:var(--ink);padding:64px 0}
       .final-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center}
       @media (max-width:760px){ .final-grid{grid-template-columns:minmax(0,1fr);text-align:center} }
       .final img{max-height:300px;width:auto;height:auto;aspect-ratio:326/545;margin-inline:auto}
-      .final h2{color:#FAF3E7;font-size:clamp(30px,5vw,44px);margin-bottom:10px}
-      .final p{color:#EBD9B8;margin-bottom:24px;font-size:18px}
+      .final h2{color:var(--choc);font-size:clamp(30px,5vw,44px);margin-bottom:10px}
+      .final p{color:var(--ink);margin-bottom:24px;font-size:18px}
       .final .btn-primary{box-shadow:none}
       footer{padding:36px 0 44px;border-top:1px solid var(--line)}
       .footer-in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
