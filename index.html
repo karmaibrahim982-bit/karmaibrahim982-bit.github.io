@@ -143,7 +143,8 @@
       /* ---------- identity elements ---------- */
       .elements{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
       @media (max-width:860px){ .elements{grid-template-columns:repeat(2,minmax(0,1fr))} }
-      @media (max-width:420px){ .elements{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+      @media (max-width:860px){ .elements .el:last-child:nth-child(odd){grid-column:1 / -1} }
+      img[src$="hero.webp"],img[src$="heart.webp"],img[src$="pain.webp"]{mix-blend-mode:multiply}
       .el{
         background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
         padding:20px 14px;text-align:center;
@@ -250,6 +251,12 @@
       .lcard .l-price{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:30px;color:var(--terra);line-height:1}
       .lcard .l-price small{font-size:16px;color:var(--choc);font-weight:700}
       .lcard .l-soon-note{color:var(--muted);font-size:15px}
+      .pcover{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line);margin-bottom:16px;background:var(--pbg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 14px 0;overflow:hidden;text-align:center}
+      .pcover .pc-top{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:13px;color:#fff;background:var(--pac);border-radius:999px;padding:2px 14px;line-height:1.6}
+      .pcover .pc-art{width:78%;height:auto;aspect-ratio:590/640;object-fit:contain;margin-top:2px}
+      .pcover .pc-t{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(26px,8.4vw,34px);line-height:1.2;color:var(--choc);margin:0 6px}
+      .pcover .pc-s{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:15px;color:var(--pac);margin:2px 0 10px}
+      .pcover .pc-b{width:calc(100% + 28px);background:var(--pac);color:#fff;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:14px;padding:7px 0}
       .lcard .l-cover{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
       .lcard .l-badge.bundle{background:var(--olive);color:#FFF7EA}
       .lcard .l-was{color:var(--muted);text-decoration:line-through;font-size:15px}
@@ -627,7 +634,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-exams.webp" alt="غلاف باقة الامتحانات مش كابوس" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#F7DDCE;--pac:#C96F4A" role="img" aria-label="غلاف باقة الامتحانات مش كابوس"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-exams.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">الامتحانات مش كابوس</div><div class="pc-s">خطة الامتحانات خطوة بخطوة</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>الامتحانات مش كابوس</h3>
               <div class="l-sub">خطة الامتحانات خطوة بخطوة</div>
               <p class="l-desc">تقويم امتحانات، خطة مراجعة أسبوعين، متابع دروس، ورقة «غلطاتي»، مراجعة متباعدة، خطة الأسبوع الأخير وليلة الامتحان — وأكل وشنطة ومكافآت.</p>
@@ -639,7 +646,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-ramadan.webp" alt="غلاف باقة رمضان مرتب" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#F3E6CF;--pac:#7A8450" role="img" aria-label="غلاف باقة رمضان مرتب"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-ramadan.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">رمضان مرتب</div><div class="pc-s">البيت والأكل والعبادة والعيد</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>رمضان مرتب</h3>
               <div class="l-sub">البيت والأكل والعبادة والعيد</div>
               <p class="l-desc">روتين اليوم الرمضاني، قوائم مؤونة ومشتريات، ٣٠ فكرة للطبق الرئيسي وسحور وحلويات، ميزانية رمضان، متابع عبادة للأسرة ونجوم للأطفال، وتجهيزات العيد.</p>
@@ -651,7 +658,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-budget.webp" alt="غلاف باقة فلوس البيت مش بتكفي" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#F9E8BE;--pac:#B7791F" role="img" aria-label="غلاف باقة فلوس البيت مش بتكفي؟"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-budget.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">فلوس البيت مش بتكفي؟</div><div class="pc-s">ميزانية البيت الشهرية</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>فلوس البيت مش بتكفي؟</h3>
               <div class="l-sub">ميزانية البيت الشهرية</div>
               <p class="l-desc">دخل ومصاريف ثابتة ومتغيرة، ميزانية الشهر في صفحة، متابع يومي ومراجعة أسبوعية، بقالة، جمعية وأقساط، مصاريف الدراسة، صندوق طوارئ وخطة «لو الشهر ضاق».</p>
@@ -663,7 +670,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-vacation.webp" alt="غلاف باقة الإجازة مش فوضى" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#FBE0E6;--pac:#D0587A" role="img" aria-label="غلاف باقة الإجازة مش فوضى"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-vacation.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">الإجازة مش فوضى</div><div class="pc-s">إجازة منظّمة وممتعة من غير زهق</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>الإجازة مش فوضى</h3>
               <div class="l-sub">إجازة منظّمة وممتعة من غير زهق</div>
               <p class="l-desc">روتين الإجازة، جدول أسبوعي، ٣٠ نشاط، ٦ تجارب علمية آمنة، اتفاق الشاشات، تحدي قراءة، مسؤوليات ومكافآت، وأسبوع العودة للمدرسة.</p>
@@ -675,7 +682,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-food.webp" alt="غلاف باقة ٣٠ فكرة غدا وعشا" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#E8ECD6;--pac:#7A8450" role="img" aria-label="غلاف باقة ٣٠ فكرة غدا وعشا"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-food.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">٣٠ فكرة غدا وعشا</div><div class="pc-s">«هنطبخ إيه؟» اتحسمت</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>٣٠ فكرة غدا وعشا</h3>
               <div class="l-sub">«هنطبخ إيه؟» اتحسمت لشهر كامل</div>
               <p class="l-desc">١٨ غدا و١٢ عشا من الأكل البيتي الاقتصادي، خطة ٤ أسابيع، قوائم مشتريات أسبوعية، تحويل البواقي، دليل الفريزر ومتابع ميزانية الأكل.</p>
@@ -687,7 +694,7 @@
             </div>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
-              <img class="l-cover" src="assets/cover-clean.webp" alt="غلاف باقة البيت مش مشروع تخرّج" width="600" height="800" loading="lazy" />
+              <div class="pcover" style="--pbg:#F6DDD0;--pac:#C96F4A" role="img" aria-label="غلاف باقة البيت مش مشروع تخرّج"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-clean.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">البيت مش مشروع تخرّج</div><div class="pc-s">بيت نضيف من غير ما تقعي</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
               <h3>البيت مش مشروع تخرّج</h3>
               <div class="l-sub">بيت نضيف من غير ما تقعي</div>
               <p class="l-desc">روتين صبح ومساء ١٠ دقايق، مهمة تقيلة كل يوم، تنضيف عميق على ٤ أسابيع، قوايم الغرف، جدول الغسيل، منظفات بيتي بتنبيه أمان، وإنقاذ الضيوف في ٣٠ دقيقة.</p>
@@ -918,9 +925,9 @@
         <div class="wrap">
           <div class="order-card">
             <div>
-              <span class="tag">الباقة الأولى — الطلب مفتوح</span>
+              <span class="tag">الطلب مفتوح — كل الباقات</span>
               <h2>«المذاكرة مش خناقة» — باقة الأسبوع المدرسي</h2>
-              <p class="sub">أسبوع مدرسة كامل مترتب برّه دماغك، في ملف واحد.</p>
+              <p class="sub">أسبوع مدرسة كامل مترتب برّه دماغك، في ملف واحد. <a href="#lineup">عايزة باقة تانية؟ شوفي كل الباقات</a>.</p>
               <div class="price-row">
                 <span class="price">199</span>
                 <span class="price-unit">جنيه</span>
@@ -937,7 +944,7 @@
                   <span class="pn">١</span>
                   <div>
                     <b>ابعتي لنا على واتساب</b> واكتبي اسم الباقة اللي عايزاها.
-                    <div class="wa-row"><a class="btn btn-wa copy-btn" data-wa="order" href="#" target="_blank" rel="noopener">اطلبي على واتساب</a></div>
+                    <div class="wa-row"><a class="btn btn-wa copy-btn" data-wa="order-any" href="#" target="_blank" rel="noopener">اطلبي على واتساب</a></div>
                   </div>
                 </li>
                 <li>
@@ -1106,14 +1113,15 @@ var NANI = {
 (function(){
   function wa(text){ return "https://wa.me/" + NANI.whatsapp + "?text=" + encodeURIComponent(text); }
   var msgs = {
-    order: "أهلًا ناني 👋 عايزة أطلب باقة «المذاكرة مش خناقة» (١٩٩ جنيه).",
-    "order-exams": "أهلًا ناني 👋 عايزة أطلب باقة «الامتحانات مش كابوس» (١٩٩ جنيه).",
-    "order-ramadan": "أهلًا ناني 👋 عايزة أطلب باقة «رمضان مرتب» (١٩٩ جنيه).",
-    "order-budget": "أهلًا ناني 👋 عايزة أطلب باقة «فلوس البيت مش بتكفي؟» (١٩٩ جنيه).",
-    "order-vacation": "أهلًا ناني 👋 عايزة أطلب باقة «الإجازة مش فوضى» (١٩٩ جنيه).",
-    "order-food": "أهلًا ناني 👋 عايزة أطلب باقة «٣٠ فكرة غدا وعشا» (١٩٩ جنيه).",
-    "order-clean": "أهلًا ناني 👋 عايزة أطلب باقة «البيت مش مشروع تخرّج» (١٩٩ جنيه).",
-    "order-bundle": "أهلًا ناني 👋 عايزة أطلب الباقة الكاملة — السبع باقات (٤٤٩ جنيه).",
+    order: "أهلًا ناني 👋 عايزة أطلب باقة «المذاكرة مش خناقة» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-exams": "أهلًا ناني 👋 عايزة أطلب باقة «الامتحانات مش كابوس» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-ramadan": "أهلًا ناني 👋 عايزة أطلب باقة «رمضان مرتب» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-budget": "أهلًا ناني 👋 عايزة أطلب باقة «فلوس البيت مش بتكفي؟» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-vacation": "أهلًا ناني 👋 عايزة أطلب باقة «الإجازة مش فوضى» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-food": "أهلًا ناني 👋 عايزة أطلب باقة «٣٠ فكرة غدا وعشا» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-clean": "أهلًا ناني 👋 عايزة أطلب باقة «البيت مش مشروع تخرّج» (١٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-bundle": "أهلًا ناني 👋 عايزة أطلب الباقة الكاملة — السبع باقات (٤٤٩ جنيه).\nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
+    "order-any": "أهلًا ناني 👋 عايزة أطلب باقة من باقات ناني، اسمها: \nمن فضلكم ابعتوا لي حساب فودافون كاش للتحويل 🙏",
     proof: "أهلًا ناني 👋 حوّلت المبلغ لباقة (اكتبي اسم الباقة) وده إثبات التحويل:"
   };
   document.querySelectorAll("[data-wa]").forEach(function(a){
