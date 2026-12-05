@@ -207,6 +207,26 @@
       .q-res .q-name{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:26px;color:var(--terra);margin:4px 0}
       .q-res p{color:var(--muted);margin:6px 0 16px}
       .q-res .btn{margin:4px}
+      .phone-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+      .phone-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+      .phone-list li{position:relative;padding-inline-start:30px;font-size:16.5px;color:var(--ink)}
+      .phone-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--olive);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+      .phone-stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+      .phone{position:relative;width:min(270px,70vw);aspect-ratio:390/780;border-radius:38px;background:var(--choc);padding:10px;box-shadow:0 30px 60px rgba(67,39,18,.28),inset 0 0 0 2px #5a3a22;animation:floaty 7s ease-in-out infinite}
+      .phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:16px;background:var(--choc);border-radius:0 0 12px 12px;z-index:3}
+      .phone-screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:var(--cream)}
+      .phone-screen .ps{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+      .phone-screen .ps.on{opacity:1}
+      .phone-dots{display:flex;gap:8px}.phone-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}.phone-dots i.on{background:var(--terra);width:22px;border-radius:99px}
+      .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;max-width:760px;margin-inline:auto}
+      .ba{border-radius:var(--radius);padding:20px 18px;border:1px solid var(--line)}
+      .ba h3{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:22px;margin-bottom:10px}
+      .ba ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+      .ba li{position:relative;padding-inline-start:26px;font-size:16px}
+      .ba-before{background:#FBEDEA}.ba-before h3{color:#B5543A}.ba-before li::before{content:"✕";position:absolute;inset-inline-start:0;color:#B5543A;font-weight:800}
+      .ba-after{background:#EEF1DE}.ba-after h3{color:var(--olive)}.ba-after li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--olive);font-weight:800}
+      .guarantee{background:#EEF1DE;border:1.5px dashed var(--olive);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15.5px;color:var(--choc)}
+      @media (max-width:760px){.phone-wrap{grid-template-columns:1fr}.phone-stage{order:-1}.ba-grid{grid-template-columns:1fr}}
       /* ===== motion & polish ===== */
       html{scroll-behavior:smooth}
       #scrollbar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--mustard));z-index:100;transition:width .1s linear}
@@ -670,12 +690,72 @@
       </section>
 
       <!-- ======= LINEUP ======= -->
+      <!-- ======= PHONE ======= -->
+      <section id="phone">
+        <div class="wrap phone-wrap">
+          <div class="phone-copy">
+            <span class="tag">على موبايلك</span>
+            <h2>بتفتحيها من لينك، من غير تحميل</h2>
+            <p class="lead">مع كل باقة بتوصلك نسخة تفاعلية بتتفتح في متصفح الموبايل زي أي تطبيق: علامات صح، يوم جديد بضغطة، وكل اللي بتكتبيه بيتحفظ على جهازك.</p>
+            <ul class="phone-list">
+              <li>لينك واحد على واتساب — مفيش تحميل ولا مساحة على الموبايل</li>
+              <li>ضيفيه على شاشة موبايلك وافتحيه بضغطة</li>
+              <li>الدفع مرة واحدة، من غير اشتراك ولا تجديد</li>
+              <li>وليكي كمان نسخة PDF تتطبع لو بتحبي الورق</li>
+            </ul>
+          </div>
+          <div class="phone-stage">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <img class="ps on" src="assets/app-home.webp" alt="الشاشة الرئيسية في تطبيق ناني" width="390" height="780" loading="lazy" />
+                <img class="ps" src="assets/app-routine.webp" alt="شاشة روتيني في تطبيق ناني" width="390" height="780" loading="lazy" />
+                <img class="ps" src="assets/app-brain.webp" alt="شاشة دماغي في تطبيق ناني" width="390" height="780" loading="lazy" />
+              </div>
+            </div>
+            <div class="phone-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= BEFORE / AFTER ======= -->
+      <section id="beforeafter">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tag">الفرق</span>
+            <h2>قبل ناني وبعدها</h2>
+          </div>
+          <div class="ba-grid">
+            <div class="ba ba-before">
+              <h3>قبل</h3>
+              <ul>
+                <li>كل التفاصيل في دماغك لوحدها</li>
+                <li>«هنطبخ إيه؟» كل يوم الساعة ٢</li>
+                <li>الصبح جري وصريخ</li>
+                <li>آخر الشهر ومش عارفة الفلوس راحت فين</li>
+                <li>البيت بيتنضف لما يبقى مش ينفع</li>
+              </ul>
+            </div>
+            <div class="ba ba-after">
+              <h3>بعد</h3>
+              <ul>
+                <li>كله مكتوب برّه دماغك</li>
+                <li>الأسبوع متخطط من بدري</li>
+                <li>صبح مترتب ببطاقات وخطوات</li>
+                <li>ميزانية واضحة وبتتابع</li>
+                <li>١٠ دقايق في اليوم بتكفي</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="lineup">
         <div class="wrap">
           <div class="sec-head">
             <span class="tag">تشكيلة ناني</span>
             <h2>باقات ناني</h2>
-            <p>كل باقة نظام جاهز لجزء من حياتك — مكتوب ومتقسم، مش بلانر فاضي تستنّي تملّيه. سبع باقات متاحة دلوقتي، وكمان باقة كاملة بخصم.</p>
+            <p>كل باقة نظام جاهز لجزء من حياتك — مكتوب ومتقسم، مش بلانر فاضي تستنّي تملّيه. ادفعي مرة واحدة من غير اشتراك — سبع باقات متاحة دلوقتي، وكمان باقة كاملة بخصم.</p>
           </div>
           <div class="lineup-grid">
             <div class="lcard">
@@ -971,6 +1051,10 @@
           </div>
           <div class="faq-list">
             <details class="faq-item">
+              <summary>لو الباقة معجبتنيش؟<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="faq-a">عندك ضمان ٧ أيام: كلّمينا على واتساب خلال ٧ أيام من الطلب وهنرجّع لك فلوسك. والدفع مرة واحدة من غير اشتراك أو تجديد.</div>
+            </details>
+            <details class="faq-item">
               <summary>عندي طفلين في مرحلتين مختلفتين — أشتري باقتين؟<span class="plus" aria-hidden="true">+</span></summary>
               <div class="faq-a">لأ. النسختان (ابتدائي وإعدادي/ثانوي) موجودين جوه نفس الباقة، وكل طفل بياخد صفحاته. «ملف الطفل» نفسه بيتملي نسخة لكل طفل مرة واحدة.</div>
             </details>
@@ -1033,6 +1117,7 @@
                   <div><b>يوصلك لينك ملف الـPDF كامل</b> + نسخة الموبايل، على نفس المحادثة — في نفس اليوم.</div>
                 </li>
               </ol>
+              <p class="guarantee">🛡️ <b>ضمان ٧ أيام:</b> لو الباقة مش مناسبة لك، كلّمينا على واتساب خلال ٧ أيام من الطلب وهنرجّع لك فلوسك.</p>
               <p class="launch-note">الدفع يدوي دلوقتي — وبوابة الدفع الإلكتروني جاية قريب. ولو عايزة تتأكدي الأول، اطلبي <b>تحدي ٣ أيام المجاني</b> على واتساب وجرّبي النظام بنفسك.</p>
               <p class="launch-note">وبعد الدفع بتوصلك كمان <b>نسخة تفاعلية على موبايلك</b> — روتين ومذاكرة وأكل وتنضيف بعلامات صح بتتحفظ على جهازك.</p>
             </div>
@@ -1292,6 +1377,11 @@ var NANI = {
   }
   show();
 })();
+</script>
+<script>
+(function(){var im=document.querySelectorAll(".phone-screen .ps"),dt=document.querySelectorAll(".phone-dots i"),k=0;
+if(!im.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+setInterval(function(){im[k].classList.remove("on");dt[k].classList.remove("on");k=(k+1)%im.length;im[k].classList.add("on");dt[k].classList.add("on");},3200);})();
 </script>
 </body>
 </html>
