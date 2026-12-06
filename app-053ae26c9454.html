@@ -133,6 +133,36 @@
           .nani-msg{display:flex;flex-direction:column;gap:4px;background:#FFF4E0;border:1.5px dashed var(--mustard);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16.5px;color:var(--choc);line-height:1.7;animation:nmin .5s both}
       .nani-msg .nm-h{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:14px;color:var(--terra)}
       @keyframes nmin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+      /* ===== باقاتي والأدوات */
+      .pk-hub{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .pk-tile{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--choc);min-height:128px}
+      .pk-tile:active{transform:scale(.97)}.pk-tile .e{font-size:30px;line-height:1.2}.pk-tile b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:16.5px;line-height:1.35}.pk-tile small{color:var(--muted);font-size:12.5px;line-height:1.4}
+      .pk-tile:nth-child(7){grid-column:1/-1}
+      .pk-back{background:none;border:none;color:var(--terra);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:16px;padding:4px 0 10px;min-height:40px}
+      .pk-l{display:block;margin:12px 0 5px;font-weight:700;font-size:14.5px;color:var(--brown)}
+      .pk-h{margin:14px 0 2px;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--olive-deep);font-size:16px}
+      .pk-steps{list-style:none;counter-reset:s;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+      .pk-steps li{counter-increment:s;position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px 10px 14px;padding-inline-start:46px;display:flex;flex-direction:column}
+      .pk-steps li::before{content:counter(s);position:absolute;inset-inline-start:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#FFF7EA;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+      .pk-steps b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--choc)}.pk-steps span{color:var(--ink);font-size:14.5px}
+      .pk-p{margin-top:10px;display:flex;flex-direction:column}.pk-p b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--choc);font-size:16px}.pk-p span{font-size:14.5px}.pk-p ul,.pk-col ul{margin:4px 0 0;padding-inline-start:20px}.pk-p li,.pk-col li{margin-bottom:2px}
+      .pk-two{display:grid;gap:10px;margin-top:10px}.pk-col{border-radius:14px;padding:10px 14px;font-size:14.5px}.pk-col h4{margin:0 0 2px;font-family:"Baloo Bhaijaan 2",sans-serif}.pk-col.ok{background:#EEF1DE}.pk-col.ok h4{color:var(--olive-deep)}.pk-col.no{background:#FBEDEA}.pk-col.no h4{color:#B5543A}
+      .pk-circ{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px}
+      .pk-c{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;font-weight:700;font-size:13px;color:var(--muted)}
+      .pk-c input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pk-c.on{background:var(--olive);border-color:var(--olive);color:#fff}
+      .pk-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+      .pk-row{display:flex;gap:6px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+      .pk-cells{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.pk-cell label{display:block;font-size:12px;color:var(--muted);font-weight:700}
+      .pk-cell input[type=text],.pk-cell input[type=date]{padding:7px 9px;font-size:15px;min-height:40px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
+      .pk-cell.chkc{display:flex;align-items:flex-end}.pk-ck{display:flex!important;align-items:center;gap:6px;font-size:13.5px!important;color:var(--ink)!important;min-height:40px}.pk-ck input{width:24px;height:24px;accent-color:var(--terra)}
+      .pk-days{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--olive-deep)}.pk-days.soon{color:var(--terra)}.pk-days.past{color:var(--muted)}
+      .pk-del{background:none;border:none;color:var(--muted);font-size:24px;line-height:1;min-width:36px;min-height:40px}
+      .pk-add{background:var(--cream-deep);border:2px dashed var(--brown);color:var(--brown);border-radius:14px;min-height:46px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:15.5px}
+      .pk-tot{font-size:15px;color:var(--choc);padding:2px 6px}.pk-tot b{color:var(--terra);font-size:17px}
+      .pk-sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pk-sumgrid div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pk-sumgrid span{font-size:12.5px;color:var(--muted)}.pk-sumgrid b{font-size:19px;color:var(--choc)}
+      .pk-res{margin-top:10px;border-radius:14px;padding:12px;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}.pk-res.pos{background:#EEF1DE;color:var(--olive-deep)}.pk-res.neg{background:#FBEDEA;color:#B5543A}
+      @media (max-width:380px){.pk-cells{grid-template-columns:1fr}}
     </style>
   </head>
   <body>
@@ -821,5 +851,6 @@
   if(el&&t){t.textContent=arr[doy%arr.length];el.hidden=false;}
 })();
 </script>
+<script src="app-packs.js"></script>
 </body>
 </html>
