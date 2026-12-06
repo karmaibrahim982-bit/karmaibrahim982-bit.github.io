@@ -227,6 +227,13 @@
       .ba-after{background:#EEF1DE}.ba-after h3{color:var(--olive)}.ba-after li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--olive);font-weight:800}
       .guarantee{background:#EEF1DE;border:1.5px dashed var(--olive);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15.5px;color:var(--choc)}
       @media (max-width:760px){.phone-wrap{grid-template-columns:1fr}.phone-stage{order:-1}.ba-grid{grid-template-columns:1fr}}
+      .pk-inside{margin:0 0 12px;border-top:1px dashed var(--line);padding-top:10px}
+      .pk-inside summary{cursor:pointer;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:15px;color:var(--terra);list-style:none}
+      .pk-inside summary::-webkit-details-marker{display:none}
+      .pk-inside summary::after{content:" ▾";font-size:12px}.inside[open] summary::after{content:" ▴"}
+      .pk-inside ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}
+      .pk-inside li{position:relative;padding-inline-start:20px;font-size:14.5px;color:var(--ink)}
+      .pk-inside li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--olive);font-weight:800}
       /* ===== motion & polish ===== */
       html{scroll-behavior:smooth}
       #scrollbar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--terra),var(--mustard));z-index:100;transition:width .1s linear}
@@ -765,6 +772,7 @@
               <div class="l-sub">باقة الأسبوع المدرسي</div>
               <p class="l-desc">أسبوع المدرسة كله مترتّب برّه دماغك: بلانر مذاكرة وواجبات، روتين صبح، أفكار لانش بوكس، وخطط مراجعة وامتحانات — وبنسختي ابتدائي وإعدادي/ثانوي في نفس الباقة.</p>
               <div class="l-meta">٣٠ صفحة — PDF للطباعة + نسخة موبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>بلانر المذاكرة الأسبوعي</li><li>متابع الواجبات</li><li>ملف الطفل</li><li>روتين الصبح (للطفل وللطالب ولإنتِ)</li><li>Checklist الليلة اللي قبلها</li><li>بلانر اللانش بوكس</li><li>تقويم الامتحانات وخطة المراجعة</li><li>خطة إنقاذ «الأسبوع باظ؟»</li><li>جدول المسؤوليات والمكافآت</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" href="#order">اطلبيها</a>
@@ -777,6 +785,7 @@
               <div class="l-sub">خطة الامتحانات خطوة بخطوة</div>
               <p class="l-desc">تقويم امتحانات، خطة مراجعة أسبوعين، متابع دروس، ورقة «غلطاتي»، مراجعة متباعدة، خطة الأسبوع الأخير وليلة الامتحان — وأكل وشنطة ومكافآت.</p>
               <div class="l-meta">٢٧ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>تقويم الامتحانات</li><li>خطة مراجعة أسبوعين</li><li>متابع الدروس</li><li>ورقة «غلطاتي»</li><li>المراجعة المتباعدة</li><li>خطة الأسبوع الأخير</li><li>ليلة الامتحان</li><li>الأكل والشنطة وقت الامتحانات</li><li>المكافآت</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-exams" href="#" target="_blank" rel="noopener">اطلبيها</a>
@@ -789,6 +798,7 @@
               <div class="l-sub">البيت والأكل والعبادة والعيد</div>
               <p class="l-desc">روتين اليوم الرمضاني، قوائم مؤونة ومشتريات، ٣٠ فكرة للطبق الرئيسي وسحور وحلويات، ميزانية رمضان، متابع عبادة للأسرة ونجوم للأطفال، وتجهيزات العيد.</p>
               <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>روتين اليوم الرمضاني</li><li>قوائم المؤونة والمشتريات</li><li>تخطيط الطبق الرئيسي والسحور والحلويات</li><li>ميزانية رمضان</li><li>متابع العبادة للأسرة</li><li>نجوم الأطفال</li><li>تجهيزات العيد</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-ramadan" href="#" target="_blank" rel="noopener">اطلبيها</a>
@@ -801,6 +811,7 @@
               <div class="l-sub">ميزانية البيت الشهرية</div>
               <p class="l-desc">دخل ومصاريف ثابتة ومتغيرة، ميزانية الشهر في صفحة، متابع يومي ومراجعة أسبوعية، بقالة، جمعية وأقساط، مصاريف الدراسة، صندوق طوارئ وخطة «لو الشهر ضاق».</p>
               <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>الدخل والمصاريف الثابتة</li><li>المصاريف المتغيرة</li><li>ميزانية الشهر في صفحة</li><li>متابع يومي ومراجعة أسبوعية</li><li>ميزانية البقالة</li><li>الجمعية والأقساط</li><li>مصاريف الدراسة</li><li>صندوق الطوارئ</li><li>خطة «لو الشهر ضاق»</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-budget" href="#" target="_blank" rel="noopener">اطلبيها</a>
@@ -813,6 +824,7 @@
               <div class="l-sub">إجازة منظّمة وممتعة من غير زهق</div>
               <p class="l-desc">روتين الإجازة، جدول أسبوعي، ٣٠ نشاط، ٦ تجارب علمية آمنة، اتفاق الشاشات، تحدي قراءة، مسؤوليات ومكافآت، وأسبوع العودة للمدرسة.</p>
               <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>روتين الإجازة</li><li>الجدول الأسبوعي</li><li>قايمة أنشطة</li><li>تجارب علمية آمنة</li><li>اتفاق الشاشات</li><li>تحدي القراءة</li><li>المسؤوليات والمكافآت</li><li>أسبوع العودة للمدرسة</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-vacation" href="#" target="_blank" rel="noopener">اطلبيها</a>
@@ -825,6 +837,7 @@
               <div class="l-sub">«هنطبخ إيه؟» اتحسمت لشهر كامل</div>
               <p class="l-desc">١٨ غدا و١٢ عشا من الأكل البيتي الاقتصادي، خطة ٤ أسابيع، قوائم مشتريات أسبوعية، تحويل البواقي، دليل الفريزر ومتابع ميزانية الأكل.</p>
               <div class="l-meta">٢٤ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>ملف الأكل</li><li>٤ قواعد للمطبخ الهادي</li><li>خطة ٤ أسابيع</li><li>قوائم مشتريات أسبوعية</li><li>وصفات الغدا</li><li>وصفات العشا</li><li>تحويل البواقي</li><li>دليل الفريزر</li><li>متابع ميزانية الأكل</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-food" href="#" target="_blank" rel="noopener">اطلبيها</a>
@@ -837,6 +850,7 @@
               <div class="l-sub">بيت نضيف من غير ما تقعي</div>
               <p class="l-desc">روتين صبح ومساء ١٠ دقايق، مهمة تقيلة كل يوم، تنضيف عميق على ٤ أسابيع، قوايم الغرف، جدول الغسيل، منظفات بيتي بتنبيه أمان، وإنقاذ الضيوف في ٣٠ دقيقة.</p>
               <div class="l-meta">٢٦ صفحة — PDF للطباعة أو للعرض على الموبايل</div>
+              <details class="pk-inside"><summary>إيه جواها؟</summary><ul><li>ملف البيت</li><li>روتين الصبح والمساء</li><li>مهمة تقيلة في اليوم</li><li>تنضيف عميق على ٤ أسابيع</li><li>قوايم الغرف</li><li>جدول الغسيل</li><li>منظفات بيتي بتنبيه أمان</li><li>إنقاذ الضيوف في ٣٠ دقيقة</li><li>توزيع المهام على الأسرة</li><li>تحدي ٣٠ يوم</li></ul></details>
               <div class="l-foot">
                 <span class="l-price">199 <small>جنيه</small></span>
                 <a class="btn btn-primary" data-wa="order-clean" href="#" target="_blank" rel="noopener">اطلبيها</a>
