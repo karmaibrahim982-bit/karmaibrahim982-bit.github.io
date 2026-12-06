@@ -658,6 +658,117 @@
   if(el&&t){t.textContent=arr[doy%arr.length];el.hidden=false;}
 })();
 </script>
+<script>
+/* ====== إضافات ناني: كرت «ابدئي هنا» + كرت «بياناتي» (نسخة احتياطية) ======
+   بتشتغل بعد ما بوابة الكود تفتح الباقات فعليًا (بنلفّ NANI_INIT من غير ما نغيّر تدفق البوابة). */
+(function(){
+  'use strict';
+  var done = false;
+  function btnCss(extra){ return 'display:inline-block;margin-top:12px;padding:11px 18px;border:0;border-radius:12px;background:var(--terra);color:#fff;font-family:inherit;font-weight:700;font-size:15.5px;cursor:pointer;' + (extra || ''); }
+
+  function welcomeCard(){
+    if (document.getElementById('welcome-card')) return;
+    var dismissed = null;
+    try { dismissed = localStorage.getItem('naniWelcomeDismissedV1'); } catch(e){}
+    if (dismissed === '1') return;
+    var home = document.getElementById('view-home') || document.querySelector('main section.view');
+    if (!home) return;
+    var card = document.createElement('div');
+    card.className = 'card'; card.id = 'welcome-card';
+    card.style.border = '2px solid var(--terra)';
+    card.innerHTML =
+      '<h3>🤎 أهلًا بيكي في ناني — ابدئي هنا</h3>' +
+      '<p class="sub">٣ خطوات صغيرة وتبقي ماشية بالنظام من النهاردة:</p>' +
+      '<ol class="pk-steps">' +
+      '<li><b>اختاري باقة الموسم</b><span>اللي محتاجاها دلوقتي فعلًا — مذاكرة؟ أكل؟ تنضيف؟ — وابدئي بيها هي الأول.</span></li>' +
+      '<li><b>جرّبي كرت واحد النهاردة</b><span>كرت واحد بس، مش كل حاجة مرة واحدة.</span></li>' +
+      '<li><b>علّمي أول ✓</b><span>أول علامة هي بداية الإيقاع — وبعدها النظام بيمشي لوحده.</span></li>' +
+      '</ol>' +
+      '<button type="button" id="welcome-hide" style="' + btnCss() + '">تمام، فهمت 🤎</button>';
+    var firstCard = home.querySelector('.card');
+    if (firstCard && firstCard.parentNode === home) home.insertBefore(card, firstCard);
+    else {
+      var body = home.querySelector('.pk-body');
+      if (body) body.insertBefore(card, body.firstChild); else home.appendChild(card);
+    }
+    card.querySelector('#welcome-hide').addEventListener('click', function(){
+      try { localStorage.setItem('naniWelcomeDismissedV1', '1'); } catch(e){}
+      card.remove();
+    });
+  }
+
+  function backupCard(){
+    if (document.getElementById('backup-card')) return;
+    var brain = document.getElementById('view-brain');
+    if (!brain) return;
+    var card = document.createElement('div');
+    card.className = 'card'; card.id = 'backup-card';
+    card.innerHTML =
+      '<h3>💾 بياناتي — نسخة احتياطية</h3>' +
+      '<p class="sub">⚠️ <b>كل اللي بتكتبيه في ناني بيتحفظ على الجهاز ده بس</b> — مش على حساب ولا سيرفر. لو مسحتي بيانات المتصفح أو غيّرتي الموبايل، اللي كتبتيه هيضيع. نزّلي نسخة احتياطية كل فترة واحفظيها عندك، وتقدري تسترجعيها على أي جهاز من هنا.</p>' +
+      '<button type="button" id="nani-export" style="' + btnCss() + '">⬇️ تنزيل نسخة احتياطية</button> ' +
+      '<label for="nani-import" style="' + btnCss('background:var(--cream-deep);color:var(--brown);border:2px dashed var(--brown);') + '">⬆️ استرجاع من نسخة</label>' +
+      '<input type="file" id="nani-import" accept=".json,application/json" style="display:none" />' +
+      '<p class="sub" id="nani-backup-msg" style="margin-top:10px"></p>';
+    brain.appendChild(card);
+    card.querySelector('#nani-export').addEventListener('click', function(){
+      var data = {}, keys = [];
+      for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('nani') === 0) keys.push(k); }
+      keys.sort().forEach(function(k){ try { data[k] = localStorage.getItem(k); } catch(e){} });
+      var payload = { app: 'nani', kind: 'backup', version: 1, exportedAt: new Date().toISOString(), data: data };
+      var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      var a = document.createElement('a');
+      var d = new Date();
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nani-backup-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(e){} }, 4000);
+      card.querySelector('#nani-backup-msg').textContent = 'اتنزّلت النسخة 🤎 احفظي الملف في مكان آمن.';
+    });
+    card.querySelector('#nani-import').addEventListener('change', function(ev){
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var msg = card.querySelector('#nani-backup-msg');
+      var rd = new FileReader();
+      rd.onload = function(){
+        try {
+          var obj = JSON.parse(String(rd.result || ''));
+          if (!obj || obj.app !== 'nani' || !obj.data || typeof obj.data !== 'object') throw new Error('bad file');
+          if (!window.confirm('الاسترجاع هيستبدل البيانات الحالية على الجهاز ده باللي في النسخة. كمّلي؟')) { msg.textContent = 'اتلغى الاسترجاع.'; ev.target.value = ''; return; }
+          Object.keys(obj.data).forEach(function(k){ if (k.indexOf('nani') === 0) { try { localStorage.setItem(k, String(obj.data[k])); } catch(e){} } });
+          msg.textContent = 'اتسترجعت النسخة 🤎 هنحدّث الصفحة…';
+          setTimeout(function(){ location.reload(); }, 800);
+        } catch(e){
+          msg.textContent = 'الملف ده مش نسخة ناني سليمة. اتأكدي إنك اخترتي ملف النسخة الاحتياطية.';
+        }
+        ev.target.value = '';
+      };
+      rd.readAsText(f);
+    });
+  }
+
+  function initExtras(){
+    if (done) return; done = true;
+    /* الإضافات تجميلية — أي خطأ فيها ممنوع يوصل لتدفق البوابة */
+    try { welcomeCard(); } catch(e){}
+    try { backupCard(); } catch(e){}
+  }
+
+  var tries = 0, accessSeenAt = 0;
+  var t = setInterval(function(){
+    tries++;
+    if (typeof window.NANI_INIT === 'function' && !window.NANI_INIT.__extrasWrapped){
+      var orig = window.NANI_INIT;
+      var wrapped = function(){ orig(); initExtras(); };
+      wrapped.__extrasWrapped = true;
+      window.NANI_INIT = wrapped;
+    }
+    if (!accessSeenAt && window.NANI_ACCESS) accessSeenAt = Date.now();
+    if (accessSeenAt && Date.now() - accessSeenAt > 2500) { initExtras(); clearInterval(t); }
+    if (tries > 150) clearInterval(t);
+  }, 200);
+})();
+</script>
 <script src="app-core.js"></script>
 <script src="app-gate.js"></script>
 </body>
