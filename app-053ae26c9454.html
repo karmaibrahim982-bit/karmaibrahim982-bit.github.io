@@ -130,6 +130,9 @@
       nav.bottom button.on{color:var(--terra)}
       nav.bottom button.on .ic{transform:scale(1.12)}
       .hidden{display:none !important}
+          .nani-msg{display:flex;flex-direction:column;gap:4px;background:#FFF4E0;border:1.5px dashed var(--mustard);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16.5px;color:var(--choc);line-height:1.7;animation:nmin .5s both}
+      .nani-msg .nm-h{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:14px;color:var(--terra)}
+      @keyframes nmin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     </style>
   </head>
   <body>
@@ -166,6 +169,7 @@
         <section class="view active" id="view-home">
           <h2 class="greet" id="greet">صباح الخير</h2>
           <p class="dateline" id="dateline"></p>
+          <div class="nani-msg" id="nani-msg" hidden><span class="nm-h">💬 ناني بتقولك</span><span id="nani-msg-t"></span></div>
           <div class="card">
             <h3>🌅 روتين الصبح — مختصر</h3>
             <div class="chk-list" id="today-morning"></div>
@@ -803,5 +807,19 @@
       initTexts(document);
       updateProgress();
     </script>
-  </body>
+  <script>
+(function(){
+  var M={
+   m:["صباح الفل! القهوة الأول وبعدين الدنيا 😄","النهاردة يوم جديد، والكراسة هتلاقيها في مكانها… بإذن الله 😅","خطوة صغيرة الصبح بتوفّر صريخ كبير بعدين ☀️","مش لازم تبقي سوبر ماما. كفاية تبدأي بأول خطوة في الروتين.","الشنطة جاهزة؟ لو آه، إنتي أسطورة. لو لأ، لسه فيه وقت 😉","اشربي كوباية مية قبل ما تبدأي الجري. جسمك هيشكرك.","الصبح الهادي مش حظ، دي تحضير الليلة اللي فاتت 🌿"],
+   a:["لو الغدا لسه مش متحدد، بصّي على الجدول… هو مستنيكي 🍲","استراحة دقيقتين مش رفاهية، دي صيانة 😌","الواجب مش هيتحل لوحده، بس يتحل أسرع لو اتقسّم 📚","لو يومك زحمة، اعملي بس الحاجة الأهم وسيبي الباقي.","مش لازم كل حاجة تتعمل النهاردة. اللي اتعمل كفاية ❤️","فاضل كام ساعة وتخلصي. فوّتي على نفسك الكمال 😄","سلة الغسيل مش هتهرب منك، بس برضه بصي عليها 🧺"],
+   e:["الليلة الشنطة، بكرة الصبح ورد 🎒","لانش بوكس بكرة اتفكّر فيه؟ لو لأ، دلوقتي أحسن وقت 🍱","اكتبي ٣ حاجات بس لبكرة، ودماغك تنام فاضية 🧠","اللي مخلّصتيهوش النهاردة هيستنّاكي بكرة، وده تمام.","نضّفي الرخامة بس، وخلّي الباقي لبكرة. البيت مش مسابقة 😄","اتعشّي من غير ما تفكري في الدنيا… ولو ٥ دقايق.","وقّتي النهاردة كان مزدحم؟ بكرة أخف. ناني معاكي."],
+   n:["كفاية كده النهاردة. اللي عملتيه حلو 🌙","نامي بدري لو تقدري، بكرة يبقى أسهل بكتير.","سيبي الموبايل بعد ما تقفلي التطبيق 😴","النهاردة خلص. بكرة نبدأ سوا 🤍","ريّحي دماغك، هي شايلة كفاية طول اليوم.","تصبحي على خير يا أحلى ناني في البيت 🌟"]
+  };
+  var d=new Date(),h=d.getHours(),k=h<12?"m":h<17?"a":h<22?"e":"n",arr=M[k];
+  var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+  var el=document.getElementById("nani-msg"),t=document.getElementById("nani-msg-t");
+  if(el&&t){t.textContent=arr[doy%arr.length];el.hidden=false;}
+})();
+</script>
+</body>
 </html>
