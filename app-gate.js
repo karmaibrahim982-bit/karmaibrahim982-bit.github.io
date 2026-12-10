@@ -106,10 +106,18 @@
   /* ---------- تطبيق النتيجة: حقن المحتوى + ضبط الوصول ---------- */
   function applyResult(res) {
     window.NANI_ACCESS = res.packs;
+    /* الحفظ وإغلاق البوابة أول حاجة، قبل تنفيذ أي محتوى: نجاح
+       التفعيل لازم يثبت على الجهاز فورًا، وأي خطأ في محتوى باقة
+       أو في بدء التطبيق ممنوع يسيب العميلة قدام شاشة الكود أو
+       يضيّع الكاش فيرجعها للبوابة مع إعادة التحميل. */
+    try {
+      localStorage.setItem(LS_CACHE, JSON.stringify(res));
+    } catch (e) {}
+    hideGate();
     var content = res.content || {};
     Object.keys(content).forEach(function (pack) {
       // تنفيذ ملف محتوى الباقة (بيسجّل نفسه في NANI_PK أو NANI_PK_RAW/DATA)
-      new Function(content[pack])();
+      try { new Function(content[pack])(); } catch (e) {}
     });
     // حقن الأقسام الثابتة (study/food/clean) في <main> قبل ما core يبني العرض
     var R = window.NANI_PK_RAW || {};
@@ -122,12 +130,8 @@
         main.insertBefore(tmp.firstElementChild, brain);
       }
     });
-    try {
-      localStorage.setItem(LS_CACHE, JSON.stringify(res));
-    } catch (e) {}
-    hideGate();
-    if (typeof window.NANI_START === 'function') window.NANI_START();
-    if (typeof window.NANI_INIT === 'function') window.NANI_INIT();
+    if (typeof window.NANI_START === 'function') { try { window.NANI_START(); } catch (e) {} }
+    if (typeof window.NANI_INIT === 'function') { try { window.NANI_INIT(); } catch (e) {} }
   }
 
   /* ---------- شاشة الكود ---------- */
