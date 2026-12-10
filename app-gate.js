@@ -26,19 +26,58 @@
   var LS_CODE = 'naniAccessCodeV1';
   var LS_CACHE = 'naniPackCacheV1';
 
-  /* ---------- بصمة جهاز بسيطة وثابتة ----------
-     مش بصمة أمنية قوية؛ هدفها عدّ الأجهزة (حد 3) ومنع المشاركة العابرة. */
-  function deviceFingerprint() {
-    var k = 'naniDeviceIdV1', id = null;
-    try { id = localStorage.getItem(k); } catch (e) {}
-    if (!id) {
-      id = 'd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      try { localStorage.setItem(k, id); } catch (e) {}
+  /* ---------- بصمة جهاز ثابتة (fp2) ----------
+     مش بصمة أمنية قوية؛ هدفها عدّ الأجهزة (حد 3) ومنع المشاركة العابرة.
+     مهم: البصمة متولّدة من إشارات الجهاز نفسه، مش رقم عشوائي في
+     localStorage — عشان مسح الكاش أو إعادة التحميل على نفس الموبايل
+     ما يسجّلش «جهاز جديد» ويحرق خانة من خانات الكود.
+     أرقام إصدارات المتصفح/النظام بتتشال من الـUA عشان تحديث النظام
+     ما يغيّرش البصمة، وأبعاد الشاشة بتتطبع (الأصغر×الأكبر) عشان
+     تدوير الموبايل ما يغيّرهاش. */
+  function hash53(str, seed) {
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
     }
-    var sig = [navigator.userAgent || '', screen.width + 'x' + screen.height,
-               navigator.language || '', new Date().getTimezoneOffset()].join('|');
-    var h = 0; for (var i = 0; i < sig.length; i++) { h = ((h << 5) - h + sig.charCodeAt(i)) | 0; }
-    return id + '.' + (h >>> 0).toString(36);
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+  }
+  function canvasSig() {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 220; c.height = 40;
+      var x = c.getContext('2d');
+      if (!x) return '';
+      x.textBaseline = 'top';
+      x.font = '16px Arial';
+      x.fillStyle = '#6B4226'; x.fillRect(0, 0, 110, 40);
+      x.fillStyle = '#FAF3E7'; x.fillText('NANI ناني 🤎', 6, 8);
+      x.fillStyle = 'rgba(201,111,74,.7)'; x.beginPath(); x.arc(180, 20, 14, 0, 6.3); x.fill();
+      return c.toDataURL();
+    } catch (e) { return ''; }
+  }
+  function deviceFingerprint() {
+    var ua = (navigator.userAgent || '').replace(/\d+(\.\d+)*/g, '#');
+    var w = Math.min(screen.width || 0, screen.height || 0);
+    var h = Math.max(screen.width || 0, screen.height || 0);
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var sig = [
+      ua,
+      navigator.platform || '',
+      w + 'x' + h,
+      screen.colorDepth || '',
+      window.devicePixelRatio || 1,
+      navigator.language || '',
+      tz,
+      navigator.hardwareConcurrency || '',
+      navigator.maxTouchPoints || 0,
+      canvasSig()
+    ].join('|');
+    return 'fp2-' + hash53(sig, 7) + '-' + hash53(sig, 99);
   }
 
   /* ---------- استدعاء RPC ---------- */
@@ -134,6 +173,7 @@
     btn.disabled = true; btn.textContent = 'بنتأكد…';
     redeem(code).then(function (res) {
       try { localStorage.setItem(LS_CODE, code); } catch (e) {}
+      window.NANI_CODE = code;
       btn.disabled = false; btn.textContent = 'افتحي باقاتي';
       applyResult(res);
     }).catch(function (err) {
@@ -149,15 +189,33 @@
       saved = localStorage.getItem(LS_CODE);
       cache = JSON.parse(localStorage.getItem(LS_CACHE) || 'null');
     } catch (e) {}
-    if (saved) {
+    window.NANI_CODE = saved || null;
+    if (saved && cache && cache.packs) {
+      /* نسخة محفوظة موجودة: افتح فورًا من غير ما تستنى الشبكة،
+         وتأكد في الخلفية. كده إعادة الفتح على نفس الجهاز ما
+         تحرقش خانة ولا تقفل على عميلة دافعة لو السيرفر رد
+         device_limit لأي سبب — الكاش بيكمل والتحقق بيحاول تاني
+         الفتحة الجاية. الكود الملغي فعليًا (invalid_code) بس هو
+         اللي بيقفل ويمسح. */
+      applyResult(cache);
       redeem(saved).then(function (res) {
-        applyResult(res); // نسخة طازة + تأكيد إن الكود لسه active
+        try { localStorage.setItem(LS_CACHE, JSON.stringify(res)); } catch (e) {}
+      }).catch(function (err) {
+        if (err.message === 'invalid_code') {
+          try { localStorage.removeItem(LS_CODE); localStorage.removeItem(LS_CACHE); } catch (e) {}
+          window.NANI_CODE = null;
+          showGate('invalid_code');
+        }
+        /* device_limit / rate_limited / network: كمّل من الكاش بهدوء */
+      });
+    } else if (saved) {
+      redeem(saved).then(function (res) {
+        applyResult(res);
       }).catch(function (err) {
         if (err.message === 'invalid_code' || err.message === 'device_limit') {
           try { localStorage.removeItem(LS_CODE); localStorage.removeItem(LS_CACHE); } catch (e) {}
+          window.NANI_CODE = null;
           showGate(err.message);
-        } else if (cache) {
-          applyResult(cache); // نت واقع/rate limit: اشتغل من المحفوظة مؤقتًا
         } else {
           showGate('network');
         }
