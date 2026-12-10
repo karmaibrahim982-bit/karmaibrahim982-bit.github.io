@@ -225,6 +225,25 @@
     var legacy = {study:['view-study','view-routine','view-home'], food:['view-food'], clean:['view-clean']};
     Object.keys(legacy).forEach(function(k){ if (A.indexOf(k) < 0) legacy[k].forEach(function(id){ var n = document.getElementById(id); if (n) n.remove(); }); });
     [['food','today-lunch'],['clean','today-clean']].forEach(function(x){ if (A.indexOf(x[0]) < 0){ var e = document.getElementById(x[1]); var c = e && e.closest('.card'); if (c) c.remove(); } });
+    if (A.length > 1){
+      /* أكتر من باقة: قسم «باقاتي» يفضل ظاهر (كروته متفلترة بالكود أصلًا في ensureViews)
+         وأزرار الرجوع تفضل، والشريط الرئيسية/روتيني/باقاتي/دماغي زي ما ensureViews بناه.
+         من غير باقة المذاكرة مفيش رئيسية/روتيني، فالشريط يبقى باقاتي/دماغي والبداية من باقاتي. */
+      if (A.indexOf('study') < 0){
+        var navM = document.querySelector('nav.bottom .in');
+        if (navM){
+          navM.innerHTML =
+            '<button type="button" data-nav="packs" class="on"><span class="ic">🧺</span>باقاتي</button>' +
+            '<button type="button" data-nav="brain"><span class="ic">🧠</span>دماغي</button>';
+          navM.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+          navM.querySelectorAll('[data-nav]').forEach(function(btn){
+            btn.addEventListener('click', function(){ go(btn.getAttribute('data-nav')); });
+          });
+        }
+        document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-packs'); });
+      }
+      return;
+    }
     var hubEl = document.getElementById('view-packs'); if (hubEl) hubEl.remove();
     document.querySelectorAll('.pk-back').forEach(function(b){ b.remove(); });
     var items = [];

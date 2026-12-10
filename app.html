@@ -102,6 +102,13 @@
       .tblwrap.small table{min-width:0}
       .tblwrap.small td input[type=text]{border:none;padding:4px 2px;background:transparent;border-radius:6px}
       .tblwrap.small td input[type=text]:focus{outline:2px solid var(--mustard);background:#fff}
+      /* بلانر المذاكرة: خانات المادة لازم تستوعب اسم مادة على الموبايل —
+         الجدول بيتمرر أفقيًا جوه الكارت وعمود اليوم ثابت */
+      .tblwrap:has(#planner-body){overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .tblwrap:has(#planner-body) table{min-width:620px}
+      .tblwrap:has(#planner-body) td input[type=text]{min-width:128px;padding:9px 6px}
+      .tblwrap:has(#planner-body) th:first-child,.tblwrap:has(#planner-body) td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:1}
+      .tblwrap:has(#planner-body) th:first-child{background:var(--cream-deep)}
 
       details.room{border:1.5px solid var(--line);background:var(--paper);border-radius:16px;margin-bottom:10px;overflow:hidden}
       details.room summary{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:17.5px;color:var(--choc);padding:14px 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
@@ -673,6 +680,17 @@
     if (dismissed === '1') return;
     var home = document.getElementById('view-home') || document.querySelector('main section.view');
     if (!home) return;
+    var PACK_META = [
+      ['study','📚 المذاكرة'],['food','🍲 الأكل'],['clean','🧹 التنضيف'],
+      ['exams','📝 الامتحانات'],['ramadan','🌙 رمضان'],['budget','💰 الميزانية'],['vacation','🏖️ الإجازة']
+    ];
+    var owned = PACK_META.filter(function(p){
+      var A = window.NANI_ACCESS;
+      return !A || A === 'all' || A.indexOf(p[0]) > -1;
+    });
+    var packBtns = owned.map(function(p){
+      return '<button type="button" data-welcome-go="' + p[0] + '" style="padding:10px 16px;border:2px solid var(--terra);border-radius:999px;background:#fff;color:var(--choc);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px">' + p[1] + '</button>';
+    }).join('');
     var card = document.createElement('div');
     card.className = 'card'; card.id = 'welcome-card';
     card.style.border = '2px solid var(--terra)';
@@ -680,7 +698,8 @@
       '<h3>🤎 أهلًا بيكي في ناني — ابدئي هنا</h3>' +
       '<p class="sub">٣ خطوات صغيرة وتبقي ماشية بالنظام من النهاردة:</p>' +
       '<ol class="pk-steps">' +
-      '<li><b>اختاري باقة الموسم</b><span>اللي محتاجاها دلوقتي فعلًا — مذاكرة؟ أكل؟ تنضيف؟ — وابدئي بيها هي الأول.</span></li>' +
+      '<li><b>اختاري باقة الموسم</b><span>اللي محتاجاها دلوقتي فعلًا، ودوسي عليها تفتح على طول — وابدئي بيها هي الأول.</span>' +
+      '<span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + packBtns + '</span></li>' +
       '<li><b>جرّبي كرت واحد النهاردة</b><span>كرت واحد بس، مش كل حاجة مرة واحدة.</span></li>' +
       '<li><b>علّمي أول ✓</b><span>أول علامة هي بداية الإيقاع — وبعدها النظام بيمشي لوحده.</span></li>' +
       '</ol>' +
@@ -691,6 +710,16 @@
       var body = home.querySelector('.pk-body');
       if (body) body.insertBefore(card, body.firstChild); else home.appendChild(card);
     }
+    card.querySelectorAll('[data-welcome-go]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-welcome-go');
+        var navBtn = document.querySelector('nav.bottom [data-nav="' + k + '"]');
+        if (navBtn){ navBtn.click(); return; }
+        document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + k); });
+        document.querySelectorAll('nav.bottom [data-nav]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-nav') === 'packs'); });
+        window.scrollTo({top:0});
+      });
+    });
     card.querySelector('#welcome-hide').addEventListener('click', function(){
       try { localStorage.setItem('naniWelcomeDismissedV1', '1'); } catch(e){}
       card.remove();
