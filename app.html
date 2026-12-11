@@ -1505,5 +1505,162 @@
 })();
 </script>
 
+<script>
+/* ====== موجة ١١ ديسمبر ٢٠٢٦: تقرير الأسبوع + عادات الأم + مخزون البيت ======
+   أدوات عامة لكل العميلات (مش محتوى باقات). كل كارت في try/catch لوحده.
+   التخزين: مفتاح naniWaveV1 + مرآة داخل naniAppV1 (لأن save() في التطبيق
+   بيكتب S من الذاكرة ويمسح أي مفتاح خارجي — المفتاح المستقل هو الضمان). */
+(function(){
+  var KEY='naniWaveV1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  var W=load();
+  W.habits=W.habits||[]; W.stock=W.stock||null; W.stockReviewed=W.stockReviewed||0;
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(W)); }catch(e){}
+    try{ var s=JSON.parse(localStorage.getItem('naniAppV1')||'{}'); s.wave=W;
+         localStorage.setItem('naniAppV1',JSON.stringify(s)); }catch(e){}
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ymd(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function appS(){ try{ return JSON.parse(localStorage.getItem('naniAppV1')||'{}'); }catch(e){ return {}; } }
+  function last7(){ var out=[]; for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); out.push(ymd(d)); } return out; }
+  function weekStats(){
+    var S=appS(), hist=S.hist||{}, checks=S.checks||{}, today=ymd();
+    var todayN=Object.keys(checks).filter(function(k){ return k.indexOf('day:')===0&&checks[k]; }).length;
+    var days=last7(), total=0, activeDays=0;
+    days.forEach(function(k){ var n=(k===today)?todayN:(hist[k]||0); total+=n; if(n)activeDays++; });
+    var streak=0;
+    for(var j=todayN?0:1;j<60;j++){ var d=new Date(); d.setDate(d.getDate()-j); var kk=ymd(d);
+      var nn=(j===0)?todayN:(hist[kk]||0); if(nn)streak++; else break; }
+    return {total:total,activeDays:activeDays,streak:streak,todayN:todayN};
+  }
+  function habitWeek(h){ var days=last7(); return days.filter(function(k){ return h.done&&h.done[k]; }).length; }
+  var btn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--brown,#6B4226);background:var(--cream-deep,#F3E7D3);color:var(--brown,#6B4226);font:inherit;font-weight:700;cursor:pointer;margin:2px;';
+  var btnOn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--olive,#7A8450);background:var(--olive,#7A8450);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px;';
+
+  function momCard(){
+    if(document.getElementById('mom-card'))return;
+    var home=document.getElementById('view-home'); if(!home)return;
+    var st=weekStats(), today=ymd();
+    var msg = st.total>=20 ? 'أسبوعك كان مليان إنجاز يا بطلة 🤎'
+            : st.total>=7  ? 'خطوات صغيرة وثابتة — وده اللي بيفرق فعلًا 🌸'
+            : st.total>0   ? 'بدأتي، والبداية أصعب خطوة. كملي على مهلك 🤎'
+            : 'لسه الأسبوع في أوله — خطوة واحدة النهاردة تكفي 🌸';
+    var card=document.createElement('div'); card.className='card'; card.id='mom-card';
+    var habitsHtml=W.habits.map(function(h,i){
+      var on=h.done&&h.done[today];
+      return '<button type="button" data-habit="'+i+'" style="'+(on?btnOn:btn)+'">'+(on?'✓ ':'')+esc(h.name)+'</button>';
+    }).join('');
+    card.innerHTML='<h3>🤎 ليكي انتي</h3><p class="sub">'+msg+'</p>'+
+      (W.habits.length?'<p class="sub">عاداتك النهاردة — دوسي على اللي عملتيه:</p><div>'+habitsHtml+'</div>'
+        :'<p class="sub">ضيفي عادة صغيرة ليكي انتي — قراءة قرآن، غسيل المواعين، أي حاجة تهمك — وناني تعدّها لك كل أسبوع.</p>')+
+      '<div style="margin-top:8px"><input id="habit-new" type="text" placeholder="عادة جديدة… مثال: قراءة قرآن" '+
+      'style="padding:8px;border-radius:10px;border:1px solid #ccc;font:inherit;width:60%"> '+
+      '<button type="button" id="habit-add" style="'+btn+'">ضيفي</button></div>'+
+      '<p class="sub" style="margin-top:8px"><a href="#" id="mom-report-link">📊 شوفي تقرير أسبوعك</a></p>';
+    home.appendChild(card);
+    card.querySelectorAll('[data-habit]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var h=W.habits[+b.getAttribute('data-habit')]; h.done=h.done||{};
+        if(h.done[today])delete h.done[today]; else h.done[today]=1;
+        save(); card.remove(); try{momCard();}catch(e){} refreshReport();
+      });
+    });
+    var add=document.getElementById('habit-add');
+    if(add)add.addEventListener('click',function(){
+      var inp=document.getElementById('habit-new'), v=(inp.value||'').trim(); if(!v)return;
+      W.habits.push({name:v,done:{}}); save(); card.remove(); try{momCard();}catch(e){} refreshReport();
+    });
+    var link=document.getElementById('mom-report-link');
+    if(link)link.addEventListener('click',function(ev){ ev.preventDefault();
+      var r=document.getElementById('week-report'); if(r)r.scrollIntoView({behavior:'smooth'}); });
+  }
+
+  function reportCard(){
+    if(document.getElementById('week-report'))return;
+    var home=document.getElementById('view-home'); if(!home)return;
+    var card=document.createElement('div'); card.className='card'; card.id='week-report';
+    home.appendChild(card); fillReport(card);
+  }
+  function fillReport(card){
+    var st=weekStats();
+    var habits=W.habits.map(function(h){
+      return '<p class="sub">'+esc(h.name)+': <b>'+habitWeek(h)+'</b> من ٧ أيام</p>'; }).join('');
+    card.innerHTML='<h3>📊 تقرير أسبوعك</h3>'+
+      '<p class="sub">مهام روتين خلصتيها آخر ٧ أيام: <b>'+st.total+'</b></p>'+
+      '<p class="sub">أيام كنتِ نشيطة فيها: <b>'+st.activeDays+'</b> من ٧</p>'+
+      '<p class="sub">سلسلة أيامك المتتالية: <b>'+st.streak+'</b> 🔥</p>'+
+      (habits||'<p class="sub">ضيفي عاداتك من كارت «ليكي انتي» وهتتعد هنا كل أسبوع.</p>');
+  }
+  function refreshReport(){ var r=document.getElementById('week-report'); if(r)try{fillReport(r);}catch(e){} }
+
+  var STOCK_SEED=['أرز','مكرونة','زيت','سكر','شاي','قهوة','دقيق','مسحوق غسيل','صابون مواعين','مناديل','ورق تواليت','شامبو','صابون','معجون أسنان','ملح','توابل'];
+  function stockCard(){
+    if(document.getElementById('stock-card'))return;
+    var brain=document.getElementById('view-brain'); if(!brain)return;
+    if(!W.stock){ W.stock=STOCK_SEED.map(function(n){ return {name:n,st:'ok'}; }); W.stockReviewed=Date.now(); save(); }
+    var card=document.createElement('div'); card.className='card'; card.id='stock-card';
+    brain.appendChild(card); fillStock(card);
+  }
+  var ST_LABEL={ok:'موجود ✓',low:'قرب يخلص ⚠️',out:'خلص ❌'};
+  var ST_NEXT={ok:'low',low:'out',out:'ok'};
+  function fillStock(card){
+    var stale=W.stockReviewed&&(Date.now()-W.stockReviewed)>7*864e5;
+    var items=W.stock.map(function(it,i){
+      return '<button type="button" data-stock="'+i+'" style="'+(it.st==='ok'?btn:btnOn)+'">'+
+        esc(it.name)+' — '+ST_LABEL[it.st]+'</button>';
+    }).join('');
+    card.innerHTML='<h3>🏠 مخزون البيت</h3>'+
+      '<p class="sub">دوسي على أي صنف لتغيير حالته. اللي قرب يخلص هيظهر لك في ملخص يومك قبل ما يفاجئك.</p>'+
+      (stale?'<p class="sub">🌸 عدّى أسبوع من آخر مراجعة — بصي بصة سريعة على المخزون.</p>':'')+
+      '<div>'+items+'</div>'+
+      '<div style="margin-top:8px"><input id="stock-new" type="text" placeholder="صنف جديد…" '+
+      'style="padding:8px;border-radius:10px;border:1px solid #ccc;font:inherit;width:60%"> '+
+      '<button type="button" id="stock-add" style="'+btn+'">ضيفي</button> '+
+      '<button type="button" id="stock-review" style="'+btn+'">راجعت المخزون ✓</button></div>';
+    card.querySelectorAll('[data-stock]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var it=W.stock[+b.getAttribute('data-stock')]; it.st=ST_NEXT[it.st]||'ok';
+        save(); fillStock(card); stockSummaryLine();
+      });
+    });
+    var add=document.getElementById('stock-add');
+    if(add)add.addEventListener('click',function(){
+      var inp=document.getElementById('stock-new'), v=(inp.value||'').trim(); if(!v)return;
+      W.stock.push({name:v,st:'ok'}); save(); fillStock(card);
+    });
+    var rev=document.getElementById('stock-review');
+    if(rev)rev.addEventListener('click',function(){ W.stockReviewed=Date.now(); save(); fillStock(card); });
+  }
+  function stockSummaryLine(){
+    var sum=document.getElementById('today-summary'); if(!sum)return;
+    var old=document.getElementById('stock-summary-line');
+    if(!W.stock)return;
+    var low=W.stock.filter(function(it){ return it.st!=='ok'; }).map(function(it){ return it.name; });
+    if(!low.length){ if(old)old.remove(); return; }
+    if(old&&old.getAttribute('data-low')===low.join(','))return;
+    if(old)old.remove();
+    var p=document.createElement('p'); p.className='sub'; p.id='stock-summary-line';
+    p.setAttribute('data-low',low.join(',')); p.innerHTML='🏠 المخزون بيخلص: <b>'+esc(low.join('، '))+'</b>';
+    sum.appendChild(p);
+  }
+
+  function initWave(){
+    try{momCard();}catch(e){}
+    try{reportCard();}catch(e){}
+    try{stockCard();}catch(e){}
+    try{stockSummaryLine();}catch(e){}
+  }
+  var tries=0;
+  var t=setInterval(function(){
+    tries++;
+    if(window.NANI_ACCESS){ initWave(); }
+    if(tries>40)clearInterval(t);
+  },500);
+  /* الملخص اليومي بيترندر من جديد — نعيد سطر المخزون بعده */
+  setInterval(function(){ try{stockSummaryLine();}catch(e){} },3000);
+})();
+</script>
+
 </body>
 </html>
