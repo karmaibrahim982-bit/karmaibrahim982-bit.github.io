@@ -311,6 +311,10 @@
         font-size:20px;cursor:pointer;line-height:1;
       }
 
+
+      .app-shot{border:2px solid #F3C6D3;background:linear-gradient(160deg,#FFF7EA,#FDE7EE);box-shadow:var(--card-shadow)}
+      .app-shot .shot-img{aspect-ratio:9/13}
+      .app-shot .shot-img img{background:#FAF3E7}
       /* ---------- lineup ---------- */
       .lineup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
       .lineup-grid>*{min-width:0}
@@ -776,13 +780,12 @@
             <span class="tag">ناني</span>
             <h2>ناني عبارة عن إيه؟</h2>
             <p>باقة شاملة واحدة متقسمة على حياتك — البيت والولاد وليكي — خطة جاهزة مكتوبة بدالك على موبايلك، مش بلانر فاضي تستنّي تملّيه. وكلها مع بعض في <b>الباقة الشاملة بـ299 جنيه</b>، دفعة واحدة من غير اشتراك.</p>
-            <div class="versions-grid" style="margin-top:18px;text-align:right">
-              <div class="version v-primary"><span class="v-badge">🏡 البيت</span><h3>البيت</h3><p>الأكل والتنضيف والميزانية ومخزون البيت — سؤال «هنطبخ إيه؟» محسوم، وبيت نضيف من غير ما تقعي.</p></div>
-              <div class="version v-older"><span class="v-badge">🎒 الولاد</span><h3>الولاد</h3><p>المذاكرة والامتحانات والإجازة — بلانر لكل ولد وخطط مراجعة وإنقاذ لما الأسبوع يبوظ.</p></div>
-              <div class="version v-primary"><span class="v-badge">🌸 ليكي</span><h3>ليكي</h3><p>روتينك ودماغك وعاداتك — ملخص «النهاردة وراكي» وتقرير آخر الأسبوع بإنجازك.</p></div>
-            </div>
           </div>
           <div class="lineup-grid">
+            <button class="shot app-shot" type="button" data-cap="الرئيسية في تطبيق ناني">
+              <span class="shot-img"><img data-b64="assets/img-1.webp.b64" alt="الرئيسية في تطبيق ناني" width="520" height="1125" loading="lazy" /></span>
+              <figcaption><div class="shot-t">من جوّه التطبيق 🌸</div><div class="shot-d">شاشة ناني الحقيقية على موبايلك</div></figcaption>
+            </button>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
               <img class="l-cover" src="assets/cover.webp" alt="غلاف باقة المذاكرة مش خناقة" width="600" height="800" loading="lazy" />
@@ -807,6 +810,11 @@
                 <span class="l-price" style="font-size:20px">ضمن الشاملة ✓</span>
               </div>
             </div>
+            
+            <button class="shot app-shot" type="button" data-cap="ملخص النهاردة وراكي في تطبيق ناني">
+              <span class="shot-img"><img data-b64="assets/img-2.webp.b64" alt="ملخص النهاردة وراكي في تطبيق ناني" width="520" height="1125" loading="lazy" /></span>
+              <figcaption><div class="shot-t">النهاردة وراكي ☀️</div><div class="shot-d">ملخص يومك جاهز من أول ما تصحي</div></figcaption>
+            </button>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
               <div class="pcover" style="--pbg:#F3E6CF;--pac:#7A8450" role="img" aria-label="غلاف باقة رمضان مرتب"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-ramadan.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">رمضان مرتب</div><div class="pc-s">البيت والأكل والعبادة والعيد</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
@@ -831,6 +839,11 @@
                 <span class="l-price" style="font-size:20px">ضمن الشاملة ✓</span>
               </div>
             </div>
+            
+            <button class="shot app-shot" type="button" data-cap="قسم البيت في تطبيق ناني">
+              <span class="shot-img"><img data-b64="assets/img-3.webp.b64" alt="قسم البيت في تطبيق ناني" width="520" height="1125" loading="lazy" /></span>
+              <figcaption><div class="shot-t">قسم البيت 🏡</div><div class="shot-d">الأكل والتنضيف والميزانية والمخزون</div></figcaption>
+            </button>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
               <div class="pcover" style="--pbg:#FBE0E6;--pac:#D0587A" role="img" aria-label="غلاف باقة الإجازة مش فوضى"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-vacation.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">الإجازة مش فوضى</div><div class="pc-s">إجازة منظّمة وممتعة من غير زهق</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
@@ -855,6 +868,11 @@
                 <span class="l-price" style="font-size:20px">ضمن الشاملة ✓</span>
               </div>
             </div>
+            
+            <button class="shot app-shot" type="button" data-cap="قسم الولاد في تطبيق ناني">
+              <span class="shot-img"><img data-b64="assets/img-4.webp.b64" alt="قسم الولاد في تطبيق ناني" width="520" height="1125" loading="lazy" /></span>
+              <figcaption><div class="shot-t">قسم الولاد 🎒</div><div class="shot-d">المذاكرة والامتحانات والإجازة</div></figcaption>
+            </button>
             <div class="lcard">
               <span class="l-badge live">متاحة الآن</span>
               <div class="pcover" style="--pbg:#F6DDD0;--pac:#C96F4A" role="img" aria-label="غلاف باقة البيت مش مشروع تخرّج"><span class="pc-top">باقة ناني</span><img class="pc-art" src="assets/art-clean.webp" alt="" width="590" height="640" loading="lazy" /><div><div class="pc-t">البيت مش مشروع تخرّج</div><div class="pc-s">بيت نضيف من غير ما تقعي</div></div><div class="pc-b">ناني.. نرتبها سوا</div></div>
@@ -878,33 +896,10 @@
                 <span class="l-price">299 <small>جنيه</small></span><span class="l-was">بدل 1393</span>
               </div>
             </div>
-          </div>
-          <div class="sec-head" style="margin-top:34px">
-            <span class="tag">معاينة</span>
-            <h2>شوفيها من جوّه</h2>
-            <p>دوسي على أي صورة عشان تكبر — دي صفحات حقيقية بنفس هوية ناني.</p>
-          </div>
-          <div class="shots">
-            <button class="shot" type="button" data-full="assets/cover.webp" data-cap="غلاف الباقة — المذاكرة مش خناقة">
-              <span class="shot-img"><img src="assets/cover.webp" alt="غلاف باقة المذاكرة مش خناقة" width="1344" height="1792" loading="lazy" /></span>
-              <figcaption>
-                <div class="shot-t">الغلاف</div>
-                <div class="shot-d">المذاكرة مش خناقة — باقة الأسبوع المدرسي</div>
-              </figcaption>
-            </button>
-            <button class="shot" type="button" data-full="assets/routine.webp" data-cap="صفحة روتين الصبح — من غير جري">
-              <span class="shot-img"><img src="assets/routine.webp" alt="صفحة روتين الصبح من غير جري من داخل الباقة" width="1920" height="1280" loading="lazy" /></span>
-              <figcaption>
-                <div class="shot-t">روتين الصبح — من غير جري</div>
-                <div class="shot-d">خمس خطوات مرسومة للطفل، وخانة علامة لكل خطوة</div>
-              </figcaption>
-            </button>
-            <button class="shot" type="button" data-full="assets/lunchbox-locked.webp" data-cap="أفكار اللانش بوكس — بقية الصفحة في الباقة الكاملة">
-              <span class="shot-img locked"><img src="assets/lunchbox-locked.webp" alt="صفحة أفكار اللانش بوكس — مقفولة، الأفكار في الباقة" width="1241" height="1754" loading="lazy" /><span class="lock-badge">🔒 الأفكار في الباقة</span></span>
-              <figcaption>
-                <div class="shot-t">أفكار اللانش بوكس</div>
-                <div class="shot-d">أفكار جاهزة بمكوناتها — بتوصلك بعد الطلب على واتساب</div>
-              </figcaption>
+
+            <button class="shot app-shot" type="button" data-cap="قسم ليكي في تطبيق ناني">
+              <span class="shot-img"><img data-b64="assets/img-5.webp.b64" alt="قسم ليكي في تطبيق ناني" width="520" height="1125" loading="lazy" /></span>
+              <figcaption><div class="shot-t">قسم ليكي 🌸</div><div class="shot-d">روتينك ودماغك وعاداتك</div></figcaption>
             </button>
           </div>
           <p style="text-align:center;margin:22px 0 6px"><a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اطلبي الشاملة — ٢٩٩ جنيه</a></p>
@@ -1225,6 +1220,17 @@
             nums.forEach(function (el) { if (!el.getAttribute("data-done")) setFinal(el); });
           }, 2600);
         }
+
+
+        /* Base64 image loader (assets/img-N.webp.b64) */
+        document.querySelectorAll("img[data-b64]").forEach(function (img) {
+          fetch(img.getAttribute("data-b64")).then(function (r) { return r.text(); }).then(function (b64) {
+            var uri = "data:image/webp;base64," + b64.trim();
+            img.src = uri;
+            var btn = img.closest(".shot");
+            if (btn) btn.setAttribute("data-full", uri);
+          }).catch(function () {});
+        });
 
         /* Lightbox */
         var dlg = document.getElementById("lightbox");
