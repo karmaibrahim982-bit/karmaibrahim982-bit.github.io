@@ -144,10 +144,10 @@
         '<div class="gate-card">' +
         '<div class="gate-logo">ناني <span>NANI</span></div>' +
         '<h2>أهلًا بيكي 🤎</h2>' +
-        '<p>اكتبي كود الوصول اللي وصلك بعد تأكيد الدفع، وهنفتحلك باقاتك على طول.</p>' +
+        '<p>اكتبي كود الوصول اللي وصلك بعد تأكيد الدفع، وهنفتحلك ناني على طول.</p>' +
         '<input type="text" id="gate-input" placeholder="NANI-XXXXXX" autocomplete="off" dir="ltr">' +
         '<p class="gate-err" id="gate-err"></p>' +
-        '<button type="button" id="gate-btn">افتحي باقاتي</button>' +
+        '<button type="button" id="gate-btn">افتحي ناني</button>' +
         '<p class="gate-note">الكود بيشتغل على ٣ أجهزة بحد أقصى، وبيتحفظ على جهازك فمش هتكتبيه كل مرة.</p>' +
         '</div>';
       document.body.appendChild(gateEl);
@@ -178,10 +178,10 @@
     redeem(code).then(function (res) {
       try { localStorage.setItem(LS_CODE, code); } catch (e) {}
       window.NANI_CODE = code;
-      btn.disabled = false; btn.textContent = 'افتحي باقاتي';
+      btn.disabled = false; btn.textContent = 'افتحي ناني';
       applyResult(res);
     }).catch(function (err) {
-      btn.disabled = false; btn.textContent = 'افتحي باقاتي';
+      btn.disabled = false; btn.textContent = 'افتحي ناني';
       showGate(err.message === 'invalid_code' || err.message === 'device_limit' || err.message === 'rate_limited' ? err.message : 'network');
     });
   }

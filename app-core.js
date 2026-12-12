@@ -1,4 +1,6 @@
-/* ناني — باقات إضافية داخل التطبيق: الامتحانات، رمضان، الميزانية، الإجازة + قسم «باقاتي» */
+/* ناني — أقسام إضافية داخل التطبيق: الامتحانات، رمضان، الميزانية، الإجازة.
+   الهيكل (قرار كارما ١٢ ديسمبر ٢٠٢٦): باقة واحدة متقسمة على حياة العميلة —
+   الرئيسية / البيت / الولاد / ليكي. المحتوى والبيانات زي ما هي، التنقل بس اتغير. */
 (function(){
   'use strict';
   if (typeof S === 'undefined') return;
@@ -72,7 +74,7 @@
 
   window.NANI_H = {card:card,form:form,chk:chk,checks:checks,steps:steps,two:two,paras:paras,ideas:ideas,circles:circles,weekgrid:weekgrid,list:list};
   var V = window.NANI_PK = window.NANI_PK || {};
-  /* ---------- قسم «باقاتي» ---------- */
+  /* ---------- الأقسام: البيت / الولاد / ليكي ---------- */
   var HUB = [
     ['study','📚','المذاكرة مش خناقة','بلانر أسبوعي وخطة امتحانات'],
     ['exams','📝','الامتحانات مش كابوس','عدّاد، مراجعة، غلطاتي'],
@@ -82,45 +84,135 @@
     ['food','🍲','٣٠ فكرة غدا وعشا','جدول الشهر والمشتريات'],
     ['clean','🧹','البيت مش مشروع تخرّج','تنضيف أسبوعي بالغرف']
   ];
-
+  var SECTIONS = [
+    ['house','🏡','البيت','أكل وتنضيف ومخزون وفلوس البيت — كل اللي يخص البيت في مكان واحد.',['food','clean','budget','ramadan']],
+    ['kids','🎒','الولاد','مذاكرة وامتحانات وإجازة — كل اللي يخص ولادك في مكان واحد.',['study','exams','vacation']],
+    ['foryou','🌸','ليكي','روتينك ودماغك وعاداتك — الجزء اللي يخصك انتي.',[]]
+  ];
+  var PACK_SECTION = {food:'house',clean:'house',budget:'house',ramadan:'house',study:'kids',exams:'kids',vacation:'kids',routine:'foryou',brain:'foryou'};
+  var SECTION_NAME = {house:'البيت',kids:'الولاد',foryou:'ليكي',home:'الرئيسية'};
+  function owned(k){
+    var A = window.NANI_ACCESS;
+    return !A || A === 'all' || A.indexOf(k) > -1;
+  }
+  function ramadanSeason(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-u-ca-islamic', {month:'numeric', day:'numeric'}).formatToParts(new Date());
+      var m = 0, d = 0;
+      parts.forEach(function(p){ if (p.type === 'month') m = +p.value; if (p.type === 'day') d = +p.value; });
+      return m === 9 || (m === 8 && d >= 16);
+    }catch(e){
+      var now = new Date(), ranges = [
+        [new Date(2026,1,4), new Date(2026,2,19)],
+        [new Date(2027,0,24), new Date(2027,2,8)],
+        [new Date(2028,0,13), new Date(2028,1,25)]
+      ];
+      return ranges.some(function(r){ return now >= r[0] && now <= r[1]; });
+    }
+  }
+  function tile(k, icon, name, sub){
+    return '<button type="button" class="pk-tile" data-go="' + k + '"><span class="e">' + icon + '</span><b>' + name + '</b><small>' + sub + '</small></button>';
+  }
+  function sectionTiles(sec){
+    if (sec[0] === 'foryou'){
+      var t = '';
+      if (document.getElementById('view-routine')) t += tile('routine','🌅','روتيني','صبحك وليلتك مرتبين');
+      t += tile('brain','🧠','دماغي','فرّغي اللي شاغلك وبياناتك');
+      if (document.getElementById('view-home')) t += tile('habits','🌸','عاداتي','حاجات صغيرة ليكي انتي');
+      return t;
+    }
+    var t2 = HUB.filter(function(h){
+      return sec[4].indexOf(h[0]) > -1 && owned(h[0]) && (h[0] !== 'ramadan' || ramadanSeason());
+    }).map(function(h){ return tile(h[0], h[1], h[2], h[3]); }).join('');
+    if (sec[0] === 'house') t2 += tile('stock','🏠','مخزون البيت','إيه موجود وإيه قرب يخلص');
+    return t2;
+  }
+  function sectionHasContent(sec){
+    if (sec[0] === 'foryou') return true;
+    if (sec[0] === 'house') return true; /* المخزون أداة عامة دايمًا موجودة */
+    return sec[4].some(function(k){ return owned(k); });
+  }
+  function buildNav(){
+    var nav = document.querySelector('nav.bottom .in');
+    if (!nav) return;
+    var items = [];
+    if (document.getElementById('view-home')) items.push(['home','🏠','الرئيسية']);
+    SECTIONS.forEach(function(sec){
+      if (document.getElementById('view-' + sec[0]) && sectionHasContent(sec)) items.push([sec[0], sec[1], sec[2]]);
+    });
+    var active = document.querySelector('.view.active');
+    var activeId = active ? active.id.replace('view-','') : (items[0] && items[0][0]);
+    var navKey = PACK_SECTION[activeId] || activeId;
+    nav.innerHTML = items.map(function(it){
+      return '<button type="button" data-nav="' + it[0] + '"' + (it[0] === navKey ? ' class="on"' : '') + '><span class="ic">' + it[1] + '</span>' + it[2] + '</button>';
+    }).join('');
+    nav.style.gridTemplateColumns = 'repeat(' + items.length + ',minmax(0,1fr))';
+    nav.querySelectorAll('[data-nav]').forEach(function(btn){
+      btn.addEventListener('click', function(){ go(btn.getAttribute('data-nav')); });
+    });
+  }
+  /* كارت مخزون البيت بيتنقل لقسم البيت أول ما يتبني (بيتبني في دماغي أصلًا) */
+  function relocateStock(){
+    var tries = 0;
+    var t = setInterval(function(){
+      tries++;
+      var card = document.getElementById('stock-card'), house = document.getElementById('view-house');
+      if (card && house && card.parentNode !== house){ house.appendChild(card); clearInterval(t); }
+      if (tries > 40) clearInterval(t);
+    }, 500);
+  }
   function ensureViews(){
     var main = document.querySelector('main'), brain = document.getElementById('view-brain');
-    if (!main || document.getElementById('view-packs')) return;
-    var hub = document.createElement('section');
-    hub.className = 'view'; hub.id = 'view-packs';
-    hub.innerHTML = '<h2 class="sec-title">باقاتي</h2><p class="sec-sub">كل باقاتك في مكان واحد. اختاري اللي محتاجاها دلوقتي.</p><div class="pk-hub">' +
-      HUB.filter(function(h){ return !window.NANI_ACCESS || window.NANI_ACCESS === 'all' || window.NANI_ACCESS.indexOf(h[0]) > -1; }).map(function(h){ return '<button type="button" class="pk-tile" data-go="' + h[0] + '"><span class="e">' + h[1] + '</span><b>' + h[2] + '</b><small>' + h[3] + '</small></button>'; }).join('') + '</div>';
-    main.insertBefore(hub, brain);
+    if (!main || document.getElementById('view-house')) return;
+    SECTIONS.forEach(function(sec){
+      var s = document.createElement('section');
+      s.className = 'view'; s.id = 'view-' + sec[0];
+      s.innerHTML = '<h2 class="sec-title">' + sec[1] + ' ' + sec[2] + '</h2><p class="sec-sub">' + sec[3] + '</p><div class="pk-hub">' + sectionTiles(sec) + '</div>';
+      main.insertBefore(s, brain);
+    });
     ['exams','ramadan','budget','vacation'].forEach(function(k){
       var v = V[k]; if (!v) return; var s = document.createElement('section');
       s.className = 'view'; s.id = 'view-' + k;
-      s.innerHTML = '<button type="button" class="pk-back" data-go="packs">→ باقاتي</button><h2 class="sec-title">' + v.icon + ' ' + v.name + '</h2><p class="sec-sub">' + v.sub + ' كل اللي بتكتبيه بيتحفظ على جهازك.</p><div class="pk-body">' + v.html() + '</div>';
+      s.innerHTML = '<button type="button" class="pk-back" data-go="' + PACK_SECTION[k] + '">→ ' + SECTION_NAME[PACK_SECTION[k]] + '</button><h2 class="sec-title">' + v.icon + ' ' + v.name + '</h2><p class="sec-sub">' + v.sub + ' كل اللي بتكتبيه بيتحفظ على جهازك.</p><div class="pk-body">' + v.html() + '</div>';
       main.insertBefore(s, brain);
     });
-    /* رجوع من المذاكرة/الأكل/التنضيف */
+    /* رجوع من المذاكرة/الأكل/التنضيف لقسمهم */
     ['study','food','clean'].forEach(function(k){
       var sec = document.getElementById('view-' + k);
       if (sec && !sec.querySelector('.pk-back')){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-back'; b.setAttribute('data-go', 'packs'); b.textContent = '→ باقاتي';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-back';
+        b.setAttribute('data-go', PACK_SECTION[k]); b.textContent = '→ ' + SECTION_NAME[PACK_SECTION[k]];
         sec.insertBefore(b, sec.firstChild);
       }
     });
-    /* الشريط السفلي */
-    var nav = document.querySelector('nav.bottom .in');
-    if (nav){
-      nav.innerHTML =
-        '<button type="button" data-nav="home" class="on"><span class="ic">🏠</span>الرئيسية</button>' +
-        '<button type="button" data-nav="routine"><span class="ic">🌅</span>روتيني</button>' +
-        '<button type="button" data-nav="packs"><span class="ic">🧺</span>باقاتي</button>' +
-        '<button type="button" data-nav="brain"><span class="ic">🧠</span>دماغي</button>';
-      nav.style.gridTemplateColumns = 'repeat(4,minmax(0,1fr))';
-      nav.querySelectorAll('[data-nav]').forEach(function(btn){
-        btn.addEventListener('click', function(){ go(btn.getAttribute('data-nav')); });
-      });
-    }
+    /* رجوع من روتيني/دماغي لقسم ليكي */
+    ['routine','brain'].forEach(function(k){
+      var sec = document.getElementById('view-' + k);
+      if (sec && !sec.querySelector('.pk-back')){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-back';
+        b.setAttribute('data-go', 'foryou'); b.textContent = '→ ليكي';
+        sec.insertBefore(b, sec.firstChild);
+      }
+    });
+    buildNav();
+    relocateStock();
+    /* نص قديم في محتوى الإجازة المحفوظ على السيرفر بيقول «في باقاتي» — يتصلح عرضيًا */
+    document.querySelectorAll('main .nani-tip, main .sub').forEach(function(el){
+      if (el.textContent.indexOf('في باقاتي') > -1) el.textContent = el.textContent.replace('في باقاتي', 'في قسم الولاد');
+    });
   }
   function go(view){
-    var navKey = ['home','routine','brain','packs'].indexOf(view) > -1 ? view : 'packs';
+    if (view === 'stock'){
+      go('house');
+      setTimeout(function(){ var c = document.getElementById('stock-card'); if (c) c.scrollIntoView({behavior:'smooth'}); }, 60);
+      return;
+    }
+    if (view === 'habits'){
+      go('home');
+      setTimeout(function(){ var c = document.getElementById('mom-card'); if (c) c.scrollIntoView({behavior:'smooth'}); }, 60);
+      return;
+    }
+    var navKey = PACK_SECTION[view] || view;
     document.querySelectorAll('nav.bottom [data-nav]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-nav') === navKey); });
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + view); });
     window.scrollTo({top:0});
@@ -226,29 +318,21 @@
     Object.keys(legacy).forEach(function(k){ if (A.indexOf(k) < 0) legacy[k].forEach(function(id){ var n = document.getElementById(id); if (n) n.remove(); }); });
     [['food','today-lunch'],['clean','today-clean']].forEach(function(x){ if (A.indexOf(x[0]) < 0){ var e = document.getElementById(x[1]); var c = e && e.closest('.card'); if (c) c.remove(); } });
     if (A.length > 1){
-      /* أكتر من باقة: قسم «باقاتي» يفضل ظاهر (كروته متفلترة بالكود أصلًا في ensureViews)
-         وأزرار الرجوع تفضل، والشريط الرئيسية/روتيني/باقاتي/دماغي زي ما ensureViews بناه.
-         من غير باقة المذاكرة مفيش رئيسية/روتيني، فالشريط يبقى باقاتي/دماغي والبداية من باقاتي. */
+      /* أكتر من قسم: الشريط الرئيسية/البيت/الولاد/ليكي، وكل قسم بلاطاته متفلترة بالكود.
+         من غير المذاكرة مفيش رئيسية/روتيني، فالبداية من أول قسم متاح. */
+      buildNav();
       if (A.indexOf('study') < 0){
-        var navM = document.querySelector('nav.bottom .in');
-        if (navM){
-          navM.innerHTML =
-            '<button type="button" data-nav="packs" class="on"><span class="ic">🧺</span>باقاتي</button>' +
-            '<button type="button" data-nav="brain"><span class="ic">🧠</span>دماغي</button>';
-          navM.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
-          navM.querySelectorAll('[data-nav]').forEach(function(btn){
-            btn.addEventListener('click', function(){ go(btn.getAttribute('data-nav')); });
-          });
-        }
-        document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-packs'); });
+        var first = document.querySelector('nav.bottom [data-nav]');
+        if (first) go(first.getAttribute('data-nav'));
       }
       return;
     }
-    var hubEl = document.getElementById('view-packs'); if (hubEl) hubEl.remove();
+    /* عميلة قسم واحد قديمة: تجربتها زي ما هي — قسمها ودماغي، من غير أقسام فاضية */
+    SECTIONS.forEach(function(sec){ var el = document.getElementById('view-' + sec[0]); if (el) el.remove(); });
     document.querySelectorAll('.pk-back').forEach(function(b){ b.remove(); });
     var items = [];
     if (A.indexOf('study') > -1) items.push(['home','🏠','الرئيسية'], ['routine','🌅','روتيني'], ['study','📚','المذاكرة']);
-    else A.forEach(function(k){ var h = HUB.filter(function(x){ return x[0] === k; })[0]; if (h) items.push([k, h[1], 'باقتي']); });
+    else A.forEach(function(k){ var h = HUB.filter(function(x){ return x[0] === k; })[0]; if (h) items.push([k, h[1], h[2].split(' ')[0] === '٣٠' ? 'الأكل' : h[2]]); });
     items.push(['brain','🧠','دماغي']);
     var nav = document.querySelector('nav.bottom .in');
     nav.innerHTML = items.map(function(it, i){ return '<button type="button" data-nav="' + it[0] + '"' + (i ? '' : ' class="on"') + '><span class="ic">' + it[1] + '</span>' + it[2] + '</button>'; }).join('');

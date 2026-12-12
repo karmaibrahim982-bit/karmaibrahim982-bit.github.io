@@ -145,7 +145,7 @@
       .nani-msg .nm-h{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:14px;color:var(--terra)}
       @keyframes nmin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-      /* ===== باقاتي والأدوات */
+      /* ===== الأقسام والأدوات */
       .pk-hub{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .pk-tile{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--choc);min-height:128px}
       .pk-tile:active{transform:scale(.97)}.pk-tile .e{font-size:30px;line-height:1.2}.pk-tile b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:16.5px;line-height:1.35}.pk-tile small{color:var(--muted);font-size:12.5px;line-height:1.4}
@@ -251,7 +251,7 @@
     .hist-d.on i{background:var(--rose);border-color:var(--rose);color:#5C2436}
     .hist-d.today i{border-color:var(--rose-deep)}
 
-    /* بلاطات الباقات: تدرجات ناعمة متناوبة */
+    /* بلاطات الأقسام: تدرجات ناعمة متناوبة */
     .pk-tile{border-radius:24px;border-color:#F0D9C8;background:linear-gradient(160deg,#FFFDF8,#FDF3E4)}
     .pk-tile:nth-child(even){background:linear-gradient(160deg,#FFFDF8,#FBE9EE)}
     .idea{border-radius:18px;border-color:#F0D9C8}
@@ -279,7 +279,7 @@
         <div class="card">
           <label for="gate-name">اسمك إيه؟ (اختياري — عشان نناديكي بيه)</label>
           <input type="text" id="gate-name" placeholder="اكتبي اسمك هنا" autocomplete="name" />
-          <p style="margin-top:12px;font-size:14.5px">دي <b>نسخة المشتريات</b>: بتتفتح كاملة للي اشتروا باقات ناني. الطلب والدفع بيتموا برّه التطبيق على واتساب (فودافون كاش) وبعدها بيوصلك لينك نسختك — مفيش أي دفع جوّه التطبيق نفسه.</p>
+          <p style="margin-top:12px;font-size:14.5px">دي <b>نسخة المشتريات</b>: بتتفتح كاملة للي اشتروا ناني. الطلب والدفع بيتموا برّه التطبيق على واتساب (فودافون كاش) وبعدها بيوصلك لينك نسختك — مفيش أي دفع جوّه التطبيق نفسه.</p>
           <button class="btn btn-primary" id="gate-enter" type="button" style="margin-top:14px">ابدئي — نرتبها سوا</button>
           <p class="fine">كل علامات الصح والنصوص اللي هتكتبيها بتتحفظ على جهازك ده بس، وبترجع تلاقيها لما تفتحي التطبيق تاني.</p>
         </div>
@@ -785,7 +785,7 @@
       '<h3>🤎 أهلًا بيكي في ناني — ابدئي هنا</h3>' +
       '<p class="sub">٣ خطوات صغيرة وتبقي ماشية بالنظام من النهاردة:</p>' +
       '<ol class="pk-steps">' +
-      '<li><b>اختاري باقة الموسم</b><span>اللي محتاجاها دلوقتي فعلًا، ودوسي عليها تفتح على طول — وابدئي بيها هي الأول.</span>' +
+      '<li><b>اختاري قسمك</b><span>البيت ولا الولاد ولا ليكي — اللي محتاجاه دلوقتي فعلًا، ودوسي عليه يفتح على طول.</span>' +
       '<span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + packBtns + '</span></li>' +
       '<li><b>جرّبي كرت واحد النهاردة</b><span>كرت واحد بس، مش كل حاجة مرة واحدة.</span></li>' +
       '<li><b>علّمي أول ✓</b><span>أول علامة هي بداية الإيقاع — وبعدها النظام بيمشي لوحده.</span></li>' +
@@ -803,7 +803,8 @@
         var navBtn = document.querySelector('nav.bottom [data-nav="' + k + '"]');
         if (navBtn){ navBtn.click(); return; }
         document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + k); });
-        document.querySelectorAll('nav.bottom [data-nav]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-nav') === 'packs'); });
+        var secMap = {food:'house',clean:'house',budget:'house',ramadan:'house',study:'kids',exams:'kids',vacation:'kids'};
+        document.querySelectorAll('nav.bottom [data-nav]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-nav') === (secMap[k] || k)); });
         window.scrollTo({top:0});
       });
     });
@@ -959,7 +960,7 @@
   function satIdx(){ return (new Date().getDay() + 1) % 7; }
   /* رمضان يظهر في الملخص في شهره وقبله بأسبوعين (تقويم هجري)،
      والإجازة في الصيف وإجازة نص السنة أو بتفعيل يدوي من بياناتي.
-     الباقتين نفسهم موجودين دايمًا في «باقاتي» — الإخفاء من الملخص بس. */
+     القسمين نفسهم موجودين دايمًا في مكانهم — الإخفاء من الملخص بس. */
   function inRamadanSeason(){
     try {
       var parts = new Intl.DateTimeFormat('en-u-ca-islamic', {month:'numeric', day:'numeric'}).formatToParts(new Date());
@@ -990,7 +991,8 @@
     var navBtn = document.querySelector('nav.bottom [data-nav="' + view + '"]');
     if (navBtn){ navBtn.click(); return; }
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + view); });
-    document.querySelectorAll('nav.bottom [data-nav]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-nav') === 'packs'); });
+    var secMap = {food:'house',clean:'house',budget:'house',ramadan:'house',study:'kids',exams:'kids',vacation:'kids',routine:'foryou',brain:'foryou'};
+    document.querySelectorAll('nav.bottom [data-nav]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-nav') === (secMap[view] || view)); });
     window.scrollTo({top:0});
   }
   function num(v){ return parseFloat(String(v||'').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(',', '.')) || 0; }
@@ -1038,7 +1040,7 @@
         .map(function(r){ return {subj:r[0], d:Math.round((new Date(r[1]+'T00:00:00') - new Date(new Date().toDateString()))/864e5)}; })
         .filter(function(r){ return r.d >= 0; }).sort(function(a,b){ return a.d-b.d; });
       if (rows.length) lines.push({pack:'exams', e:'📝', html:'أقرب امتحان: <b>' + esc(rows[0].subj||'مادة') + '</b> — ' + (rows[0].d===0 ? 'النهاردة! بالتوفيق 🤎' : 'فاضل ' + AR(rows[0].d) + ' يوم')});
-      else lines.push({pack:'exams', e:'📝', html:'باقة الامتحانات جاهزة — حطي مواعيد الامتحانات ويظهر لك العدّاد هنا'});
+      else lines.push({pack:'exams', e:'📝', html:'قسم الامتحانات جاهز — حطي مواعيد الامتحانات ويظهر لك العدّاد هنا'});
     }
     if (owned('budget')){
       var inc = listSum('bd:inc',1), fx = listSum('bd:fix',1), vr = listSum('bd:var',1);
@@ -1053,7 +1055,7 @@
       var lunchTxt = (owned('food') && D.food && D.food.ROTATION && D.food.ROTATION[wi]) ? String(D.food.ROTATION[wi][di]||'') : '';
       var normMeal = function(x){ return String(x||'').replace(/<[^>]*>/g,'').replace(/[\s،,.]+/g,' ').trim(); };
       var dupMeal = main && main.trim() && lunchTxt && (normMeal(main) === normMeal(lunchTxt) || normMeal(lunchTxt).indexOf(normMeal(main)) > -1 || normMeal(main).indexOf(normMeal(lunchTxt)) > -1);
-      if (!dupMeal) lines.push({pack:'ramadan', e:'🌙', html: main && main.trim() ? 'فطار النهاردة: <b>' + esc(main.trim()) + '</b>' : 'منيو رمضان لسه ما اتكتبش لليوم ده — جهزيه من باقة رمضان'});
+      if (!dupMeal) lines.push({pack:'ramadan', e:'🌙', html: main && main.trim() ? 'فطار النهاردة: <b>' + esc(main.trim()) + '</b>' : 'منيو رمضان لسه ما اتكتبش لليوم ده — جهزيه من قسم رمضان'});
     }
     if (owned('vacation') && (inVacationSeason() || (P && P.vacationNow))){
       var act = S.texts['vc:w:0:'+di];
@@ -1069,7 +1071,7 @@
       lines.push({pack:'clean', e:'🤝', html:'التنضيف متقسم: مهمة النهاردة عليكي، والباقي على اللي بيساعدك — ما تشيليش كله لوحدك'});
     }
     if (P && P.ruin){
-      lines.push({pack:'study', e:'🆘', html:'لو ' + esc(P.ruin) + ' بوّظ الأسبوع: خطة الإنقاذ في باقة المذاكرة معمولة لليوم ده بالذات'});
+      lines.push({pack:'study', e:'🆘', html:'لو ' + esc(P.ruin) + ' بوّظ الأسبوع: خطة الإنقاذ في قسم المذاكرة معمولة لليوم ده بالذات'});
     }
     if (P && P.pain){
       lines.sort(function(a,b){ return (b.pack===P.pain?1:0) - (a.pack===P.pain?1:0); });
@@ -1115,7 +1117,7 @@
     var allBtn = card.querySelector('#ts-all');
     if (allBtn) allBtn.addEventListener('click', function(){ window.__naniShowAll = !window.__naniShowAll; renderSummary(); });
     /* كارت التثبيت يفضل لازق تحت ملخص اليوم على طول — ما يتدفنش
-       تحت ولا يختفي مع إعادة رسم الملخص أو التنقّل لباقاتي */
+       تحت ولا يختفي مع إعادة رسم الملخص أو التنقّل بين الأقسام */
     var ic = document.getElementById('install-card');
     if (ic && card.parentNode) card.parentNode.insertBefore(ic, card.nextSibling);
     else try { renderInstall(); } catch(e){}
@@ -1135,11 +1137,8 @@
       }
     }
     if (P.pain){
-      var hub = document.querySelector('.pk-hub');
-      if (hub){
-        var tile = hub.querySelector('[data-go="' + P.pain + '"]');
-        if (tile) hub.insertBefore(tile, hub.firstChild);
-      }
+      var tile = document.querySelector('.pk-hub [data-go="' + P.pain + '"]');
+      if (tile && tile.parentNode) tile.parentNode.insertBefore(tile, tile.parentNode.firstChild);
     }
     var di = satIdx();
     if (P.busyDay === di){
@@ -1423,7 +1422,7 @@
       chips('transport', [['me','أنا'],['dad','باباهم'],['bus','باص المدرسة'],['alone','بيروحوا لوحدهم']], draft.transport);
     if (key === 'pain') return '<h3>😵‍💫 أكبر وجع دلوقتي؟</h3><p class="qz-sub">هنبدأ من ده — يتصدر الرئيسية وملخص النهاردة.</p>' +
       chips('pain', [['study','📚 مذاكرة'],['food','🍲 أكل'],['budget','💰 فلوس'],['clean','🧹 تنضيف']], draft.pain);
-    if (key === 'cook') return '<h3>🍳 بتطبخي إزاي؟</h3><p class="qz-sub">كل يوم ولا مرة في الأسبوع؟ منه تتظبط باقة الأكل وقائمة السوق.</p>' +
+    if (key === 'cook') return '<h3>🍳 بتطبخي إزاي؟</h3><p class="qz-sub">كل يوم ولا مرة في الأسبوع؟ منه يتظبط قسم الأكل وقائمة السوق.</p>' +
       chips('cook', [['daily','كل يوم'],['weekly','مرة في الأسبوع وأجهّز'],['mix','على حسب الأسبوع']], draft.cook);
     if (key === 'help') return '<h3>🤝 مين بيساعدك في البيت؟</h3><p class="qz-sub">منه يتوزع التنضيف — ما تشيليش كله لوحدك.</p>' +
       chips('help', [['alone','لوحدي'],['maid','فيه شغالة'],['family','أهلي بيساعدوا'],['kids','الولاد بيشاركوا']], draft.help);
@@ -1579,13 +1578,13 @@
       '<p class="sub">إجاباتك اللي الروتين وملخص النهاردة متصاغين عليها — على جهازك بس. عدّليها أي وقت والخطة تتظبط لوحدها.</p>' +
       '<div class="ts-actions"><button type="button" class="ts-btn" id="profile-edit">✏️ عدّلي الإجابات</button>' +
       '<button type="button" class="ts-btn ghost" id="profile-ics">📅 مواعيدي في التقويم</button></div>' +
-      '<p class="sub" style="margin:10px 0 6px">🏖️ باقة الإجازة بتظهر في ملخص يومك في الصيف وإجازة نص السنة، ورمضان بيظهر قرب شهره. لو إنتوا في إجازة دلوقتي بره المواعيد دي:</p>' +
+      '<p class="sub" style="margin:10px 0 6px">🏖️ قسم الإجازة بيظهر في ملخص يومك في الصيف وإجازة نص السنة، ورمضان بيظهر قرب شهره. لو إنتوا في إجازة دلوقتي بره المواعيد دي:</p>' +
       '<div class="ts-actions"><button type="button" class="ts-btn ghost" id="vacation-toggle"></button></div>' +
       '<div id="code-row"><p class="sub" style="margin:0 0 8px">🔑 كود الوصول المحفوظ على الجهاز ده:</p>' +
       '<span class="code-val" id="code-val">••••••••••</span> ' +
       '<button type="button" class="ts-btn ghost" id="code-show">شوفيه</button> ' +
       '<button type="button" class="ts-btn ghost" id="code-change">غيّري الكود</button>' +
-      '<p class="sub" style="margin-top:8px">تغيير الكود هيقفل الباقات الحالية ويطلب الكود الجديد — بياناتك اللي كتبتيها بتفضل على الجهاز.</p></div>';
+      '<p class="sub" style="margin-top:8px">تغيير الكود هيقفل الأقسام الحالية ويطلب الكود الجديد — بياناتك اللي كتبتيها بتفضل على الجهاز.</p></div>';
     brain.appendChild(card);
     var vacBtn = card.querySelector('#vacation-toggle');
     function vacLabel(){
@@ -1609,7 +1608,7 @@
       this.textContent = shown ? 'خبيه' : 'شوفيه';
     });
     card.querySelector('#code-change').addEventListener('click', function(){
-      if (!window.confirm('هنقفل الباقات الحالية ونطلب كود جديد. بياناتك اللي كتبتيها هتفضل على الجهاز. كمّلي؟')) return;
+      if (!window.confirm('هنقفل الأقسام الحالية ونطلب كود جديد. بياناتك اللي كتبتيها هتفضل على الجهاز. كمّلي؟')) return;
       try { localStorage.removeItem('naniAccessCodeV1'); localStorage.removeItem('naniPackCacheV1'); } catch(e){}
       location.reload();
     });
