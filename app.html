@@ -178,7 +178,12 @@
       .pk-sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pk-sumgrid div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pk-sumgrid span{font-size:12.5px;color:var(--muted)}.pk-sumgrid b{font-size:19px;color:var(--choc)}
       .pk-res{margin-top:10px;border-radius:14px;padding:12px;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}.pk-res.pos{background:#EEF1DE;color:var(--olive-deep)}.pk-res.neg{background:#FBEDEA;color:#B5543A}
       @media (max-width:380px){.pk-cells{grid-template-columns:1fr}}
-    </style>
+        th{white-space:nowrap;word-break:keep-all}
+    .tblwrap th{font-size:11.5px;padding:6px 3px}
+    .page-index{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+    .page-index button{flex:none;border:1.5px solid var(--line);background:#FFFDF8;color:var(--choc);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13.5px;cursor:pointer}
+    #ramadan-note.flash{outline:3px solid var(--rose-deep);outline-offset:3px}
+  </style>
     <style>
     /* ====== بوابة كود الوصول ====== */
     #nani-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#FAF3E7;padding:20px;overflow:auto}
@@ -1166,7 +1171,7 @@
     var firstWeek = P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && !window.__naniShowAll;
     var shown = firstWeek ? lines.slice(0,3) : lines;
     card.innerHTML = '<h3>☀️ النهاردة وراكي</h3>' +
-      (P && P.timesSet && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works ? ' — شغلك ' + fmtTimeAr(P.workFrom||'') + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
+      (P && P.timesSet && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works && P.workFrom ? ' — شغلك ' + fmtTimeAr(P.workFrom) + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
       (firstWeek ? '<p class="sub">أول أسبوع: ' + AR(shown.length) + ' خطوات صغيرة بس من ' + AR(lines.length) + '. الباقي موجود لما تبقي جاهزة.</p>' : '') +
       shown.map(function(l){ return '<button type="button" class="ts-line" data-ts-go="' + l.pack + '"><span class="e">' + l.e + '</span><span>' + l.html + '</span></button>'; }).join('') +
       (P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && lines.length > 3
@@ -1374,13 +1379,14 @@
       return '<div class="pk-row"><div class="pk-cells">' + cols.map(function(c, ci){
         var v = r[ci] == null ? '' : r[ci];
         if (c.t === 'chk') return '<div class="pk-cell chkc"><label class="pk-ck"><input type="checkbox" data-lr="' + ri + '" data-lc="' + ci + '"' + (v ? ' checked' : '') + '><span>' + esc(c.n) + '</span></label></div>';
-        var inp = c.t === 'date' ? 'type="date"' : (c.t === 'num' ? 'type="text" inputmode="decimal"' : 'type="text"');
+        var inp = c.t === 'date' ? 'type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" data-datecell="1"' : (c.t === 'num' ? 'type="text" inputmode="decimal"' : 'type="text"');
         var extra = '';
         if (dateCol != null && ci == dateCol && v){
           var d = Math.round((new Date(v + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
-          extra = '<span class="pk-days' + (d < 0 ? ' past' : d <= 7 ? ' soon' : '') + '">' + (d < 0 ? 'عدّى' : d === 0 ? 'النهاردة!' : 'فاضل ' + AR(d) + ' يوم') + '</span>';
+          extra = '<span class="pk-days' + (d < 0 ? ' past' : d <= 7 ? ' soon' : '') + '">' + (d < 0 ? 'عدّى' : d === 0 ? 'النهاردة!' : (d===1?'فاضل يوم واحد':d===2?'فاضل يومين':'فاضل ' + AR(d) + ' أيام')) + '</span>';
         }
-        return '<div class="pk-cell"><label>' + esc(c.n) + '</label><input ' + inp + ' value="' + esc(v) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + extra + '</div>';
+        var disp = c.t==='date' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().map(function(x){return AR(+x);}).join('/') : v;
+        return '<div class="pk-cell"><label>' + esc(c.n) + '</label><input ' + inp + ' value="' + esc(disp) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + extra + '</div>';
       }).join('') + '</div><button type="button" class="pk-del" data-ldel="' + ri + '" aria-label="مسح الصف">×</button></div>';
     }).join('') + '<button type="button" class="pk-add" data-ladd="1">＋ إضافة سطر</button>';
   }
@@ -1439,7 +1445,7 @@
   /* ---------- أسئلة أول دخول ---------- */
   var draft = null, step = 0, quizEditing = false;
   function blankProfile(){
-    return {momName:'', vacationNow:0, kids:[{name:'',age:'',stage:'prim'}], wake:'', school:'', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
+    return {momName:'', vacationNow:0, kids:[{name:'',age:'',stage:'prim'}], wake:'', school:'', transport:'me', works:false, workType:'', workFrom:'', workTo:'', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
   }
   function openQuiz(editing){
     var P = prof();
@@ -1548,6 +1554,33 @@
       return '<button type="button" class="qz-chip' + (cur===o[0]?' on':'') + '" data-q-' + attr + '="' + esc(o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div>';
   }
+
+  function timeSel(id, val){
+    var h='', m='', ap='صباحًا';
+    if (val){ var p=val.split(':'); var hh=+p[0]; ap=hh>=12?'مساءً':'صباحًا'; h=String(hh%12||12); m=p[1]; }
+    var opts=function(vals,cur,ph){ return '<option value="">'+ph+'</option>'+vals.map(function(v){return '<option value="'+v+'"'+(String(v)===String(cur)?' selected':'')+'>'+AR(v)+'</option>';}).join(''); };
+    var sel='style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:50px"';
+    return '<select data-time-h="'+id+'" aria-label="الساعة" '+sel+'>'+opts([1,2,3,4,5,6,7,8,9,10,11,12],h,'الساعة')+'</select>'+
+      '<select data-time-m="'+id+'" aria-label="الدقيقة" '+sel+'>'+opts(['00','15','30','45'],m,'الدقيقة')+'</select>'+
+      '<select data-time-ap="'+id+'" aria-label="صباحًا أو مساءً" '+sel+'><option'+(ap==='صباحًا'?' selected':'')+'>صباحًا</option><option'+(ap==='مساءً'?' selected':'')+'>مساءً</option></select>';
+  }
+  function readTime(ov,id){
+    var h=ov.querySelector('[data-time-h="'+id+'"]'), m=ov.querySelector('[data-time-m="'+id+'"]'), ap=ov.querySelector('[data-time-ap="'+id+'"]');
+    if(!h||!h.value) return '';
+    var hh=+h.value%12; if(ap&&ap.value==='مساءً') hh+=12;
+    return String(hh).padStart(2,'0')+':'+((m&&m.value)||'00');
+  }
+  function dateSel(val){
+    var y='',mo='',d=''; if(val){var p=val.split('-');y=p[0];mo=String(+p[1]);d=String(+p[2]);}
+    var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var sel='style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:50px"';
+    var days=''; for(var i=1;i<=31;i++) days+='<option value="'+i+'"'+(String(i)===d?' selected':'')+'>'+AR(i)+'</option>';
+    var mos=months.map(function(n,i){return '<option value="'+(i+1)+'"'+(String(i+1)===mo?' selected':'')+'>'+n+'</option>';}).join('');
+    var yrs=''; var cy=new Date().getFullYear(); for(var j=cy;j<=cy+2;j++) yrs+='<option value="'+j+'"'+(String(j)===y?' selected':'')+'>'+AR(j)+'</option>';
+    return '<select id="q-exam-d" aria-label="اليوم" '+sel+'><option value="">اليوم</option>'+days+'</select>'+
+      '<select id="q-exam-m" aria-label="الشهر" '+sel+'><option value="">الشهر</option>'+mos+'</select>'+
+      '<select id="q-exam-y" aria-label="السنة" '+sel+'><option value="">السنة</option>'+yrs+'</select>';
+  }
   function stepHtml(key){
     if (key === 'mom') return '<h3>🤎 أهلًا بيكي في ناني — اسمك إيه؟</h3><p class="qz-sub">عشان ناني تناديكي باسمك في التحية والملخص. لو مش عايزة، تخطي عادي.</p>' +
       '<div class="qz-kid"><input type="text" id="q-mom-name" placeholder="اسمك" value="' + esc(draft.momName||'') + '"></div>';
@@ -1559,10 +1592,10 @@
       }).join('') +
       '<button type="button" class="ts-btn ghost" id="qk-add">＋ ولد تاني</button>';
     if (key === 'wake') return '<h3>⏰ بتصحوا الساعة كام؟</h3><p class="qz-sub">ومين بيوصّل المدرسة؟ منه يتصاغ روتين الصبح وتذكيراته.</p>' +
-      '<div class="qz-row"><label>الصحيان</label><input type="time" id="q-wake" value="' + esc(draft.wake||'06:30') + '"></div>' +
-      '<p class="qz-sub" id="q-wake-ar" style="margin:2px 0 8px">الصحيان ' + fmtTimeAr(draft.wake||'06:30') + '</p>' +
-      '<div class="qz-row"><label>المدرسة بتبدأ</label><input type="time" id="q-school" value="' + esc(draft.school||'07:30') + '"></div>' +
-      '<p class="qz-sub" id="q-school-ar" style="margin:2px 0 8px">المدرسة ' + fmtTimeAr(draft.school||'07:30') + '</p>' +
+      '<div class="qz-row"><label>الصحيان</label>' + timeSel('q-wake', draft.wake||'') + '</div>' +
+      '<p class="qz-sub" id="q-wake-ar" style="margin:2px 0 8px">' + (draft.wake ? 'الصحيان ' + fmtTimeAr(draft.wake) : 'سيبيها فاضية لو مش عايزة تحددي') + '</p>' +
+      '<div class="qz-row"><label>المدرسة بتبدأ</label>' + timeSel('q-school', draft.school||'') + '</div>' +
+      '<p class="qz-sub" id="q-school-ar" style="margin:2px 0 8px">' + (draft.school ? 'المدرسة ' + fmtTimeAr(draft.school) : '') + '</p>' +
       '<p class="qz-sub" style="margin-top:12px">مين بيوصّل؟</p>' +
       chips('transport', [['me','أنا'],['dad','باباهم'],['bus','باص المدرسة'],['alone','بيروحوا لوحدهم']], draft.transport);
     if (key === 'pain') return '<h3>😵‍💫 أكبر وجع دلوقتي؟</h3><p class="qz-sub">هنبدأ من ده — يتصدر الرئيسية وملخص النهاردة.</p>' +
@@ -1572,17 +1605,18 @@
     if (key === 'help') return '<h3>🤝 مين بيساعدك في البيت؟</h3><p class="qz-sub">منه يتوزع التنضيف — ما تشيليش كله لوحدك.</p>' +
       chips('help', [['alone','لوحدي'],['maid','فيه شغالة'],['family','أهلي بيساعدوا'],['kids','الولاد بيشاركوا']], draft.help);
     if (key === 'exams') return '<h3>📝 امتحاناتهم إمتى؟</h3><p class="qz-sub">منه تتبني خطة الـ١٤ يوم ويظهر العدّاد في ملخصك. لو لسه مش معروف، تخطي.</p>' +
-      '<div class="qz-row"><label>أول امتحان</label><input type="date" id="q-exam" value="' + esc(draft.examDate||'') + '" style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:50px"></div>' +
+      '<div class="qz-row"><label>أول امتحان</label>' + dateSel(draft.examDate||'') + '</div>' +
       '<p class="qz-sub" id="q-exam-ar" style="margin:2px 0 8px">' + (draft.examDate ? 'أول امتحان: ' + fmtDateAr(draft.examDate) : '') + '</p>';
     if (key === 'budget') return '<h3>💰 ميزانية البيت في حدود كام؟</h3><p class="qz-sub">رقم تقريبي شهري — منه تبدأ صفحة الميزانية جاهزة مش فاضية.</p>' +
       chips('budget', [['8000','حوالي ٨ آلاف'],['12000','حوالي ١٢ ألف'],['18000','حوالي ١٨ ألف'],['25000','٢٥ ألف أو أكتر']], draft.budgetRange);
     if (key === 'work') return '<h3>💼 شغلك دوام ثابت ولا مرن؟</h3><p class="qz-sub">منه تتوزع المهام على اليوم حوالين شغلك.</p>' +
       chips('worktype', [['fixed','دوام ثابت'],['flex','مرن / من البيت'],['none','البيت شغلي']], draft.workType) +
       (draft.workType === 'fixed'
-        ? '<div class="qz-row"><label>من</label><input type="time" id="q-wfrom" value="' + esc(draft.workFrom||'09:00') + '"></div>' +
-          '<p class="qz-sub" id="q-wfrom-ar" style="margin:2px 0 8px">من ' + fmtTimeAr(draft.workFrom||'09:00') + '</p>' +
-          '<div class="qz-row"><label>لـ</label><input type="time" id="q-wto" value="' + esc(draft.workTo||'15:00') + '"></div>' +
-          '<p class="qz-sub" id="q-wto-ar" style="margin:2px 0 8px">لـ' + fmtTimeAr(draft.workTo||'15:00') + '</p>' : '');
+        ? '<p class="qz-sub">مواعيد الشغل اختيارية — سيبيها فاضية لو مش عايزة تحدديها.</p>' +
+          '<div class="qz-row"><label>من</label>' + timeSel('q-wfrom', draft.workFrom||'') + '</div>' +
+          '<p class="qz-sub" id="q-wfrom-ar" style="margin:2px 0 8px">' + (draft.workFrom ? 'من ' + fmtTimeAr(draft.workFrom) : '') + '</p>' +
+          '<div class="qz-row"><label>لـ</label>' + timeSel('q-wto', draft.workTo||'') + '</div>' +
+          '<p class="qz-sub" id="q-wto-ar" style="margin:2px 0 8px">' + (draft.workTo ? 'لـ' + fmtTimeAr(draft.workTo) : '') + '</p>' : '');
     if (key === 'ruin') return '<h3>🆘 إيه اللي بيبوّظ أسبوعك عادة؟</h3><p class="qz-sub">إجابتك تدخل خطة الإنقاذ — عشان اليوم اللي يبوظ يبقى له خطة جاهزة.</p>' +
       chips('ruin', [['مرض الولاد','مرض الولاد'],['شغل مفاجئ','شغل مفاجئ'],['ضيوف على غفلة','ضيوف على غفلة'],['دروس كتير','دروس كتير'],['يوم كسل','يوم كسل وتعب']], draft.ruin);
     return '';
@@ -1593,7 +1627,7 @@
     var examLine = '';
     if (draft && draft.examDate){
       var d = Math.round((new Date(draft.examDate + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
-      examLine = '<div class="ts-line" style="cursor:default"><span class="e">📝</span><span>عدّاد الامتحانات شغال: أول امتحان ' + fmtDateAr(draft.examDate) + (d >= 0 ? ' — فاضل <b>' + AR(d) + ' يوم</b>' : '') + '</span></div>';
+      examLine = '<div class="ts-line" style="cursor:default"><span class="e">📝</span><span>عدّاد الامتحانات شغال: أول امتحان ' + fmtDateAr(draft.examDate) + (d >= 0 ? ' — فاضل <b>' + AR(d) + (d===1?' يوم':d===2?' يومين':' أيام') + '</b>' : '') + '</span></div>';
     }
     return '<h3>🌸 ده أسبوعك يا ' + esc((draft && draft.momName && draft.momName.trim()) || S.name || 'قمر') + '</h3>' +
       '<p class="qz-sub">اتصاغ على إجاباتك' + (kids.length ? ' — ' + kids.map(function(k){ return '<b>' + esc(k.name.trim()) + '</b> (' + stageName(k.stage || 'prim') + ')'; }).join(' و') + ' كل واحد له بلانره في الأسبوع الدراسي' : '') + '. أول أسبوع ٣ خطوات صغيرة بس — دي بداية النهاردة:</p>' +
@@ -1623,18 +1657,23 @@
       var mn = ov.querySelector('#q-mom-name'); if (mn) draft.momName = mn.value;
       ov.querySelectorAll('[data-qk-name]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-name')].name = inp.value; });
       ov.querySelectorAll('[data-qk-age]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-age')].age = inp.value; });
-      var w = ov.querySelector('#q-wake'); if (w && w.value){ draft.wake = w.value; draft.timesSet = 1; }
-      var sc = ov.querySelector('#q-school'); if (sc && sc.value) draft.school = sc.value;
-      var wf = ov.querySelector('#q-wfrom'); if (wf) draft.workFrom = wf.value;
-      var wt = ov.querySelector('#q-wto'); if (wt) draft.workTo = wt.value;
-      var ex = ov.querySelector('#q-exam'); if (ex) draft.examDate = ex.value;
+      if (ov.querySelector('[data-time-h="q-wake"]')){ draft.wake = readTime(ov,'q-wake'); draft.timesSet = draft.wake ? 1 : 0; }
+      if (ov.querySelector('[data-time-h="q-school"]')) draft.school = readTime(ov,'q-school');
+      if (ov.querySelector('[data-time-h="q-wfrom"]')) draft.workFrom = readTime(ov,'q-wfrom');
+      if (ov.querySelector('[data-time-h="q-wto"]')) draft.workTo = readTime(ov,'q-wto');
+      var exd = ov.querySelector('#q-exam-d');
+      if (exd){ var exm=ov.querySelector('#q-exam-m'), exy=ov.querySelector('#q-exam-y');
+        draft.examDate = (exd.value && exm.value && exy.value) ? exy.value+'-'+String(exm.value).padStart(2,'0')+'-'+String(exd.value).padStart(2,'0') : ''; }
     }
-    [['#q-wake','#q-wake-ar','الصحيان '],['#q-school','#q-school-ar','المدرسة '],['#q-wfrom','#q-wfrom-ar','من '],['#q-wto','#q-wto-ar','لـ']].forEach(function(cfg){
-      var inp = ov.querySelector(cfg[0]), out = ov.querySelector(cfg[1]);
-      if (inp && out) inp.addEventListener('input', function(){ out.textContent = cfg[2] + fmtTimeAr(inp.value); });
+    [['q-wake','#q-wake-ar','الصحيان '],['q-school','#q-school-ar','المدرسة '],['q-wfrom','#q-wfrom-ar','من '],['q-wto','#q-wto-ar','لـ']].forEach(function(cfg){
+      var out = ov.querySelector(cfg[1]);
+      ov.querySelectorAll('[data-time-h="'+cfg[0]+'"],[data-time-m="'+cfg[0]+'"],[data-time-ap="'+cfg[0]+'"]').forEach(function(inp){
+        inp.addEventListener('change', function(){ var v=readTime(ov,cfg[0]); if(out) out.textContent = v ? cfg[2] + fmtTimeAr(v) : ''; });
+      });
     });
-    var exInp = ov.querySelector('#q-exam'), exOut = ov.querySelector('#q-exam-ar');
-    if (exInp && exOut) exInp.addEventListener('input', function(){ exOut.textContent = exInp.value ? 'أول امتحان: ' + fmtDateAr(exInp.value) : ''; });
+    var exOut = ov.querySelector('#q-exam-ar');
+    ['#q-exam-d','#q-exam-m','#q-exam-y'].forEach(function(sel){ var inp=ov.querySelector(sel);
+      if (inp) inp.addEventListener('change', function(){ collect(); if(exOut) exOut.textContent = draft.examDate ? 'أول امتحان: ' + fmtDateAr(draft.examDate) : ''; }); });
     ov.querySelectorAll('[data-qk-del]').forEach(function(b){ b.addEventListener('click', function(){ collect(); draft.kids.splice(+b.getAttribute('data-qk-del'),1); renderQuiz(editing); }); });
     var add = ov.querySelector('#qk-add'); if (add) add.addEventListener('click', function(){ collect(); draft.kids.push({name:'',age:'',stage:'prim'}); renderQuiz(editing); });
     [['transport','transport'],['pain','pain'],['cook','cook'],['help','help'],['budget','budgetRange'],['worktype','workType'],['ruin','ruin']].forEach(function(pair){
@@ -2174,6 +2213,54 @@
   }
   function run(){ try { arabize(document.querySelector('main')); arabize(document.getElementById('nani-quiz')); } catch(e){} }
   setInterval(run, 1500); run();
+})();
+</script>
+
+<script>
+/* جولة انستينكت ٦: تايلات عاداتي/رمضان تشتغل فعليًا + فهرس صفحات طويلة + اختصارات أيام */
+(function(){
+  function flash(el){ if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},1800); }
+  function showView(id){ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+id);});
+    document.querySelectorAll('nav.bottom [data-nav]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===(id==='house'?'house':id==='foryou'?'foryou':b.getAttribute('data-nav')));}); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest && e.target.closest('[data-go="habits"],[data-go="ramadan-locked"]');
+    if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if(t.getAttribute('data-go')==='habits'){
+      showView('foryou');
+      var tries=0, iv=setInterval(function(){ tries++;
+        var c=document.getElementById('mom-card');
+        if(c){ clearInterval(iv); setTimeout(function(){flash(c);},80); }
+        if(tries>40) clearInterval(iv);
+      },100);
+    } else {
+      showView('house');
+      var house=document.getElementById('view-house');
+      var note=document.getElementById('ramadan-note');
+      if(!note && house){ note=document.createElement('div'); note.className='card'; note.id='ramadan-note';
+        note.innerHTML='<h3>🌙 رمضان مرتب</h3><p class="sub">بيفتح في رمضان — موجود في باقتك 🤎 هتلاقيه هنا قبل الشهر بأسبوعين بمنيو الفطار والسحور وروتين العبادة، من غير ما تدفعي حاجة زيادة.</p>';
+        var hub=house.querySelector('.pk-hub'); if(hub && hub.nextSibling) house.insertBefore(note,hub.nextSibling); else house.appendChild(note); }
+      setTimeout(function(){flash(note);},80);
+    }
+  }, true);
+  var SHORT={'السبت':'سبت','الأحد':'أحد','الاثنين':'اتنين','الثلاثاء':'تلات','الأربعاء':'أربع','الخميس':'خميس','الجمعة':'جمعة'};
+  function shortenDays(){ document.querySelectorAll('th').forEach(function(th){ var tx=th.textContent.trim(); if(SHORT[tx]) th.textContent=SHORT[tx]; }); }
+  function pageIndex(){
+    ['budget','vacation','exams'].forEach(function(id){
+      var view=document.getElementById('view-'+id); if(!view||view.querySelector('.page-index')) return;
+      var cards=[].slice.call(view.querySelectorAll('.card')).filter(function(c){return c.querySelector('h3');});
+      if(cards.length<3) return;
+      var nav=document.createElement('div'); nav.className='page-index'; nav.setAttribute('aria-label','فهرس الصفحة');
+      cards.forEach(function(c,i){ if(!c.id) c.id=id+'-card-'+i;
+        var b=document.createElement('button'); b.type='button'; b.textContent=c.querySelector('h3').textContent.trim();
+        b.addEventListener('click',function(){flash(c);}); nav.appendChild(b); });
+      var sub=view.querySelector('.sec-sub');
+      if(sub&&sub.nextSibling) view.insertBefore(nav,sub.nextSibling); else view.insertBefore(nav,view.firstChild);
+    });
+    shortenDays();
+  }
+  var tries=0, iv=setInterval(function(){ tries++; pageIndex();
+    if(document.querySelector('#view-budget .page-index')||tries>240) clearInterval(iv); },500);
 })();
 </script>
 </body>

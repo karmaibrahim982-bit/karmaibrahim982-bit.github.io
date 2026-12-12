@@ -266,7 +266,7 @@
       return '<div class="pk-row"><div class="pk-cells">' + cols.map(function(c, ci){
         var v = r[ci] == null ? '' : r[ci], lab = '<label>' + E(c.n) + '</label>';
         if (c.t === 'chk') return '<div class="pk-cell chkc"><label class="pk-ck"><input type="checkbox" data-lr="' + ri + '" data-lc="' + ci + '"' + (v ? ' checked' : '') + '><span>' + E(c.n) + '</span></label></div>';
-        var inp = c.t === 'date' ? 'type="date"' : (c.t === 'num' ? 'type="text" inputmode="decimal"' : 'type="text"');
+        var inp = c.t === 'date' ? 'type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" data-datecell="1"' : (c.t === 'num' ? 'type="text" inputmode="decimal"' : 'type="text"');
         var extra = '';
         if (dateCol != null && ci == dateCol && v){
           var d = Math.round((new Date(v + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
@@ -276,7 +276,8 @@
         if (c.t === 'date' && v){
           try { arDate = '<span class="pk-days">' + new Date(v + 'T00:00:00').toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}) + '</span>'; } catch(e){}
         }
-        return '<div class="pk-cell">' + lab + '<input ' + inp + ' value="' + E(v) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + arDate + extra + '</div>';
+        var disp = c.t==='date' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().map(function(x){return AR(+x);}).join('/') : v;
+        return '<div class="pk-cell">' + lab + '<input ' + inp + ' value="' + E(disp) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + arDate + extra + '</div>';
       }).join('') + '</div><button type="button" class="pk-del" data-ldel="' + ri + '" aria-label="مسح الصف">×</button></div>';
     }).join('');
     var tot = '';
@@ -322,12 +323,14 @@
   document.addEventListener('input', function(e){
     var t = e.target, box = t.closest && t.closest('[data-list]');
     if (box && t.hasAttribute('data-lr')){
-      var key = box.getAttribute('data-list'); S.lists[key][+t.getAttribute('data-lr')][+t.getAttribute('data-lc')] = t.value; save();
-      if (t.type === 'date' || box.getAttribute('data-sum') != null){
+      var key = box.getAttribute('data-list'); var val=t.value;
+      if(t.hasAttribute('data-datecell')){ var dm=String(val).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); val=dm?dm[3]+'-'+String(dm[2]).padStart(2,'0')+'-'+String(dm[1]).padStart(2,'0'):''; }
+      S.lists[key][+t.getAttribute('data-lr')][+t.getAttribute('data-lc')] = val; save();
+      if (t.hasAttribute('data-datecell') || box.getAttribute('data-sum') != null){
         /* لا نعيد الرسم أثناء الكتابة؛ نحدّث الإجمالي فقط */
         var totEl = box.querySelector('.pk-tot b'), sc = box.getAttribute('data-sum');
         if (sc != null && totEl) totEl.textContent = AR(Math.round(listNum(key, +sc) * 100) / 100);
-        if (t.type === 'date'){ listRender(box); }
+        if (t.hasAttribute('data-datecell') && val){ listRender(box); }
       }
       budgetCalc();
     }
