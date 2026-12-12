@@ -281,32 +281,52 @@
         .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none;transition:none}
       }
 
-      /* ---------- what is nani (v5) ---------- */
-      .what-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1080px;margin:10px auto 0}
-      @media (max-width:900px){.what-grid{grid-template-columns:minmax(0,1fr);max-width:460px}}
-      .what-card{border-radius:28px;padding:26px 22px 24px;text-align:center;border:1.5px solid var(--line);
-        box-shadow:0 14px 34px rgba(67,39,18,.10);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-      .what-card:hover,.what-card:active{transform:translateY(-6px) scale(1.015);box-shadow:0 22px 44px rgba(67,39,18,.16)}
-      .what-card.house{background:linear-gradient(165deg,#EEF1E2,#FFFDF8 62%);border-color:#CBD3AC}
-      .what-card.kids{background:linear-gradient(165deg,#FCEFD2,#FFFDF8 62%);border-color:#F0D29A}
-      .what-card.foryou{background:linear-gradient(165deg,#FDE7EE,#FFFDF8 62%);border-color:#F3C6D3}
-      .what-emoji{font-size:40px;line-height:1;display:block;margin-bottom:6px}
-      .what-card h3{font-size:27px;margin-bottom:4px}
-      .what-card p{color:var(--muted);font-size:16px;min-height:56px}
-      .what-shot{margin:16px auto 4px;max-width:300px;border-radius:24px;overflow:hidden;
-        border:3px solid #fff;box-shadow:0 16px 34px rgba(107,66,38,.20)}
-      .what-shot img{width:100%;height:auto;display:block}
-      @keyframes whatFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
-      .what-card .what-shot{animation:whatFloat 5.5s ease-in-out infinite}
-      .what-card.kids .what-shot{animation-delay:1.2s}
-      .what-card.foryou .what-shot{animation-delay:2.4s}
-      .what-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
-      .what-chips span{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;
-        padding:3px 13px;font-size:14px;font-weight:700;color:var(--brown)}
+
+      /* ---------- what is nani (v6: image + explanation rows) ---------- */
+      .what-rows{display:grid;gap:28px;max-width:1080px;margin:8px auto 0}
+      .what-row{
+        display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+        gap:46px;align-items:center;border:1.5px solid var(--line);
+        border-radius:32px;padding:34px;box-shadow:0 16px 38px rgba(67,39,18,.10);
+        transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+      }
+      .what-row:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(67,39,18,.15)}
+      .what-row.house{background:linear-gradient(150deg,#EEF1E2,#FFFDF8 58%);border-color:#CBD3AC}
+      .what-row.kids{background:linear-gradient(150deg,#FCEFD2,#FFFDF8 58%);border-color:#F0D29A}
+      .what-row.foryou{background:linear-gradient(150deg,#FDE7EE,#FFFDF8 58%);border-color:#F3C6D3}
+      .what-art{position:relative;min-width:0}
+      .what-art img{
+        width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;
+        border-radius:26px;border:4px solid rgba(255,255,255,.9);
+        box-shadow:0 20px 42px rgba(107,66,38,.22);
+        transition:transform .55s cubic-bezier(.2,.8,.2,1);
+      }
+      .what-row:hover .what-art img{transform:scale(1.018) rotate(-.35deg)}
+      .what-badge{
+        position:absolute;bottom:16px;inset-inline-end:16px;z-index:2;
+        background:var(--mustard);color:#432712;font-weight:700;font-size:14.5px;
+        padding:7px 16px;border-radius:999px;font-family:"Baloo Bhaijaan 2",sans-serif;
+        box-shadow:0 6px 16px rgba(67,39,18,.25);
+      }
+      .what-row.house .what-badge{background:#DCE3C2}
+      .what-row.foryou .what-badge{background:#F8CBD8}
+      .what-copy{min-width:0}
+      .what-copy .tag{margin-bottom:10px}
+      .what-copy h3{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:8px}
+      .what-copy .what-lead{color:var(--muted);font-size:18px;max-width:34em}
+      .what-copy .chips{margin:16px 0 22px}
+      .what-copy .inside{gap:18px}
+      .what-copy .inside-group h3{font-size:20px}
+      @media (max-width:860px){
+        .what-rows{gap:22px}
+        .what-row{grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 20px 28px;border-radius:28px}
+        .what-art{max-width:460px;width:100%;margin-inline:auto}
+        .what-copy h3{font-size:32px}
+        .what-copy .what-lead{font-size:17px}
+      }
       @media (prefers-reduced-motion: reduce){
-        .what-card .what-shot{animation:none!important}
-        .what-card{transition:none}
-        .what-card:hover,.what-card:active{transform:none}
+        .what-row,.what-art img{transition:none}
+        .what-row:hover,.what-row:hover .what-art img{transform:none}
       }
 </style>
   </head>
@@ -552,12 +572,12 @@
             <h1>أنظمة جاهزة لحياة الأم والبيت… <span class="hl">مش بلانر فاضي تستنّي تملّيه</span></h1>
             <p class="lede">ناني نظام <strong>جاهز ومتولّد على بياناتك إنتِ</strong>: المذاكرة والواجبات والروتين والأكل والمواعيد — مكتوب ومتقسم خطوة بخطوة، وإنتِ بس تنفذي. زي ما يكون عندك ناني شغلتها ترتّب الأسبوع كله… بس على ورق.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="#product">اكتشفي أول باقة</a>
+              <a class="btn btn-primary" href="#product">اكتشفي الباقة الشاملة</a>
               <a class="btn btn-ghost" href="#lineup">شوفيها من جوّه</a>
             </div>
             <p class="hero-note">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.7-9C.7 8.9 2.4 5 5.9 5c2 0 3.4 1.1 4.1 2.3h4C14.7 6.1 16.1 5 18.1 5c3.5 0 5.2 3.9 3.6 7-2.2 4.3-9.7 9-9.7 9Z" fill="#C96F4A" transform="scale(.92) translate(1,0)"/></svg>
-              أول باقة وصلت: «المذاكرة مش خناقة» — باقة الأسبوع المدرسي
+              الباقة الشاملة: البيت والولاد وليكي — كل حاجة في مكان واحد
             </p>
           </div>
           <div class="hero-art">
@@ -570,9 +590,9 @@
       </div>
 
       <!-- ======= NUMBERS ======= -->
-      <div class="numbers" aria-label="الباقة الأولى بالأرقام">
+      <div class="numbers" aria-label="ناني بالأرقام">
         <div class="wrap numbers-grid">
-          <div class="num"><div class="n" data-count="30">30</div><div class="t">صفحة في الباقة الأولى</div></div>
+          <div class="num"><div class="n" data-count="30">30</div><div class="t">صفحة مذاكرة جوه الشاملة</div></div>
           <div class="num"><div class="n" data-count="2">2</div><div class="t">نسختان: ابتدائي + إعدادي/ثانوي</div></div>
           <div class="num"><div class="n" data-count="20">20</div><div class="t">فكرة لانش بوكس جاهزة</div></div>
           <div class="num"><div class="n" data-count="10">10</div><div class="t">وجبات سريعة في ٢٠ دقيقة أو أقل</div></div>
@@ -665,7 +685,7 @@
       <section id="product">
         <div class="wrap">
           <div class="sec-head">
-            <span class="tag">أول باقة من ناني</span>
+            <span class="tag">جوه الباقة الشاملة</span>
             <h2>المذاكرة مش خناقة — باقة الأسبوع المدرسي</h2>
             <p>أسبوع مدرسة كامل، متظبط برّه دماغك: مذاكرة وواجبات وروتين وأكل — على ورق واضح، خطوة بخطوة.</p>
           </div>
@@ -809,27 +829,45 @@
             <h2>ناني عبارة عن إيه؟</h2>
             <p>باقة شاملة واحدة على موبايلك، متقسمة على حياتك — خطة جاهزة مكتوبة بدالك، مش بلانر فاضي.</p>
           </div>
-          <div class="what-grid">
-            <article class="what-card house card">
-              <span class="what-emoji" aria-hidden="true">🏡</span>
-              <h3>البيت</h3>
-              <p>أكل وتنضيف وميزانية ومخزون — كل اللي يخص البيت في مكان واحد.</p>
-              <div class="what-shot"><img data-b64="assets/img-6.webp.b64" alt="قسم البيت في تطبيق ناني" width="520" height="583" loading="lazy" /></div>
-              <div class="what-chips"><span>🍲 ٣٠ فكرة غدا</span><span>🧹 تنضيف أسبوعي</span><span>🏠 مخزون البيت</span></div>
+          <div class="what-rows">
+            <article class="what-row house card">
+              <div class="what-art">
+                <img data-b64="assets/img-9.webp.b64" alt="ناني بترتب مطبخ وبيت دافئ، جنبها خضار وقائمة مهام" width="754" height="1000" loading="lazy" />
+                <span class="what-badge">جوه الشاملة ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🏡 قسم البيت</span>
+                <h3>البيت مترتب من غير ما يفضل في دماغك</h3>
+                <p class="what-lead">الأكل والتنضيف والميزانية والمخزون في مكان واحد، بخطوات جاهزة تنفذيها على طول.</p>
+                <div class="chips"><span class="chip">أكل وسوق</span><span class="chip">تنضيف أسبوعي</span><span class="chip">ميزانية ومخزون</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>الأكل من غير حيرة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>جدول أكل أسبوعي + أفكار غدا جاهزة على قد ميزانيتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>قائمة سوق جاهزة على نفس الوجبات، من غير نسيان</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>بيت أهدى وفلوس أوضح</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خريطة تنضيف أسبوعية خفيفة، مهمة واحدة في اليوم</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ميزانية ومصاريف واضحة + مخزون البيت يقولك ناقصك إيه</li></ul></div></div>
+              </div>
             </article>
-            <article class="what-card kids card">
-              <span class="what-emoji" aria-hidden="true">🎒</span>
-              <h3>الولاد</h3>
-              <p>مذاكرة وامتحانات وإجازة — كل اللي يخص ولادك في مكان واحد.</p>
-              <div class="what-shot"><img data-b64="assets/img-7.webp.b64" alt="قسم الولاد في تطبيق ناني" width="520" height="540" loading="lazy" /></div>
-              <div class="what-chips"><span>📚 بلانر مذاكرة</span><span>📝 خطة امتحانات</span><span>🏖️ إجازة مرتبة</span></div>
+            <article class="what-row kids card">
+              <div class="what-art">
+                <img src="assets/cover.webp" alt="غلاف المذاكرة مش خناقة — ناني مع طفلين بيذاكروا حوالين الترابيزة" width="900" height="1200" loading="lazy" />
+                <span class="what-badge">جوه الشاملة ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🎒 قسم الولاد</span>
+                <h3>المذاكرة مش خناقة</h3>
+                <p class="what-lead">أسبوع الولاد كله متظبط برّه دماغك: مذاكرة وواجبات وامتحانات وإجازة، خطوة بخطوة.</p>
+                <div class="chips"><span class="chip">ابتدائي</span><span class="chip">إعدادي / ثانوي</span><span class="chip">خطة جاهزة لكل ولد</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>المذاكرة والمتابعة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بلانر مذاكرة لكل ولد باسمه، على حسب مرحلته</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة امتحانات وعدّاد يقولك فاضل كام يوم</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#E3A72F"></span>لما الدنيا تلخبط</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة إنقاذ لما الأسبوع يبوظ، ترجعي من غير جلد ذات</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>إجازة مرتبة بأنشطة وروتين خفيف للولاد</li></ul></div></div>
+              </div>
             </article>
-            <article class="what-card foryou card">
-              <span class="what-emoji" aria-hidden="true">🌸</span>
-              <h3>ليكي</h3>
-              <p>روتينك ودماغك وعاداتك — الجزء اللي يخصك انتي، وتقرير أسبوعك.</p>
-              <div class="what-shot"><img data-b64="assets/img-8.webp.b64" alt="قسم ليكي في تطبيق ناني" width="520" height="527" loading="lazy" /></div>
-              <div class="what-chips"><span>🌅 روتيني</span><span>🧠 دماغي</span><span>📊 تقرير أسبوعك</span></div>
+            <article class="what-row foryou card">
+              <div class="what-art">
+                <img data-b64="assets/img-10.webp.b64" alt="ناني في ركن وردي هادئ مع شاي وبلانر وورد" width="754" height="1000" loading="lazy" />
+                <span class="what-badge">جوه الشاملة ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🌸 قسم ليكي</span>
+                <h3>ليكي انتي، مش بس للبيت والولاد</h3>
+                <p class="what-lead">روتينك ودماغك وعاداتك في ركن هادئ يخاطب البنوته اللي جواكي، وتشوفي إنجازك آخر الأسبوع.</p>
+                <div class="chips"><span class="chip">روتيني</span><span class="chip">دماغي</span><span class="chip">تقرير أسبوعك</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#D97B96"></span>يومك يبدأ أهدى</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>روتينك الصبح وليل، خطوات صغيرة على قد طاقتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ملخص صبح يقولك النهاردة وراكي إيه</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>دماغك وعاداتك</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>دماغك في مكان واحد، كل اللي شاغلك مكتوب برّه دماغك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>عاداتك وتقرير أسبوعك، تشوفي إنجازك بعينك</li></ul></div></div>
+              </div>
             </article>
           </div>
           <p style="text-align:center;margin:28px auto 6px;font-weight:700">أسئلة سريعة تصوغ خطتك + ملخص كل صبح + ضمان ٧ أيام</p>
