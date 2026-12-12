@@ -280,6 +280,34 @@
         .hero-art .arch,.hero-art .bubble,.deco,.btn-primary::after,.l-badge.live::before,.hero h1,.hero .lead,.hero .hero-ctas,.hero .hero-note{animation:none!important}
         .js .rv,.js .rv-l,.js .rv-r{opacity:1;transform:none;transition:none}
       }
+
+      /* ---------- what is nani (v5) ---------- */
+      .what-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1080px;margin:10px auto 0}
+      @media (max-width:900px){.what-grid{grid-template-columns:minmax(0,1fr);max-width:460px}}
+      .what-card{border-radius:28px;padding:26px 22px 24px;text-align:center;border:1.5px solid var(--line);
+        box-shadow:0 14px 34px rgba(67,39,18,.10);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+      .what-card:hover,.what-card:active{transform:translateY(-6px) scale(1.015);box-shadow:0 22px 44px rgba(67,39,18,.16)}
+      .what-card.house{background:linear-gradient(165deg,#EEF1E2,#FFFDF8 62%);border-color:#CBD3AC}
+      .what-card.kids{background:linear-gradient(165deg,#FCEFD2,#FFFDF8 62%);border-color:#F0D29A}
+      .what-card.foryou{background:linear-gradient(165deg,#FDE7EE,#FFFDF8 62%);border-color:#F3C6D3}
+      .what-emoji{font-size:40px;line-height:1;display:block;margin-bottom:6px}
+      .what-card h3{font-size:27px;margin-bottom:4px}
+      .what-card p{color:var(--muted);font-size:16px;min-height:56px}
+      .what-shot{margin:16px auto 4px;max-width:300px;border-radius:24px;overflow:hidden;
+        border:3px solid #fff;box-shadow:0 16px 34px rgba(107,66,38,.20)}
+      .what-shot img{width:100%;height:auto;display:block}
+      @keyframes whatFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
+      .what-card .what-shot{animation:whatFloat 5.5s ease-in-out infinite}
+      .what-card.kids .what-shot{animation-delay:1.2s}
+      .what-card.foryou .what-shot{animation-delay:2.4s}
+      .what-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+      .what-chips span{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;
+        padding:3px 13px;font-size:14px;font-weight:700;color:var(--brown)}
+      @media (prefers-reduced-motion: reduce){
+        .what-card .what-shot{animation:none!important}
+        .what-card{transition:none}
+        .what-card:hover,.what-card:active{transform:none}
+      }
 </style>
   </head>
   <body>
@@ -779,26 +807,32 @@
           <div class="sec-head">
             <span class="tag">ناني</span>
             <h2>ناني عبارة عن إيه؟</h2>
-            <p>باقة شاملة واحدة على موبايلك، خطة جاهزة مكتوبة بدالك.</p>
+            <p>باقة شاملة واحدة على موبايلك، متقسمة على حياتك — خطة جاهزة مكتوبة بدالك، مش بلانر فاضي.</p>
           </div>
-          <div style="text-align:center;margin:8px auto 26px;max-width:340px">
-            <img data-b64="assets/img-1.webp.b64" alt="الرئيسية في تطبيق ناني" width="520" height="1125" loading="lazy" style="width:100%;height:auto;border-radius:28px;border:3px solid #F3C6D3;box-shadow:0 18px 40px rgba(107,66,38,.18)" />
+          <div class="what-grid">
+            <article class="what-card house card">
+              <span class="what-emoji" aria-hidden="true">🏡</span>
+              <h3>البيت</h3>
+              <p>أكل وتنضيف وميزانية ومخزون — كل اللي يخص البيت في مكان واحد.</p>
+              <div class="what-shot"><img data-b64="assets/img-6.webp.b64" alt="قسم البيت في تطبيق ناني" width="520" height="583" loading="lazy" /></div>
+              <div class="what-chips"><span>🍲 ٣٠ فكرة غدا</span><span>🧹 تنضيف أسبوعي</span><span>🏠 مخزون البيت</span></div>
+            </article>
+            <article class="what-card kids card">
+              <span class="what-emoji" aria-hidden="true">🎒</span>
+              <h3>الولاد</h3>
+              <p>مذاكرة وامتحانات وإجازة — كل اللي يخص ولادك في مكان واحد.</p>
+              <div class="what-shot"><img data-b64="assets/img-7.webp.b64" alt="قسم الولاد في تطبيق ناني" width="520" height="540" loading="lazy" /></div>
+              <div class="what-chips"><span>📚 بلانر مذاكرة</span><span>📝 خطة امتحانات</span><span>🏖️ إجازة مرتبة</span></div>
+            </article>
+            <article class="what-card foryou card">
+              <span class="what-emoji" aria-hidden="true">🌸</span>
+              <h3>ليكي</h3>
+              <p>روتينك ودماغك وعاداتك — الجزء اللي يخصك انتي، وتقرير أسبوعك.</p>
+              <div class="what-shot"><img data-b64="assets/img-8.webp.b64" alt="قسم ليكي في تطبيق ناني" width="520" height="527" loading="lazy" /></div>
+              <div class="what-chips"><span>🌅 روتيني</span><span>🧠 دماغي</span><span>📊 تقرير أسبوعك</span></div>
+            </article>
           </div>
-          <div style="display:grid;gap:14px;max-width:640px;margin:0 auto">
-            <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 22px;text-align:center">
-              <div style="font-size:22px;font-weight:800">🏡 البيت</div>
-              <p style="margin:6px 0 0">أكل وتنضيف وميزانية ومخزون.</p>
-            </div>
-            <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 22px;text-align:center">
-              <div style="font-size:22px;font-weight:800">🎒 الولاد</div>
-              <p style="margin:6px 0 0">مذاكرة وامتحانات وإجازة.</p>
-            </div>
-            <div style="background:linear-gradient(160deg,#FDEEF2,var(--paper));border:1px solid #F3C6D3;border-radius:20px;padding:18px 22px;text-align:center">
-              <div style="font-size:22px;font-weight:800">🌸 ليكي</div>
-              <p style="margin:6px 0 0">روتينك ودماغك وعاداتك وتقرير أسبوعك.</p>
-            </div>
-          </div>
-          <p style="text-align:center;margin:24px auto 6px;font-weight:700">أسئلة سريعة تصوغ خطتك + ملخص كل صبح + ضمان ٧ أيام</p>
+          <p style="text-align:center;margin:28px auto 6px;font-weight:700">أسئلة سريعة تصوغ خطتك + ملخص كل صبح + ضمان ٧ أيام</p>
           <p style="text-align:center;margin:18px 0 6px"><a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اطلبي الشاملة — ٢٩٩ جنيه</a></p>
         </div>
       </section>
