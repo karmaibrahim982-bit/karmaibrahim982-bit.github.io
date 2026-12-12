@@ -870,6 +870,21 @@
 
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function AR(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  /* وقت عربي واضح: ٠٦:٣٠ صباحًا بدل 06:30 AM */
+  function fmtTimeAr(hm){
+    var m = String(hm||'').match(/^(\d{1,2}):(\d{2})/); if (!m) return AR(hm||'');
+    var hh = +m[1], period = hh < 12 ? 'صباحًا' : 'مساءً';
+    var h12 = hh % 12; if (h12 === 0) h12 = 12;
+    return AR(('0'+h12).slice(-2) + ':' + m[2]) + ' ' + period;
+  }
+  /* تاريخ عربي واضح: السبت ٢٧ ديسمبر ٢٠٢٦ بدل mm/dd/yyyy */
+  function fmtDateAr(ymdStr){
+    var m = String(ymdStr||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return '';
+    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    return days[d.getDay()] + ' ' + AR(+m[3]) + ' ' + months[+m[2]-1] + ' ' + AR(m[1]);
+  }
   function owned(k){ var A = window.NANI_ACCESS; return !A || A === 'all' || A.indexOf(k) > -1; }
   function prof(){ return (typeof S !== 'undefined' && S.profile) || null; }
   function satIdx(){ return (new Date().getDay() + 1) % 7; }
@@ -940,7 +955,10 @@
     }
     if (owned('ramadan')){
       var main = S.texts['rm:menu:1:'+di];
-      lines.push({pack:'ramadan', e:'🌙', html: main && main.trim() ? 'فطار النهاردة: <b>' + esc(main.trim()) + '</b>' : 'منيو رمضان لسه ما اتكتبش لليوم ده — جهزيه من باقة رمضان'});
+      var lunchTxt = (owned('food') && D.food && D.food.ROTATION && D.food.ROTATION[wi]) ? String(D.food.ROTATION[wi][di]||'') : '';
+      var normMeal = function(x){ return String(x||'').replace(/<[^>]*>/g,'').replace(/[\s،,.]+/g,' ').trim(); };
+      var dupMeal = main && main.trim() && lunchTxt && (normMeal(main) === normMeal(lunchTxt) || normMeal(lunchTxt).indexOf(normMeal(main)) > -1 || normMeal(main).indexOf(normMeal(lunchTxt)) > -1);
+      if (!dupMeal) lines.push({pack:'ramadan', e:'🌙', html: main && main.trim() ? 'فطار النهاردة: <b>' + esc(main.trim()) + '</b>' : 'منيو رمضان لسه ما اتكتبش لليوم ده — جهزيه من باقة رمضان'});
     }
     if (owned('vacation')){
       var act = S.texts['vc:w:0:'+di];
@@ -978,7 +996,7 @@
     var firstWeek = P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && !window.__naniShowAll;
     var shown = firstWeek ? lines.slice(0,3) : lines;
     card.innerHTML = '<h3>☀️ النهاردة وراكي</h3>' +
-      (P && P.wake ? '<p class="sub">صحيانك ' + AR(P.wake) + (P.school ? ' — المدرسة ' + AR(P.school) : '') + (P.works ? ' — شغلك ' + AR(P.workFrom||'') + (P.workTo ? ' لـ' + AR(P.workTo) : '') : '') + '</p>' : '') +
+      (P && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works ? ' — شغلك ' + fmtTimeAr(P.workFrom||'') + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
       (firstWeek ? '<p class="sub">أول أسبوع: ٣ خطوات صغيرة بس. الباقي موجود لما تبقي جاهزة.</p>' : '') +
       shown.map(function(l){ return '<button type="button" class="ts-line" data-ts-go="' + l.pack + '"><span class="e">' + l.e + '</span><span>' + l.html + '</span></button>'; }).join('') +
       (P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && lines.length > 3
@@ -1051,7 +1069,7 @@
 
   /* ---------- إصلاحات تجربة حقيقية (١٠ ديسمبر) ---------- */
   function hmToMin(hm){ var p = String(hm||'').split(':'); return (+p[0]||0)*60 + (+p[1]||0); }
-  function minToHM(m){ m = ((m % 1440) + 1440) % 1440; return AR(('0'+Math.floor(m/60)).slice(-2) + ':' + ('0'+(m%60)).slice(-2)); }
+  function minToHM(m){ m = ((m % 1440) + 1440) % 1440; return fmtTimeAr(('0'+Math.floor(m/60)).slice(-2) + ':' + ('0'+(m%60)).slice(-2)); }
   function routineTimes(){
     var P = prof(); if (!P || !P.wake) return;
     var wake = hmToMin(P.wake), school = hmToMin(P.school || '07:30');
@@ -1217,11 +1235,12 @@
   /* ---------- أسئلة أول دخول ---------- */
   var draft = null, step = 0;
   function blankProfile(){
-    return {kids:[{name:'',age:'',stage:'prim'}], wake:'06:30', school:'07:30', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
+    return {momName:'', kids:[{name:'',age:'',stage:'prim'}], wake:'06:30', school:'07:30', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
   }
   function openQuiz(editing){
     var P = prof();
     draft = P && P.done ? JSON.parse(JSON.stringify(P)) : blankProfile();
+    if (!draft.momName) draft.momName = (typeof S !== 'undefined' && S.name) || '';
     if (!draft.kids || !draft.kids.length) draft.kids = [{name:'',stage:'prim'}];
     step = 0;
     renderQuiz(editing);
@@ -1240,7 +1259,13 @@
       var age = parseInt(k.age, 10);
       if (age) k.stage = age <= 11 ? 'prim' : (age <= 14 ? 'prep' : 'sec');
     });
+    if (draft.momName && draft.momName.trim()) S.name = draft.momName.trim();
     S.profile = draft; save();
+    var greetEl = document.getElementById('greet');
+    if (greetEl && S.name){
+      var hh = new Date().getHours();
+      greetEl.textContent = (hh < 12 ? 'صباح الخير' : (hh < 18 ? 'أهلًا بيكي' : 'مساء الخير')) + ' يا ' + S.name + ' 🤎';
+    }
     if (done && draft.examDate && owned('exams')){
       S.lists = S.lists || {}; S.lists['ex:dates'] = S.lists['ex:dates'] || [];
       var kidNames = draft.kids.map(function(k){ return k.name; }).filter(Boolean);
@@ -1261,7 +1286,7 @@
   }
   /* الأسئلة المعتمدة: كل سؤال مربوط بتغيير فعلي، والتدفق الأول ٥–٦ بالكتير حسب الباقات */
   function quizSteps(editing){
-    var keys = [];
+    var keys = ['mom'];
     if (owned('study') || owned('exams')) keys.push('kids');
     keys.push('wake');
     keys.push('pain');
@@ -1276,7 +1301,7 @@
     keys = keys.concat(packQ);
     keys.push('work');
     keys.push('ruin');
-    if (!editing) keys = keys.slice(0, 6);
+    if (!editing) keys = keys.slice(0, 7);
     return keys;
   }
   function chips(attr, opts, cur){
@@ -1285,6 +1310,8 @@
     }).join('') + '</div>';
   }
   function stepHtml(key){
+    if (key === 'mom') return '<h3>🤎 أهلًا بيكي في ناني — اسمك إيه؟</h3><p class="qz-sub">عشان ناني تناديكي باسمك في التحية والملخص. لو مش عايزة، تخطي عادي.</p>' +
+      '<div class="qz-kid"><input type="text" id="q-mom-name" placeholder="اسمك" value="' + esc(draft.momName||'') + '"></div>';
     if (key === 'kids') return '<h3>👩‍👧 ولادك مين؟</h3><p class="qz-sub">الاسم والعمر لكل ولد — منه يتحدد مساره (ابتدائي/إعدادي وثانوي) وخانات بلانره، والملخص يناديه باسمه.</p>' +
       draft.kids.map(function(k, i){
         return '<div class="qz-kid"><input type="text" data-qk-name="' + i + '" placeholder="اسم الولد" value="' + esc(k.name) + '">' +
@@ -1294,7 +1321,9 @@
       '<button type="button" class="ts-btn ghost" id="qk-add">＋ ولد تاني</button>';
     if (key === 'wake') return '<h3>⏰ بتصحوا الساعة كام؟</h3><p class="qz-sub">ومين بيوصّل المدرسة؟ منه يتصاغ روتين الصبح وتذكيراته.</p>' +
       '<div class="qz-row"><label>الصحيان</label><input type="time" id="q-wake" value="' + esc(draft.wake||'06:30') + '"></div>' +
+      '<p class="qz-sub" id="q-wake-ar" style="margin:2px 0 8px">الصحيان ' + fmtTimeAr(draft.wake||'06:30') + '</p>' +
       '<div class="qz-row"><label>المدرسة بتبدأ</label><input type="time" id="q-school" value="' + esc(draft.school||'07:30') + '"></div>' +
+      '<p class="qz-sub" id="q-school-ar" style="margin:2px 0 8px">المدرسة ' + fmtTimeAr(draft.school||'07:30') + '</p>' +
       '<p class="qz-sub" style="margin-top:12px">مين بيوصّل؟</p>' +
       chips('transport', [['me','أنا'],['dad','باباهم'],['bus','باص المدرسة'],['alone','بيروحوا لوحدهم']], draft.transport);
     if (key === 'pain') return '<h3>😵‍💫 أكبر وجع دلوقتي؟</h3><p class="qz-sub">هنبدأ من ده — يتصدر الرئيسية وملخص النهاردة.</p>' +
@@ -1304,21 +1333,24 @@
     if (key === 'help') return '<h3>🤝 مين بيساعدك في البيت؟</h3><p class="qz-sub">منه يتوزع التنضيف — ما تشيليش كله لوحدك.</p>' +
       chips('help', [['alone','لوحدي'],['maid','فيه شغالة'],['family','أهلي بيساعدوا'],['kids','الولاد بيشاركوا']], draft.help);
     if (key === 'exams') return '<h3>📝 امتحاناتهم إمتى؟</h3><p class="qz-sub">منه تتبني خطة الـ١٤ يوم ويظهر العدّاد في ملخصك. لو لسه مش معروف، تخطي.</p>' +
-      '<div class="qz-row"><label>أول امتحان</label><input type="date" id="q-exam" value="' + esc(draft.examDate||'') + '" style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:50px"></div>';
+      '<div class="qz-row"><label>أول امتحان</label><input type="date" id="q-exam" value="' + esc(draft.examDate||'') + '" style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;min-height:50px"></div>' +
+      '<p class="qz-sub" id="q-exam-ar" style="margin:2px 0 8px">' + (draft.examDate ? 'أول امتحان: ' + fmtDateAr(draft.examDate) : '') + '</p>';
     if (key === 'budget') return '<h3>💰 ميزانية البيت في حدود كام؟</h3><p class="qz-sub">رقم تقريبي شهري — منه تبدأ صفحة الميزانية جاهزة مش فاضية.</p>' +
       chips('budget', [['8000','حوالي ٨ آلاف'],['12000','حوالي ١٢ ألف'],['18000','حوالي ١٨ ألف'],['25000','٢٥ ألف أو أكتر']], draft.budgetRange);
     if (key === 'work') return '<h3>💼 شغلك دوام ثابت ولا مرن؟</h3><p class="qz-sub">منه تتوزع المهام على اليوم حوالين شغلك.</p>' +
       chips('worktype', [['fixed','دوام ثابت'],['flex','مرن / من البيت'],['none','البيت شغلي']], draft.workType) +
       (draft.workType === 'fixed'
         ? '<div class="qz-row"><label>من</label><input type="time" id="q-wfrom" value="' + esc(draft.workFrom||'09:00') + '"></div>' +
-          '<div class="qz-row"><label>لـ</label><input type="time" id="q-wto" value="' + esc(draft.workTo||'15:00') + '"></div>' : '');
+          '<p class="qz-sub" id="q-wfrom-ar" style="margin:2px 0 8px">من ' + fmtTimeAr(draft.workFrom||'09:00') + '</p>' +
+          '<div class="qz-row"><label>لـ</label><input type="time" id="q-wto" value="' + esc(draft.workTo||'15:00') + '"></div>' +
+          '<p class="qz-sub" id="q-wto-ar" style="margin:2px 0 8px">لـ' + fmtTimeAr(draft.workTo||'15:00') + '</p>' : '');
     if (key === 'ruin') return '<h3>🆘 إيه اللي بيبوّظ أسبوعك عادة؟</h3><p class="qz-sub">إجابتك تدخل خطة الإنقاذ — عشان اليوم اللي يبوظ يبقى له خطة جاهزة.</p>' +
       chips('ruin', [['مرض الولاد','مرض الولاد'],['شغل مفاجئ','شغل مفاجئ'],['ضيوف على غفلة','ضيوف على غفلة'],['دروس كتير','دروس كتير'],['يوم كسل','يوم كسل وتعب']], draft.ruin);
     return '';
   }
   function resultHtml(){
     var lines = summaryLines().slice(0,3);
-    return '<h3>🤎 روتينك جاهز يا ' + esc(S.name || 'قمر') + '</h3>' +
+    return '<h3>🤎 روتينك جاهز يا ' + esc((draft && draft.momName && draft.momName.trim()) || S.name || 'قمر') + '</h3>' +
       '<p class="qz-sub">اتصاغ على إجاباتك. أول أسبوع ٣ خطوات صغيرة بس — دي بداية النهاردة:</p>' +
       lines.map(function(l){ return '<div class="ts-line" style="cursor:default"><span class="e">' + l.e + '</span><span>' + l.html + '</span></div>'; }).join('') +
       '<p class="qz-sub" style="margin-top:12px">باقي الأسئلة والتعديل في أي وقت من «بياناتي وولادي» في قسم دماغي.</p>';
@@ -1342,6 +1374,7 @@
     document.body.appendChild(ov);
 
     function collect(){
+      var mn = ov.querySelector('#q-mom-name'); if (mn) draft.momName = mn.value;
       ov.querySelectorAll('[data-qk-name]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-name')].name = inp.value; });
       ov.querySelectorAll('[data-qk-age]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-age')].age = inp.value; });
       var w = ov.querySelector('#q-wake'); if (w) draft.wake = w.value;
@@ -1350,6 +1383,12 @@
       var wt = ov.querySelector('#q-wto'); if (wt) draft.workTo = wt.value;
       var ex = ov.querySelector('#q-exam'); if (ex) draft.examDate = ex.value;
     }
+    [['#q-wake','#q-wake-ar','الصحيان '],['#q-school','#q-school-ar','المدرسة '],['#q-wfrom','#q-wfrom-ar','من '],['#q-wto','#q-wto-ar','لـ']].forEach(function(cfg){
+      var inp = ov.querySelector(cfg[0]), out = ov.querySelector(cfg[1]);
+      if (inp && out) inp.addEventListener('input', function(){ out.textContent = cfg[2] + fmtTimeAr(inp.value); });
+    });
+    var exInp = ov.querySelector('#q-exam'), exOut = ov.querySelector('#q-exam-ar');
+    if (exInp && exOut) exInp.addEventListener('input', function(){ exOut.textContent = exInp.value ? 'أول امتحان: ' + fmtDateAr(exInp.value) : ''; });
     ov.querySelectorAll('[data-qk-del]').forEach(function(b){ b.addEventListener('click', function(){ collect(); draft.kids.splice(+b.getAttribute('data-qk-del'),1); renderQuiz(editing); }); });
     var add = ov.querySelector('#qk-add'); if (add) add.addEventListener('click', function(){ collect(); draft.kids.push({name:'',age:'',stage:'prim'}); renderQuiz(editing); });
     [['transport','transport'],['pain','pain'],['cook','cook'],['help','help'],['budget','budgetRange'],['worktype','workType'],['ruin','ruin']].forEach(function(pair){
@@ -1521,6 +1560,7 @@
          localStorage.setItem('naniAppV1',JSON.stringify(s)); }catch(e){}
   }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function AR(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function ymd(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function appS(){ try{ return JSON.parse(localStorage.getItem('naniAppV1')||'{}'); }catch(e){ return {}; } }
   function last7(){ var out=[]; for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); out.push(ymd(d)); } return out; }
@@ -1585,14 +1625,28 @@
   function fillReport(card){
     var st=weekStats();
     var habits=W.habits.map(function(h){
-      return '<p class="sub">'+esc(h.name)+': <b>'+habitWeek(h)+'</b> من ٧ أيام</p>'; }).join('');
+      return '<p class="sub">'+esc(h.name)+': <b>'+AR(habitWeek(h))+'</b> من ٧ أيام</p>'; }).join('');
     card.innerHTML='<h3>📊 تقرير أسبوعك</h3>'+
-      '<p class="sub">مهام روتين خلصتيها آخر ٧ أيام: <b>'+st.total+'</b></p>'+
-      '<p class="sub">أيام كنتِ نشيطة فيها: <b>'+st.activeDays+'</b> من ٧</p>'+
-      '<p class="sub">سلسلة أيامك المتتالية: <b>'+st.streak+'</b> 🔥</p>'+
+      '<p class="sub">مهام روتين خلصتيها آخر ٧ أيام: <b>'+AR(st.total)+'</b></p>'+
+      '<p class="sub">أيام كنتِ نشيطة فيها: <b>'+AR(st.activeDays)+'</b> من ٧</p>'+
+      '<p class="sub">سلسلة أيامك المتتالية: <b>'+AR(st.streak)+'</b> 🔥</p>'+
       (habits||'<p class="sub">ضيفي عاداتك من كارت «ليكي انتي» وهتتعد هنا كل أسبوع.</p>');
   }
   function refreshReport(){ var r=document.getElementById('week-report'); if(r)try{fillReport(r);}catch(e){} }
+  function refreshMom(){
+    var c=document.getElementById('mom-card'); if(!c)return;
+    if(document.activeElement&&c.contains(document.activeElement)&&document.activeElement.id==='habit-new')return;
+    c.remove(); try{momCard();}catch(e){}
+  }
+  /* أي تعليم في الروتين يحدّث التقرير فورًا — الشاشتين يقولوا نفس الرقم */
+  document.addEventListener('change',function(e){
+    if(e.target&&e.target.matches&&e.target.matches('input[type=checkbox][data-chk]'))
+      setTimeout(function(){ refreshReport(); refreshMom(); },0);
+  });
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('nav.bottom [data-nav]'))
+      setTimeout(function(){ refreshReport(); refreshMom(); },0);
+  });
 
   var STOCK_SEED=['أرز','مكرونة','زيت','سكر','شاي','قهوة','دقيق','مسحوق غسيل','صابون مواعين','مناديل','ورق تواليت','شامبو','صابون','معجون أسنان','ملح','توابل'];
   function stockCard(){
@@ -1606,18 +1660,23 @@
   var ST_NEXT={ok:'low',low:'out',out:'ok'};
   function fillStock(card){
     var stale=W.stockReviewed&&(Date.now()-W.stockReviewed)>7*864e5;
+    var ST_STYLE={
+      ok:'background:var(--cream-deep,#F3E7D3);color:var(--brown,#6B4226);border:2px solid var(--brown,#6B4226)',
+      low:'background:#FBF0D3;color:#7A5510;border:2px solid var(--mustard,#E3A72F)',
+      out:'background:#FBEDEA;color:#8C3B21;border:2px solid var(--terra,#C96F4A)'};
     var items=W.stock.map(function(it,i){
-      return '<button type="button" data-stock="'+i+'" style="'+(it.st==='ok'?btn:btnOn)+'">'+
-        esc(it.name)+' — '+ST_LABEL[it.st]+'</button>';
+      return '<button type="button" data-stock="'+i+'" aria-label="'+esc(it.name)+' — '+ST_LABEL[it.st]+' — دوسي لتغيير الحالة" '+
+        'style="width:100%;min-height:52px;padding:10px 8px;border-radius:12px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;text-align:center;white-space:normal;'+ST_STYLE[it.st]+'">'+
+        esc(it.name)+'<br><span style="font-size:13px">'+ST_LABEL[it.st]+'</span></button>';
     }).join('');
     card.innerHTML='<h3>🏠 مخزون البيت</h3>'+
-      '<p class="sub">دوسي على أي صنف لتغيير حالته. اللي قرب يخلص هيظهر لك في ملخص يومك قبل ما يفاجئك.</p>'+
+      '<p class="sub">👆 دوسي على الصنف لتغيير حالته: <b>موجود ← قرب يخلص ← خلص</b>، وكل دوسة تنقله للحالة اللي بعدها. اللي قرب يخلص هيظهر لك في ملخص يومك قبل ما يفاجئك.</p>'+
       (stale?'<p class="sub">🌸 عدّى أسبوع من آخر مراجعة — بصي بصة سريعة على المخزون.</p>':'')+
-      '<div>'+items+'</div>'+
-      '<div style="margin-top:8px"><input id="stock-new" type="text" placeholder="صنف جديد…" '+
+      '<div style="margin:8px 0"><button type="button" id="stock-review" style="'+btnOn+'">راجعت المخزون ✓</button></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items+'</div>'+
+      '<div style="margin-top:10px"><input id="stock-new" type="text" placeholder="صنف جديد…" '+
       'style="padding:8px;border-radius:10px;border:1px solid #ccc;font:inherit;width:60%"> '+
-      '<button type="button" id="stock-add" style="'+btn+'">ضيفي</button> '+
-      '<button type="button" id="stock-review" style="'+btn+'">راجعت المخزون ✓</button></div>';
+      '<button type="button" id="stock-add" style="'+btn+'">ضيفي</button></div>';
     card.querySelectorAll('[data-stock]').forEach(function(b){
       b.addEventListener('click',function(){
         var it=W.stock[+b.getAttribute('data-stock')]; it.st=ST_NEXT[it.st]||'ok';
