@@ -1,7 +1,7 @@
 /* ناني — Service Worker
    هيكل التطبيق بس في الكاش (يفتح بسرعة ويشتغل أوفلاين بالباقات المحفوظة على الجهاز).
    محتوى الباقات وAPI بتاع Supabase دايمًا من الشبكة — عمره ما يتجمد في الكاش. */
-var CACHE = 'nani-shell-v9';
+var CACHE = 'nani-shell-v10';
 var SHELL = [
   '/app.html',
   '/app-core.js',
@@ -37,18 +37,16 @@ self.addEventListener('fetch', function(e){
   var isShell = SHELL.indexOf(url.pathname) > -1;
 
   if (isShell){
-    /* هيكل التطبيق: الكاش أولًا للسرعة والأوفلاين، وتحديث في الخلفية من الشبكة */
+    /* هيكل التطبيق: الشبكة أولًا عشان النسخة المثبتة ما تفضلش قديمة،
+       والكاش بديل أوفلاين بس */
     e.respondWith(
-      caches.match(e.request, { ignoreSearch: true }).then(function(hit){
-        var net = fetch(e.request).then(function(res){
-          if (res && res.ok){
-            var copy = res.clone();
-            caches.open(CACHE).then(function(c){ c.put(url.pathname, copy); });
-          }
-          return res;
-        }).catch(function(){ return hit; });
-        return hit || net;
-      })
+      fetch(e.request).then(function(res){
+        if (res && res.ok){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(url.pathname, copy); });
+        }
+        return res;
+      }).catch(function(){ return caches.match(e.request, { ignoreSearch: true }); })
     );
     return;
   }

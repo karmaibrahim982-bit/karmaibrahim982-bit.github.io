@@ -76,8 +76,8 @@
   var V = window.NANI_PK = window.NANI_PK || {};
   /* ---------- الأقسام: البيت / الولاد / ليكي ---------- */
   var HUB = [
-    ['study','📚','المذاكرة مش خناقة','بلانر أسبوعي وخطة امتحانات'],
-    ['exams','📝','الامتحانات مش كابوس','عدّاد، مراجعة، غلطاتي'],
+    ['study','📚','الأسبوع الدراسي','بلانر أسبوعي لكل ولد باسمه'],
+    ['exams','📝','عدّاد الامتحانات','مراجعة، غلطاتي، خطة الـ١٤ يوم'],
     ['ramadan','🌙','رمضان مرتب','فطار، سحور، عبادة، عيد'],
     ['budget','💰','فلوس البيت مش بتكفي؟','ميزانية بتتحسب لوحدها'],
     ['vacation','🏖️','الإجازة مش فوضى','روتين، أنشطة، شاشات'],
@@ -124,7 +124,11 @@
     var t2 = HUB.filter(function(h){
       return sec[4].indexOf(h[0]) > -1 && owned(h[0]) && (h[0] !== 'ramadan' || ramadanSeason());
     }).map(function(h){ return tile(h[0], h[1], h[2], h[3]); }).join('');
-    if (sec[0] === 'house') t2 += tile('stock','🏠','مخزون البيت','إيه موجود وإيه قرب يخلص');
+    if (sec[0] === 'house'){
+      t2 += tile('stock','🏠','مخزون البيت','إيه موجود وإيه قرب يخلص');
+      if (owned('ramadan') && !ramadanSeason())
+        t2 += '<button type="button" class="pk-tile off" disabled aria-disabled="true"><span class="e">🌙</span><b>رمضان مرتب</b><small>بيفتح في رمضان — موجود في باقتك 🤎</small></button>';
+    }
     return t2;
   }
   function sectionHasContent(sec){
@@ -173,7 +177,7 @@
     ['exams','ramadan','budget','vacation'].forEach(function(k){
       var v = V[k]; if (!v) return; var s = document.createElement('section');
       s.className = 'view'; s.id = 'view-' + k;
-      s.innerHTML = '<button type="button" class="pk-back" data-go="' + PACK_SECTION[k] + '">→ ' + SECTION_NAME[PACK_SECTION[k]] + '</button><h2 class="sec-title">' + v.icon + ' ' + v.name + '</h2><p class="sec-sub">' + v.sub + ' كل اللي بتكتبيه بيتحفظ على جهازك.</p><div class="pk-body">' + v.html() + '</div>';
+      s.innerHTML = '<button type="button" class="pk-back" data-go="' + PACK_SECTION[k] + '">→ ' + SECTION_NAME[PACK_SECTION[k]] + '</button><h2 class="sec-title">' + v.icon + ' ' + ({exams:'عدّاد الامتحانات',ramadan:'رمضان مرتب',budget:'فلوس البيت',vacation:'الإجازة مش فوضى'}[k] || v.name) + '</h2><p class="sec-sub">' + v.sub + ' كل اللي بتكتبيه بيتحفظ على جهازك.</p><div class="pk-body">' + v.html() + '</div>';
       main.insertBefore(s, brain);
     });
     /* رجوع من المذاكرة/الأكل/التنضيف لقسمهم */
@@ -204,12 +208,21 @@
   function go(view){
     if (view === 'stock'){
       go('house');
-      setTimeout(function(){ var c = document.getElementById('stock-card'); if (c) c.scrollIntoView({behavior:'smooth'}); }, 60);
+      setTimeout(function(){
+        var c = document.getElementById('stock-card'), house = document.getElementById('view-house');
+        if (c && house && c.parentNode !== house) house.appendChild(c);
+        if (c){ c.scrollIntoView({behavior:'smooth', block:'start'}); c.classList.add('flash');
+          setTimeout(function(){ c.classList.remove('flash'); }, 1600); }
+      }, 60);
       return;
     }
     if (view === 'habits'){
-      go('home');
-      setTimeout(function(){ var c = document.getElementById('mom-card'); if (c) c.scrollIntoView({behavior:'smooth'}); }, 60);
+      go('foryou');
+      setTimeout(function(){
+        var c = document.getElementById('mom-card'), fy = document.getElementById('view-foryou');
+        if (c && fy && c.parentNode !== fy) fy.appendChild(c);
+        if (c) c.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 60);
       return;
     }
     var navKey = PACK_SECTION[view] || view;
@@ -331,7 +344,7 @@
     SECTIONS.forEach(function(sec){ var el = document.getElementById('view-' + sec[0]); if (el) el.remove(); });
     document.querySelectorAll('.pk-back').forEach(function(b){ b.remove(); });
     var items = [];
-    if (A.indexOf('study') > -1) items.push(['home','🏠','الرئيسية'], ['routine','🌅','روتيني'], ['study','📚','المذاكرة']);
+    if (A.indexOf('study') > -1) items.push(['home','🏠','الرئيسية'], ['routine','🌅','روتيني'], ['study','📚','الأسبوع الدراسي']);
     else A.forEach(function(k){ var h = HUB.filter(function(x){ return x[0] === k; })[0]; if (h) items.push([k, h[1], h[2].split(' ')[0] === '٣٠' ? 'الأكل' : h[2]]); });
     items.push(['brain','🧠','دماغي']);
     var nav = document.querySelector('nav.bottom .in');
