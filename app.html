@@ -95,9 +95,9 @@
 
       /* tables */
       .tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
-      table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:0;table-layout:fixed}
-      th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
-      th{background:var(--cream-deep);font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--choc);font-size:14.5px}
+      table{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.45;min-width:0;table-layout:fixed}
+      th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;vertical-align:top;word-break:normal;overflow-wrap:break-word}
+      th{background:var(--cream-deep);font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--choc);font-size:12.5px}
       tr.today-row td{background:color-mix(in srgb, var(--mustard) 16%, #fff);font-weight:700}
       .tblwrap.small table{min-width:0}
       .tblwrap.small td input[type=text]{border:none;padding:4px 2px;background:transparent;border-radius:6px;min-width:0;width:100%}
@@ -108,7 +108,7 @@
          الجدول بيتمرر أفقيًا جوه الكارت وعمود اليوم ثابت */
       .tblwrap:has(#planner-body){overflow-x:auto;-webkit-overflow-scrolling:touch}
       .tblwrap:has(#planner-body) table{min-width:0}
-      .tblwrap:has(#planner-body) td input[type=text]{min-width:0;width:100%;padding:8px 3px;font-size:13px}
+      .tblwrap:has(#planner-body) td input[type=text]{min-width:0;width:100%;padding:8px 3px;font-size:12px}
       .tblwrap:has(#planner-body) th:first-child,.tblwrap:has(#planner-body) td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:1}
       .tblwrap:has(#planner-body) th:first-child{background:var(--cream-deep)}
 
