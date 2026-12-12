@@ -231,12 +231,21 @@
     }
     if (view === 'habits'){
       go('foryou');
-      setTimeout(function(){
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
         var c = document.getElementById('mom-card'), fy = document.getElementById('view-foryou');
-        if (c && fy && c.parentNode !== fy) fy.appendChild(c);
-        if (c){ c.scrollIntoView({behavior:'smooth', block:'start'}); c.classList.add('flash');
-          setTimeout(function(){ c.classList.remove('flash'); }, 1600); }
-      }, 60);
+        if (c && fy){
+          if (c.parentNode !== fy) fy.appendChild(c);
+          clearInterval(iv);
+          setTimeout(function(){
+            c.scrollIntoView({behavior:'smooth', block:'center'});
+            c.classList.add('flash');
+            setTimeout(function(){ c.classList.remove('flash'); }, 1800);
+          }, 80);
+        }
+        if (tries > 40) clearInterval(iv);
+      }, 100);
       return;
     }
     var navKey = PACK_SECTION[view] || view;
@@ -261,9 +270,13 @@
         var extra = '';
         if (dateCol != null && ci == dateCol && v){
           var d = Math.round((new Date(v + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
-          extra = '<span class="pk-days' + (d < 0 ? ' past' : d <= 7 ? ' soon' : '') + '">' + (d < 0 ? 'عدّى' : d === 0 ? 'النهاردة!' : 'فاضل ' + AR(d) + ' يوم') + '</span>';
+          extra = '<span class="pk-days' + (d < 0 ? ' past' : d <= 7 ? ' soon' : '') + '">' + (d < 0 ? 'عدّى' : d === 0 ? 'النهاردة!' : (d === 1 ? 'فاضل يوم واحد' : d === 2 ? 'فاضل يومين' : 'فاضل ' + AR(d) + ' أيام')) + '</span>';
         }
-        return '<div class="pk-cell">' + lab + '<input ' + inp + ' value="' + E(v) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + extra + '</div>';
+        var arDate = '';
+        if (c.t === 'date' && v){
+          try { arDate = '<span class="pk-days">' + new Date(v + 'T00:00:00').toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}) + '</span>'; } catch(e){}
+        }
+        return '<div class="pk-cell">' + lab + '<input ' + inp + ' value="' + E(v) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + arDate + extra + '</div>';
       }).join('') + '</div><button type="button" class="pk-del" data-ldel="' + ri + '" aria-label="مسح الصف">×</button></div>';
     }).join('');
     var tot = '';
@@ -271,7 +284,7 @@
       var s = rows.reduce(function(a, r){ return a + (parseFloat(String(r[sumCol] || '').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(',', '.')) || 0); }, 0);
       tot = '<div class="pk-tot">الإجمالي: <b>' + AR(Math.round(s * 100) / 100) + '</b></div>';
     }
-    el.innerHTML = h + tot + '<button type="button" class="pk-add" data-ladd="1">＋ إضافة سطر</button>';
+    el.innerHTML = h + tot + '<button type="button" class="pk-add" data-ladd="1">＋ ضيفي بند</button>';
   }
   function listNum(key, col){
     return (S.lists[key] || []).reduce(function(a, r){ return a + (parseFloat(String(r[col] || '').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(',', '.')) || 0); }, 0);
@@ -382,7 +395,21 @@
         body.insertBefore(card, body.firstChild);
     });
   }
+  function trimBudgetRows(){
+    Object.keys(S.lists || {}).forEach(function(k){
+      if (k.indexOf('bd:') !== 0) return;
+      var rows = S.lists[k], blank = 0, kept = [];
+      rows.forEach(function(r){
+        var empty = r.every(function(c){ return c === '' || c == null; });
+        if (empty){ blank++; if (blank > 3) return; }
+        kept.push(r);
+      });
+      S.lists[k] = kept;
+    });
+    save();
+  }
   function init(){
+    trimBudgetRows();
     ensureViews(); moveExamPlan(); listsAll();
     rmTrack(0);
     if (typeof initTexts === 'function') initTexts(document);

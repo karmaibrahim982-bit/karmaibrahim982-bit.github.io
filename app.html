@@ -95,18 +95,20 @@
 
       /* tables */
       .tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
-      table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
-      th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:right;vertical-align:top}
+      table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:0;table-layout:fixed}
+      th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
       th{background:var(--cream-deep);font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--choc);font-size:14.5px}
       tr.today-row td{background:color-mix(in srgb, var(--mustard) 16%, #fff);font-weight:700}
       .tblwrap.small table{min-width:0}
-      .tblwrap.small td input[type=text]{border:none;padding:4px 2px;background:transparent;border-radius:6px}
+      .tblwrap.small td input[type=text]{border:none;padding:4px 2px;background:transparent;border-radius:6px;min-width:0;width:100%}
+      .tblwrap.small td{min-width:0 !important}
+      .tblwrap{max-width:100%}
       .tblwrap.small td input[type=text]:focus{outline:2px solid var(--mustard);background:#fff}
       /* بلانر المذاكرة: خانات المادة لازم تستوعب اسم مادة على الموبايل —
          الجدول بيتمرر أفقيًا جوه الكارت وعمود اليوم ثابت */
       .tblwrap:has(#planner-body){overflow-x:auto;-webkit-overflow-scrolling:touch}
-      .tblwrap:has(#planner-body) table{min-width:620px}
-      .tblwrap:has(#planner-body) td input[type=text]{min-width:128px;padding:9px 6px}
+      .tblwrap:has(#planner-body) table{min-width:0}
+      .tblwrap:has(#planner-body) td input[type=text]{min-width:0;width:100%;padding:8px 3px;font-size:13px}
       .tblwrap:has(#planner-body) th:first-child,.tblwrap:has(#planner-body) td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:1}
       .tblwrap:has(#planner-body) th:first-child{background:var(--cream-deep)}
 
@@ -114,6 +116,8 @@
       details.room summary{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:17.5px;color:var(--choc);padding:14px 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
       details.room summary::-webkit-details-marker{display:none}
       details.room .body{padding:0 14px 14px}
+      details.room .chk{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+      details.room .chk input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;accent-color:var(--terra-deep)}
       details.room h4{margin:12px 0 4px;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--olive-deep);font-size:15.5px}
 
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border-radius:999px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:18px;text-decoration:none;border:2px solid transparent;width:100%}
@@ -627,8 +631,34 @@
       }
 
       /* ====== المذاكرة ====== */
+      function plannerKid(){
+        var kids = (S.profile && S.profile.kids && S.profile.kids.length) ? S.profile.kids : null;
+        if (!kids) return null;
+        var i = Math.min(S.activeKid || 0, kids.length - 1);
+        return {kid:kids[i], idx:i};
+      }
       function renderPlanner(){
+        var pk = plannerKid();
+        if (pk) S.track = (pk.kid.stage === 'prim' ? 'prim' : 'prep');
         var prep = S.track === 'prep';
+        var planKey = pk ? ('plan:kid' + pk.idx) : ('plan:' + S.track);
+        if (pk && !S.planMigrated){
+          S.planMigrated = 1;
+          var seenTrack = {};
+          (S.profile.kids || []).forEach(function(k, ki){
+            var tr = k.stage === 'prim' ? 'prim' : 'prep';
+            if (seenTrack[tr]) return; seenTrack[tr] = 1;
+            for (var d0=0;d0<7;d0++) for (var c0=0;c0<3;c0++){
+              var ok = 'plan:'+tr+':'+d0+':'+c0, nk = 'plan:kid'+ki+':'+d0+':'+c0;
+              if (S.texts[ok] && !S.texts[nk]) S.texts[nk] = S.texts[ok];
+            }
+            for (var d1=0;d1<7;d1++){
+              var okc = 'wk:plan:'+tr+':'+d1, nkc = 'wk:plan:kid'+ki+':'+d1;
+              if (S.checks[okc] && !S.checks[nkc]) S.checks[nkc] = S.checks[okc];
+            }
+          });
+          save();
+        }
         document.getElementById('planner-badge').textContent = prep ? 'إعدادي/ثانوي' : 'ابتدائي';
         document.getElementById('planner-badge').className = 'badge ' + (prep ? 'brown' : '');
         document.getElementById('planner-hint').textContent = prep
@@ -647,10 +677,10 @@
               : (di === 0 && c === 1) ? (prep ? 'مثال: إنجليزي — كلمات الوحدة' : 'مثال: واجب الحساب')
               : (di === 1 && c === 0) ? (prep ? 'مثال: فيزياء — درس وحل' : 'مثال: حساب — جدول الضرب')
               : '';
-            cells += '<td><input type="text" data-txt="plan:' + S.track + ':' + di + ':' + c + '" placeholder="' + ph + '"></td>';
+            cells += '<td><input type="text" data-txt="' + planKey + ':' + di + ':' + c + '" placeholder="' + ph + '"></td>';
           }
           return '<tr><td><b>' + d + '</b></td>' + cells +
-            '<td style="text-align:center"><input type="checkbox" data-chk="wk:plan:' + S.track + ':' + di + '" style="width:24px;height:24px;accent-color:var(--terra-deep)"' + (S.checks['wk:plan:' + S.track + ':' + di] ? ' checked' : '') + '></td></tr>';
+            '<td style="text-align:center"><input type="checkbox" data-chk="wk:' + planKey + ':' + di + '" style="width:24px;height:24px;accent-color:var(--terra-deep)"' + (S.checks['wk:' + planKey + ':' + di] ? ' checked' : '') + '></td></tr>';
         }).join('');
         initTexts(body);
       }
@@ -801,6 +831,10 @@
     var dismissed = null;
     try { dismissed = localStorage.getItem('naniWelcomeDismissedV1'); } catch(e){}
     if (dismissed === '1') return;
+    try {
+      var st = JSON.parse(localStorage.getItem('naniAppV1') || '{}');
+      if (st.profile && st.profile.done){ localStorage.setItem('naniWelcomeDismissedV1','1'); return; }
+    } catch(e){}
     var home = document.getElementById('view-home') || document.querySelector('main section.view');
     if (!home) return;
     var PACK_META = [
@@ -835,6 +869,7 @@
     }
     card.querySelectorAll('[data-welcome-go]').forEach(function(b){
       b.addEventListener('click', function(){
+        try { localStorage.setItem('naniWelcomeDismissedV1','1'); } catch(e){}
         var k = b.getAttribute('data-welcome-go');
         var navBtn = document.querySelector('nav.bottom [data-nav="' + k + '"]');
         if (navBtn){ navBtn.click(); return; }
@@ -1041,9 +1076,9 @@
     if (owned('study')){
       var kids = (P && P.kids && P.kids.length) ? P.kids : null;
       if (kids){
-        kids.forEach(function(kid){
+        kids.forEach(function(kid, ki){
           var tr = trackOf(kid.stage), cells = [];
-          for (var c=0;c<3;c++){ var v = S.texts['plan:'+tr+':'+di+':'+c]; if (v && v.trim()) cells.push(v.trim()); }
+          for (var c=0;c<3;c++){ var v = S.texts['plan:kid'+ki+':'+di+':'+c] || S.texts['plan:'+tr+':'+di+':'+c]; if (v && v.trim()) cells.push(v.trim()); }
           lines.push({pack:'study', e:'📚', html: cells.length
             ? 'مذاكرة <b>' + esc(cells.join(' + ')) + '</b> لـ<b>' + esc(kid.name) + '</b> (' + stageName(kid.stage) + ')'
             : 'بلانر <b>' + esc(kid.name) + '</b> لسه فاضي النهاردة — دوسي واكتبي مادة واحدة بس'});
@@ -1075,7 +1110,7 @@
       var rows = ((S.lists||{})['ex:dates']||[]).filter(function(r){ return r[1]; })
         .map(function(r){ return {subj:r[0], d:Math.round((new Date(r[1]+'T00:00:00') - new Date(new Date().toDateString()))/864e5)}; })
         .filter(function(r){ return r.d >= 0; }).sort(function(a,b){ return a.d-b.d; });
-      if (rows.length) lines.push({pack:'exams', e:'📝', html:'أقرب امتحان: <b>' + esc(rows[0].subj||'مادة') + '</b> — ' + (rows[0].d===0 ? 'النهاردة! بالتوفيق 🤎' : 'فاضل ' + AR(rows[0].d) + ' يوم')});
+      if (rows.length) lines.push({pack:'exams', e:'📝', html:'أقرب امتحان: <b>' + esc((rows[0].subj||'مادة').replace(/^أقرب امتحان$/,'امتحاناتك')) + '</b> — ' + (rows[0].d===0 ? 'النهاردة! بالتوفيق 🤎' : rows[0].d===1 ? 'فاضل يوم واحد' : rows[0].d===2 ? 'فاضل يومين' : 'فاضل ' + AR(rows[0].d) + ' أيام')});
       else lines.push({pack:'exams', e:'📝', html:'عدّاد الامتحانات جاهز — حطي مواعيد الامتحانات ويظهر لك العدّاد هنا'});
     }
     if (owned('budget')){
@@ -1131,7 +1166,7 @@
     var firstWeek = P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && !window.__naniShowAll;
     var shown = firstWeek ? lines.slice(0,3) : lines;
     card.innerHTML = '<h3>☀️ النهاردة وراكي</h3>' +
-      (P && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works ? ' — شغلك ' + fmtTimeAr(P.workFrom||'') + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
+      (P && P.timesSet && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works ? ' — شغلك ' + fmtTimeAr(P.workFrom||'') + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
       (firstWeek ? '<p class="sub">أول أسبوع: ' + AR(shown.length) + ' خطوات صغيرة بس من ' + AR(lines.length) + '. الباقي موجود لما تبقي جاهزة.</p>' : '') +
       shown.map(function(l){ return '<button type="button" class="ts-line" data-ts-go="' + l.pack + '"><span class="e">' + l.e + '</span><span>' + l.html + '</span></button>'; }).join('') +
       (P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && lines.length > 3
@@ -1176,7 +1211,7 @@
     if (ic && card.parentNode) card.parentNode.insertBefore(ic, card.nextSibling);
     else try { renderInstall(); } catch(e){}
     card.querySelector('#ts-ics').addEventListener('click', downloadICS);
-    card.querySelector('#ts-edit').addEventListener('click', function(){ openQuiz(true); });
+    card.querySelector('#ts-edit').addEventListener('click', function(){ if (prof() && prof().done) openEditSummary(); else openQuiz(true); });
     /* باقي الأسئلة اختيارية بعد أول قيمة — كارت خفيف مش بوابة */
     if (P && P.done && !P.extraDone){
       var cc = document.createElement('div');
@@ -1185,7 +1220,7 @@
         '<p class="sub">صحيانك، أكبر وجع، طبخك، مين بيساعدك وميزانيتك — كل إجابة تظبط خطتك أكتر. مش لازم دلوقتي خالص.</p>' +
         '<div class="ts-actions"><button type="button" class="ts-btn" id="complete-go">كمّلي البيانات</button></div>';
       if (card.parentNode) card.parentNode.insertBefore(cc, card.nextSibling);
-      cc.querySelector('#complete-go').addEventListener('click', function(){ openQuiz(true); });
+      cc.querySelector('#complete-go').addEventListener('click', function(){ openEditSummary(); });
     }
   }
 
@@ -1229,8 +1264,8 @@
   function hmToMin(hm){ var p = String(hm||'').split(':'); return (+p[0]||0)*60 + (+p[1]||0); }
   function minToHM(m){ m = ((m % 1440) + 1440) % 1440; return fmtTimeAr(('0'+Math.floor(m/60)).slice(-2) + ':' + ('0'+(m%60)).slice(-2)); }
   function routineTimes(){
-    var P = prof(); if (!P || !P.wake) return;
-    var wake = hmToMin(P.wake), school = hmToMin(P.school || '07:30');
+    var P = prof(); if (!P || !P.timesSet || !P.wake) return;
+    var wake = hmToMin(P.wake), school = hmToMin(P.school || P.wake);
     if (school <= wake) school = wake + 60;
     var depart = school - (P.transport === 'me' ? 25 : 15);
     [['routine-mom', wake], ['routine-kid', wake + 10], ['routine-teen', wake + 10]].forEach(function(cfg){
@@ -1250,18 +1285,29 @@
     var P = prof(); if (!P || !P.kids || !P.kids.length) return;
     var body = document.getElementById('planner-body'); if (!body) return;
     var wrap = body.closest('.tblwrap'); if (!wrap) return;
-    var names = P.kids.filter(function(k){ return trackOf(k.stage) === S.track; }).map(function(k){ return k.name; });
+    var ai = Math.min(S.activeKid || 0, P.kids.length - 1);
     var head = document.getElementById('planner-kid');
     if (!head){ head = document.createElement('div'); head.id = 'planner-kid'; wrap.parentNode.insertBefore(head, wrap); }
-    head.textContent = names.length
-      ? '📚 الأسبوع الدراسي — بلانر ' + names.join(' و') + ' — ' + (S.track === 'prim' ? 'ابتدائي' : 'إعدادي / ثانوي')
-      : '📚 بلانر ' + (S.track === 'prim' ? 'ابتدائي' : 'إعدادي / ثانوي') + ' — مفيش ولد في المسار ده في بياناتك';
-    document.querySelectorAll('#track-chips .chip').forEach(function(chip){
-      var tr = chip.getAttribute('data-track');
-      var ns = P.kids.filter(function(k){ return trackOf(k.stage) === tr; }).map(function(k){ return k.name; });
-      var base = tr === 'prim' ? 'ابتدائي' : 'إعدادي / ثانوي';
-      chip.textContent = ns.length ? base + ' — ' + ns.join(' و') : base;
+    head.textContent = '📚 بلانر ' + P.kids[ai].name + ' — ' + stageName(P.kids[ai].stage);
+    var chips = document.getElementById('kid-chips');
+    if (!chips){
+      chips = document.createElement('div'); chips.className = 'chips'; chips.id = 'kid-chips';
+      head.parentNode.insertBefore(chips, head);
+    }
+    chips.innerHTML = P.kids.map(function(k, i){
+      return '<button type="button" class="chip' + (i === ai ? ' on' : '') + '" data-kid="' + i + '">🎒 ' + esc(k.name) + '</button>';
+    }).join('');
+    chips.querySelectorAll('[data-kid]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.activeKid = +b.getAttribute('data-kid'); save();
+        var tr = trackOf(P.kids[S.activeKid].stage);
+        var tc = document.querySelector('#track-chips .chip[data-track="' + tr + '"]');
+        if (tc) tc.click(); else plannerKidHeader();
+        setTimeout(plannerKidHeader, 80);
+      });
     });
+    var tcWrap = document.getElementById('track-chips');
+    if (tcWrap) tcWrap.style.display = 'none';
   }
   document.addEventListener('click', function(e){
     if (e.target.closest && e.target.closest('#track-chips .chip')) setTimeout(plannerKidHeader, 60);
@@ -1393,7 +1439,7 @@
   /* ---------- أسئلة أول دخول ---------- */
   var draft = null, step = 0, quizEditing = false;
   function blankProfile(){
-    return {momName:'', vacationNow:0, kids:[{name:'',age:'',stage:'prim'}], wake:'06:30', school:'07:30', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
+    return {momName:'', vacationNow:0, kids:[{name:'',age:'',stage:'prim'}], wake:'', school:'', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
   }
   function openQuiz(editing){
     var P = prof();
@@ -1404,6 +1450,34 @@
     renderQuiz(editing);
   }
   function closeQuiz(){ var q = document.getElementById('nani-quiz'); if (q) q.remove(); }
+  function openEditSummary(){
+    var P = prof();
+    if (!P || !P.done){ openQuiz(true); return; }
+    closeQuiz();
+    var rows = [
+      ['mom','🤎 اسمك', P.momName || '—'],
+      ['kids','👩‍👧 ولادك', (P.kids||[]).map(function(k){ return k.name + ' (' + stageName(k.stage) + ')'; }).join(' و') || '—'],
+      ['wake','⏰ الصحيان والمدرسة', P.timesSet && P.wake ? fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') : 'لسه ما اتحددش'],
+      ['pain','🎯 أكبر وجع', P.pain || '—'],
+      ['exams','📝 أول امتحان', P.examDate ? fmtDateAr(P.examDate) : '—'],
+      ['budget','💰 الميزانية', P.budgetRange ? AR(P.budgetRange) + ' جنيه' : '—']
+    ];
+    var ov = document.createElement('div'); ov.id = 'nani-quiz';
+    ov.innerHTML = '<div class="qz" role="dialog" aria-label="تعديل الإجابات"><h3>✏️ عدّلي إجاباتك</h3>' +
+      '<p class="qz-sub">دوسي على أي إجابة تعدليها لوحدها، من غير ما تعيدي الأسئلة كلها.</p>' +
+      rows.map(function(r){ return '<button type="button" class="ts-line" data-edit-step="' + r[0] + '" style="width:100%;text-align:right"><span class="e">✏️</span><span><b>' + r[1] + ':</b> ' + esc(String(r[2])) + '</span></button>'; }).join('') +
+      '<div class="qz-nav"><button type="button" class="ts-btn" id="edit-close">تمام 🤎</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#edit-close').addEventListener('click', closeQuiz);
+    ov.querySelectorAll('[data-edit-step]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-edit-step');
+        openQuiz(true);
+        var keys = quizSteps(true), idx = keys.indexOf(key);
+        if (idx > -1){ step = idx; renderQuiz(true); }
+      });
+    });
+  }
   function saveProfile(done){
     draft.kids = draft.kids.filter(function(k){ return k.name && k.name.trim(); });
     draft.kids.forEach(function(k){ k.name = k.name.trim(); });
@@ -1428,7 +1502,7 @@
     if (done && draft.examDate && owned('exams')){
       S.lists = S.lists || {}; S.lists['ex:dates'] = S.lists['ex:dates'] || [];
       var kidNames = draft.kids.map(function(k){ return k.name; }).filter(Boolean);
-      var label = kidNames.length ? 'امتحانات ' + kidNames.join(' و') : 'أقرب امتحان';
+      var label = kidNames.length ? 'امتحانات ' + kidNames.join(' و') : 'الامتحانات';
       var auto = S.lists['ex:dates'].filter(function(r){ return r[0] === 'الامتحانات' || /^امتحانات /.test(r[0] || '') || r[0] === 'أقرب امتحان'; })[0];
       if (auto){ auto[0] = label; auto[1] = draft.examDate; }
       else S.lists['ex:dates'].push([label, draft.examDate, '']);
@@ -1549,8 +1623,8 @@
       var mn = ov.querySelector('#q-mom-name'); if (mn) draft.momName = mn.value;
       ov.querySelectorAll('[data-qk-name]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-name')].name = inp.value; });
       ov.querySelectorAll('[data-qk-age]').forEach(function(inp){ draft.kids[+inp.getAttribute('data-qk-age')].age = inp.value; });
-      var w = ov.querySelector('#q-wake'); if (w) draft.wake = w.value;
-      var sc = ov.querySelector('#q-school'); if (sc) draft.school = sc.value;
+      var w = ov.querySelector('#q-wake'); if (w && w.value){ draft.wake = w.value; draft.timesSet = 1; }
+      var sc = ov.querySelector('#q-school'); if (sc && sc.value) draft.school = sc.value;
       var wf = ov.querySelector('#q-wfrom'); if (wf) draft.workFrom = wf.value;
       var wt = ov.querySelector('#q-wto'); if (wt) draft.workTo = wt.value;
       var ex = ov.querySelector('#q-exam'); if (ex) draft.examDate = ex.value;
@@ -1675,7 +1749,7 @@
       S.profile.vacationNow = S.profile.vacationNow ? 0 : 1;
       save(); vacLabel(); try { renderSummary(); } catch(e){}
     });
-    card.querySelector('#profile-edit').addEventListener('click', function(){ openQuiz(true); });
+    card.querySelector('#profile-edit').addEventListener('click', function(){ openEditSummary(); });
     card.querySelector('#profile-ics').addEventListener('click', downloadICS);
     var shown = false;
     card.querySelector('#code-show').addEventListener('click', function(){
