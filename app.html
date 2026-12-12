@@ -888,6 +888,32 @@
   function owned(k){ var A = window.NANI_ACCESS; return !A || A === 'all' || A.indexOf(k) > -1; }
   function prof(){ return (typeof S !== 'undefined' && S.profile) || null; }
   function satIdx(){ return (new Date().getDay() + 1) % 7; }
+  /* رمضان يظهر في الملخص في شهره وقبله بأسبوعين (تقويم هجري)،
+     والإجازة في الصيف وإجازة نص السنة أو بتفعيل يدوي من بياناتي.
+     الباقتين نفسهم موجودين دايمًا في «باقاتي» — الإخفاء من الملخص بس. */
+  function inRamadanSeason(){
+    try {
+      var parts = new Intl.DateTimeFormat('en-u-ca-islamic', {month:'numeric', day:'numeric'}).formatToParts(new Date());
+      var m = 0, d = 0;
+      parts.forEach(function(x){ if (x.type==='month') m = +x.value; if (x.type==='day') d = +x.value; });
+      if (m === 9) return true;
+      if (m === 8 && d >= 16) return true;
+      return false;
+    } catch(e){
+      var now = new Date(), ranges = [
+        [new Date(2026,1,4), new Date(2026,2,19)],
+        [new Date(2027,0,24), new Date(2027,2,8)],
+        [new Date(2028,0,13), new Date(2028,1,25)]
+      ];
+      return ranges.some(function(r){ return now >= r[0] && now <= r[1]; });
+    }
+  }
+  function inVacationSeason(){
+    var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    if (m >= 6 && m <= 8) return true;               /* إجازة الصيف */
+    if ((m === 1 && d >= 20) || (m === 2 && d <= 10)) return true; /* إجازة نص السنة */
+    return false;
+  }
   function weekIdx(){ return Math.min(3, Math.floor((new Date().getDate() - 1) / 7)); }
   function trackOf(stage){ return stage === 'prim' ? 'prim' : 'prep'; }
   function stageName(stage){ for (var i=0;i<STAGES.length;i++) if (STAGES[i][0]===stage) return STAGES[i][1]; return ''; }
@@ -953,14 +979,14 @@
       } else if (P && !P.budgetRange) lines.push({pack:'budget-ask', e:'💰', html:'ميزانيتك لسه ما اتظبطتش — <b>دوسي وكمّلي سؤال الميزانية</b> وتتبني لوحدها'});
       else lines.push({pack:'budget', e:'💰', html:'ميزانيتك لسه فاضية — املّي الدخل والمصاريف وتتحسب لوحدها'});
     }
-    if (owned('ramadan')){
+    if (owned('ramadan') && inRamadanSeason()){
       var main = S.texts['rm:menu:1:'+di];
       var lunchTxt = (owned('food') && D.food && D.food.ROTATION && D.food.ROTATION[wi]) ? String(D.food.ROTATION[wi][di]||'') : '';
       var normMeal = function(x){ return String(x||'').replace(/<[^>]*>/g,'').replace(/[\s،,.]+/g,' ').trim(); };
       var dupMeal = main && main.trim() && lunchTxt && (normMeal(main) === normMeal(lunchTxt) || normMeal(lunchTxt).indexOf(normMeal(main)) > -1 || normMeal(main).indexOf(normMeal(lunchTxt)) > -1);
       if (!dupMeal) lines.push({pack:'ramadan', e:'🌙', html: main && main.trim() ? 'فطار النهاردة: <b>' + esc(main.trim()) + '</b>' : 'منيو رمضان لسه ما اتكتبش لليوم ده — جهزيه من باقة رمضان'});
     }
-    if (owned('vacation')){
+    if (owned('vacation') && (inVacationSeason() || (P && P.vacationNow))){
       var act = S.texts['vc:w:0:'+di];
       lines.push({pack:'vacation', e:'🏖️', html: act && act.trim() ? 'نشاط الصبح: <b>' + esc(act.trim()) + '</b>' : 'خطة الإجازة مستنياكي — نشاط واحد صغير للنهاردة يكفي'});
     }
@@ -1235,7 +1261,7 @@
   /* ---------- أسئلة أول دخول ---------- */
   var draft = null, step = 0;
   function blankProfile(){
-    return {momName:'', kids:[{name:'',age:'',stage:'prim'}], wake:'06:30', school:'07:30', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
+    return {momName:'', vacationNow:0, kids:[{name:'',age:'',stage:'prim'}], wake:'06:30', school:'07:30', transport:'me', works:false, workType:'', workFrom:'09:00', workTo:'15:00', cook:'', help:'', pain:'', busyDay:-1, dislikes:[], dislikeFree:'', examDate:'', budgetRange:'', ruin:''};
   }
   function openQuiz(editing){
     var P = prof();
@@ -1435,6 +1461,8 @@
   function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
   function renderInstall(){
     var home = document.getElementById('view-home') || summaryHost();
+    /* على الآيفون كارت التنبيهات بيشرح التثبيت — كارت تركيب تاني هنا تكرار */
+    if (isIOS()) return;
     if (!home || document.getElementById('install-card') || isStandalone()) return;
     var dismissed = null;
     try { dismissed = localStorage.getItem('naniInstallDismissedV1'); } catch(e){}
@@ -1482,12 +1510,25 @@
       '<p class="sub">إجاباتك اللي الروتين وملخص النهاردة متصاغين عليها — على جهازك بس. عدّليها أي وقت والخطة تتظبط لوحدها.</p>' +
       '<div class="ts-actions"><button type="button" class="ts-btn" id="profile-edit">✏️ عدّلي الإجابات</button>' +
       '<button type="button" class="ts-btn ghost" id="profile-ics">📅 مواعيدي في التقويم</button></div>' +
+      '<p class="sub" style="margin:10px 0 6px">🏖️ باقة الإجازة بتظهر في ملخص يومك في الصيف وإجازة نص السنة، ورمضان بيظهر قرب شهره. لو إنتوا في إجازة دلوقتي بره المواعيد دي:</p>' +
+      '<div class="ts-actions"><button type="button" class="ts-btn ghost" id="vacation-toggle"></button></div>' +
       '<div id="code-row"><p class="sub" style="margin:0 0 8px">🔑 كود الوصول المحفوظ على الجهاز ده:</p>' +
       '<span class="code-val" id="code-val">••••••••••</span> ' +
       '<button type="button" class="ts-btn ghost" id="code-show">شوفيه</button> ' +
       '<button type="button" class="ts-btn ghost" id="code-change">غيّري الكود</button>' +
       '<p class="sub" style="margin-top:8px">تغيير الكود هيقفل الباقات الحالية ويطلب الكود الجديد — بياناتك اللي كتبتيها بتفضل على الجهاز.</p></div>';
     brain.appendChild(card);
+    var vacBtn = card.querySelector('#vacation-toggle');
+    function vacLabel(){
+      var on = !!(prof() && prof().vacationNow);
+      vacBtn.textContent = on ? '🏖️ إحنا في إجازة دلوقتي ✓ — دوسي للإيقاف' : 'إحنا في إجازة دلوقتي';
+    }
+    vacLabel();
+    vacBtn.addEventListener('click', function(){
+      if (!S.profile) S.profile = blankProfile();
+      S.profile.vacationNow = S.profile.vacationNow ? 0 : 1;
+      save(); vacLabel(); try { renderSummary(); } catch(e){}
+    });
     card.querySelector('#profile-edit').addEventListener('click', function(){ openQuiz(true); });
     card.querySelector('#profile-ics').addEventListener('click', downloadICS);
     var shown = false;
@@ -1794,8 +1835,9 @@
     var t=savedTime();
     if(state==='ios-install'){
       card.innerHTML='<h3>🔔 تنبيهات ناني</h3>'+
-        '<p class="sub">عشان تنبيهات ناني توصلك كل صبح: ضيفي ناني لشاشة موبايلك الأول '+
-        '(زر المشاركة ← «إضافة إلى الشاشة الرئيسية»)، وبعدين افتحيها من الشاشة وفعّلي التنبيهات من هنا 🤎</p>';
+        '<p class="sub">كل يوم الصبح هنقولك: «صباح الخير 🌸 النهاردة وراكي كذا» — ملخص يومك من غير ما تفتحي التطبيق.</p>'+
+        '<p class="sub">عشان توصلك: ضيفي ناني لشاشة موبايلك الأول '+
+        '(زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»)، وبعدين افتحيها من الشاشة وفعّلي التنبيهات من هنا 🤎</p>';
       return;
     }
     if(state==='denied'){
@@ -1843,6 +1885,7 @@
     if(document.getElementById('push-card'))return;
     var home=document.getElementById('view-home'); if(!home)return;
     if(isIOS()&&!standalone()){
+      var dup=document.getElementById('install-card'); if(dup)dup.remove();
       var c1=document.createElement('div'); c1.className='card'; c1.id='push-card';
       home.appendChild(c1); fill(c1,'ios-install'); return;
     }
