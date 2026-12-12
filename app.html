@@ -1131,7 +1131,9 @@
       nowCard.innerHTML = '<h3>👉 اعملي ده دلوقتي</h3>' +
         '<button type="button" class="ts-line" data-now-go="' + shown[0].pack + '"><span class="e">' + shown[0].e + '</span><span>' + shown[0].html + '</span></button>' +
         '<p class="sub" style="color:#F3E6CF;margin-top:8px">خطوة واحدة بس، وبعدها بصي على باقي يومك تحت على مهلك.</p>';
-      home.insertBefore(nowCard, home.firstChild);
+      var greetEl = document.getElementById('dateline') || document.getElementById('greet');
+      if (greetEl && greetEl.parentNode === home) home.insertBefore(nowCard, greetEl.nextSibling);
+      else home.insertBefore(nowCard, home.firstChild);
       nowCard.querySelector('[data-now-go]').addEventListener('click', function(){
         var dest = this.getAttribute('data-now-go');
         if (dest === 'budget-ask'){ openQuiz(true); return; }
