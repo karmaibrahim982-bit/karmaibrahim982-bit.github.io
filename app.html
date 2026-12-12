@@ -15,7 +15,7 @@
       :root{
         --cream:#FAF3E7; --paper:#FFFDF8; --cream-deep:#F3E6CF;
         --choc:#432712; --brown:#6B4226; --ink:#4E3520; --muted:#7d6248;
-        --olive:#7A8450; --olive-deep:#5F6A3C; --terra:#C96F4A; --mustard:#E3A72F;
+        --olive:#7A8450; --olive-deep:#5F6A3C; --terra:#C96F4A; --terra-deep:#94401F; --mustard:#E3A72F;
         --pink:#E79FB0; --blush:#F7DDCE; --line:#E7D5B8;
         --shadow:0 8px 24px rgba(67,39,18,.10); --radius:20px;
       }
@@ -47,7 +47,7 @@
       .hist-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center}
       .hist-d{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
       .hist-d i{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;color:var(--muted)}
-      .hist-d.on i{background:var(--olive);border-color:var(--olive);color:#fff}.hist-d.today i{border-color:var(--terra)}
+      .hist-d.on i{background:var(--olive);border-color:var(--olive);color:#fff}.hist-d.today i{border-color:var(--terra-deep)}
       .newday-btn{background:var(--paper);border:2px solid var(--olive);color:var(--olive-deep);border-radius:999px;padding:7px 16px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:15px;min-height:42px}
       .newday-btn:active{transform:scale(.97)}
 
@@ -62,7 +62,7 @@
       .card h3{font-size:20px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
       .card .sub{color:var(--muted);font-size:14.5px}
       .nani-tip{background:color-mix(in srgb, var(--terra) 10%, var(--paper));border:1.5px dashed var(--terra);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
-      .nani-tip b{color:var(--terra)}
+      .nani-tip b{color:var(--terra-deep)}
       .badge{display:inline-block;font-size:12.5px;font-weight:700;color:#FFF7EA;background:var(--olive);border-radius:999px;padding:2px 10px;vertical-align:middle}
       .badge.brown{background:var(--brown)}
       .badge.terra{background:var(--terra)}
@@ -71,7 +71,7 @@
       /* checklist */
       .chk-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
       .chk{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;min-height:52px}
-      .chk input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--terra)}
+      .chk input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--terra-deep)}
       .chk .t{flex:1;font-size:15.5px}
       .chk .t small{display:block;color:var(--muted);font-size:13px}
       .chk.done .t{color:var(--muted);text-decoration:line-through}
@@ -91,7 +91,7 @@
       .idea .nm{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:17.5px;color:var(--choc)}
       .idea .meta{font-size:13.5px;color:var(--olive-deep);font-weight:700}
       .idea .ing{font-size:14.5px;color:var(--ink);margin-top:2px}
-      .idea .tip{font-size:13.5px;color:var(--terra);margin-top:4px}
+      .idea .tip{font-size:13.5px;color:var(--terra-deep);margin-top:4px}
 
       /* tables */
       .tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
@@ -138,11 +138,11 @@
       nav.bottom .in{max-width:560px;margin-inline:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
       nav.bottom button{background:none;border:none;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);font-size:12px;font-weight:700;min-height:62px}
       nav.bottom button .ic{font-size:21px;line-height:1.2}
-      nav.bottom button.on{color:var(--terra)}
+      nav.bottom button.on{color:var(--terra-deep)}
       nav.bottom button.on .ic{transform:scale(1.12)}
       .hidden{display:none !important}
           .nani-msg{display:flex;flex-direction:column;gap:4px;background:#FFF4E0;border:1.5px dashed var(--mustard);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16.5px;color:var(--choc);line-height:1.7;animation:nmin .5s both}
-      .nani-msg .nm-h{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:14px;color:var(--terra)}
+      .nani-msg .nm-h{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:14px;color:var(--terra-deep)}
       @keyframes nmin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
       /* ===== الأقسام والأدوات */
@@ -150,7 +150,7 @@
       .pk-tile{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--choc);min-height:128px}
       .pk-tile:active{transform:scale(.97)}.pk-tile .e{font-size:30px;line-height:1.2}.pk-tile b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:16.5px;line-height:1.35}.pk-tile small{color:var(--muted);font-size:12.5px;line-height:1.4}
       .pk-tile:nth-child(7){grid-column:1/-1}
-      .pk-back{background:none;border:none;color:var(--terra);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:16px;padding:4px 0 10px;min-height:40px}
+      .pk-back{background:none;border:none;color:var(--terra-deep);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:16px;padding:4px 0 10px;min-height:40px}
       .pk-l{display:block;margin:12px 0 5px;font-weight:700;font-size:14.5px;color:var(--brown)}
       .pk-h{margin:14px 0 2px;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--olive-deep);font-size:16px}
       .pk-steps{list-style:none;counter-reset:s;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -166,11 +166,11 @@
       .pk-row{display:flex;gap:6px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
       .pk-cells{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.pk-cell label{display:block;font-size:12px;color:var(--muted);font-weight:700}
       .pk-cell input[type=text],.pk-cell input[type=date]{padding:7px 9px;font-size:15px;min-height:40px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
-      .pk-cell.chkc{display:flex;align-items:flex-end}.pk-ck{display:flex!important;align-items:center;gap:6px;font-size:13.5px!important;color:var(--ink)!important;min-height:40px}.pk-ck input{width:24px;height:24px;accent-color:var(--terra)}
-      .pk-days{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--olive-deep)}.pk-days.soon{color:var(--terra)}.pk-days.past{color:var(--muted)}
+      .pk-cell.chkc{display:flex;align-items:flex-end}.pk-ck{display:flex!important;align-items:center;gap:6px;font-size:13.5px!important;color:var(--ink)!important;min-height:40px}.pk-ck input{width:24px;height:24px;accent-color:var(--terra-deep)}
+      .pk-days{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--olive-deep)}.pk-days.soon{color:var(--terra-deep)}.pk-days.past{color:var(--muted)}
       .pk-del{background:none;border:none;color:var(--muted);font-size:24px;line-height:1;min-width:36px;min-height:40px}
       .pk-add{background:var(--cream-deep);border:2px dashed var(--brown);color:var(--brown);border-radius:14px;min-height:46px;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;font-size:15.5px}
-      .pk-tot{font-size:15px;color:var(--choc);padding:2px 6px}.pk-tot b{color:var(--terra);font-size:17px}
+      .pk-tot{font-size:15px;color:var(--choc);padding:2px 6px}.pk-tot b{color:var(--terra-deep);font-size:17px}
       .pk-sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pk-sumgrid div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pk-sumgrid span{font-size:12.5px;color:var(--muted)}.pk-sumgrid b{font-size:19px;color:var(--choc)}
       .pk-res{margin-top:10px;border-radius:14px;padding:12px;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}.pk-res.pos{background:#EEF1DE;color:var(--olive-deep)}.pk-res.neg{background:#FBEDEA;color:#B5543A}
       @media (max-width:380px){.pk-cells{grid-template-columns:1fr}}
@@ -279,13 +279,25 @@
     #do-now-card .ts-line{background:rgba(250,243,231,.14);border:1.5px solid rgba(250,243,231,.45);color:#FAF3E7;width:100%;text-align:right}
     #do-now-card .ts-line b{color:#FFD9A8}
     #complete-card{border:1.5px dashed var(--rose);background:var(--blush-grad)}
-    #stock-card.flash{outline:3px solid var(--rose-deep);outline-offset:3px;transition:outline-color .4s}
+    #stock-card.flash,#mom-card.flash{outline:3px solid var(--rose-deep);outline-offset:3px;transition:outline-color .4s}
     /* جولة انستينكت الثالثة: تسلسل الرئيسية — كارت واحد يقود العين */
     #do-now-card{padding:24px 20px;margin-top:14px}
     #do-now-card h3{font-size:25px;margin-bottom:12px}
     #do-now-card .ts-line{font-size:18px;padding:16px;min-height:60px}
     #view-home .card:not(#do-now-card){box-shadow:none;border-color:#F3E2D2}
     #view-home .card:not(#do-now-card) h3{font-size:17px}
+    /* جولة انستينكت الرابعة: الرئيسية قيمة الأول وطلبات الإعداد في الآخر */
+    #view-home.active{display:flex;flex-direction:column}
+    #view-home>*{order:20}
+    #view-home #greet{order:1} #view-home #dateline{order:2} #view-home #nani-msg{order:3}
+    #view-home #do-now-card{order:4} #view-home #today-summary{order:5}
+    #view-home #home-morning{order:6} #view-home #home-lunch{order:7}
+    #view-home #home-clean{order:8} #view-home #home-top3{order:9}
+    #view-home #hist-card{order:10} #view-home #week-report{order:11}
+    #view-home #welcome-card{order:12} #view-home #complete-card{order:13}
+    #view-home #install-card{order:14} #view-home #push-card{order:15}
+    #view-home .card{margin-top:12px;padding:16px}
+    #view-home #do-now-card{padding:24px 20px}
     </style>
   </head>
   <body>
@@ -323,25 +335,25 @@
           <p class="dateline" id="dateline"></p>
           <div class="nani-msg" id="nani-msg" hidden><span class="nm-h">💬 ناني بتقولك</span><span id="nani-msg-t"></span></div>
           <div class="card" id="hist-card"><h3>📅 أيامي</h3><p class="sub" id="hist-sub"></p><div class="hist-row" id="hist-row"></div></div>
-          <div class="card">
+          <div class="card" id="home-morning">
             <h3>🌅 روتين الصبح</h3>
             <div class="chk-list" id="today-morning"></div>
             <div class="progress"><i id="today-morning-bar"></i></div>
             <p class="progress-label" id="today-morning-label"></p>
           </div>
-          <div class="card">
+          <div class="card" id="home-lunch">
             <h3>🍲 غدا النهاردة <span class="badge">من تدوير الشهر</span></h3>
             <p id="today-lunch" style="font-size:17px;font-weight:700;color:var(--choc)"></p>
             <p class="sub" id="today-dinner"></p>
             <div class="nani-tip"><b>من ناني:</b> الجدول مرن، مش جدول مدرسة. يوم باظ؟ بدّلي أكلة يوم بأكلة يوم تاني من نفس الأسبوع وخلاص.</div>
           </div>
-          <div class="card">
+          <div class="card" id="home-clean">
             <h3>🧹 مهمة تنضيف اليوم</h3>
             <p id="today-clean" style="font-size:17px;font-weight:700;color:var(--choc)"></p>
             <p class="sub" id="today-clean-sub"></p>
             <div class="chk-list" id="today-clean-chk"></div>
           </div>
-          <div class="card">
+          <div class="card" id="home-top3">
             <h3>🧠 ٣ حاجات بس لبكرة</h3>
             <p class="sub">اكتبيهم الليلة، ودماغك تنام فاضية. (بيتعدلوا من قسم «دماغي» كمان.)</p>
             <div id="today-top3" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
@@ -630,11 +642,15 @@
         body.innerHTML = DAYS.map(function(d, di){
           var cells = '';
           for (var c = 0; c < 3; c++){
-            var ph = (di === 6 && c === 0) ? (prep ? 'مراجعة عامة / تعويض' : 'قراءة حرة / مراجعة لعبة') : '';
+            var ph = (di === 6 && c === 0) ? (prep ? 'مراجعة عامة / تعويض' : 'قراءة حرة / مراجعة لعبة')
+              : (di === 0 && c === 0) ? (prep ? 'مثال: رياضيات — ١٥ مسألة' : 'مثال: عربي — درس القراءة')
+              : (di === 0 && c === 1) ? (prep ? 'مثال: إنجليزي — كلمات الوحدة' : 'مثال: واجب الحساب')
+              : (di === 1 && c === 0) ? (prep ? 'مثال: فيزياء — درس وحل' : 'مثال: حساب — جدول الضرب')
+              : '';
             cells += '<td><input type="text" data-txt="plan:' + S.track + ':' + di + ':' + c + '" placeholder="' + ph + '"></td>';
           }
           return '<tr><td><b>' + d + '</b></td>' + cells +
-            '<td style="text-align:center"><input type="checkbox" data-chk="wk:plan:' + S.track + ':' + di + '" style="width:24px;height:24px;accent-color:var(--terra)"' + (S.checks['wk:plan:' + S.track + ':' + di] ? ' checked' : '') + '></td></tr>';
+            '<td style="text-align:center"><input type="checkbox" data-chk="wk:plan:' + S.track + ':' + di + '" style="width:24px;height:24px;accent-color:var(--terra-deep)"' + (S.checks['wk:plan:' + S.track + ':' + di] ? ' checked' : '') + '></td></tr>';
         }).join('');
         initTexts(body);
       }
@@ -935,7 +951,7 @@
 #nani-quiz .qz-dots i.on{background:var(--terra)}
 .qz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .qz-chip{padding:11px 18px;border:2px solid var(--line);border-radius:999px;background:#fff;font-family:inherit;font-weight:700;font-size:15px;color:var(--choc);cursor:pointer;min-height:48px}
-.qz-chip.on{border-color:var(--terra);background:#FBEDEA;color:var(--terra)}
+.qz-chip.on{border-color:var(--terra-deep);background:#FBEDEA;color:var(--terra-deep)}
 .qz-kid{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .qz-kid input[type=text]{flex:1;min-width:0;padding:12px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
 .qz-kid select{padding:12px 8px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;min-height:48px}
@@ -1116,7 +1132,7 @@
     var shown = firstWeek ? lines.slice(0,3) : lines;
     card.innerHTML = '<h3>☀️ النهاردة وراكي</h3>' +
       (P && P.wake ? '<p class="sub">صحيانك ' + fmtTimeAr(P.wake) + (P.school ? ' — المدرسة ' + fmtTimeAr(P.school) : '') + (P.works ? ' — شغلك ' + fmtTimeAr(P.workFrom||'') + (P.workTo ? ' لـ' + fmtTimeAr(P.workTo) : '') : '') + '</p>' : '') +
-      (firstWeek ? '<p class="sub">أول أسبوع: ٣ خطوات صغيرة بس. الباقي موجود لما تبقي جاهزة.</p>' : '') +
+      (firstWeek ? '<p class="sub">أول أسبوع: ' + AR(shown.length) + ' خطوات صغيرة بس من ' + AR(lines.length) + '. الباقي موجود لما تبقي جاهزة.</p>' : '') +
       shown.map(function(l){ return '<button type="button" class="ts-line" data-ts-go="' + l.pack + '"><span class="e">' + l.e + '</span><span>' + l.html + '</span></button>'; }).join('') +
       (P && P.doneAt && (Date.now() - P.doneAt) < 7*864e5 && lines.length > 3
         ? '<button type="button" class="qz-skip" id="ts-all">' + (window.__naniShowAll ? 'شوفي أقل ↑' : 'شوفي كل خطوات النهاردة (' + AR(lines.length) + ') ↓') + '</button>' : '') +
@@ -1431,7 +1447,7 @@
   function quizSteps(editing){
     if (!editing){
       /* أول ٣ دقايق: ٣ أسئلة بس وبعدها «ده أسبوعك» — الباقي اختياري بعدين */
-      var first = ['mom'];
+      var first = (draft.momName && draft.momName.trim()) ? [] : ['mom'];
       if (owned('study') || owned('exams')) first.push('kids');
       if (owned('exams')) first.push('exams');
       return first.slice(0, 3);

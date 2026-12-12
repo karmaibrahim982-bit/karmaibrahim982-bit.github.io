@@ -234,7 +234,8 @@
       setTimeout(function(){
         var c = document.getElementById('mom-card'), fy = document.getElementById('view-foryou');
         if (c && fy && c.parentNode !== fy) fy.appendChild(c);
-        if (c) c.scrollIntoView({behavior:'smooth', block:'start'});
+        if (c){ c.scrollIntoView({behavior:'smooth', block:'start'}); c.classList.add('flash');
+          setTimeout(function(){ c.classList.remove('flash'); }, 1600); }
       }, 60);
       return;
     }
