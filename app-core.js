@@ -127,7 +127,7 @@
     if (sec[0] === 'house'){
       t2 += tile('stock','🏠','مخزون البيت','إيه موجود وإيه قرب يخلص');
       if (owned('ramadan') && !ramadanSeason())
-        t2 += '<button type="button" class="pk-tile off" disabled aria-disabled="true"><span class="e">🌙</span><b>رمضان مرتب</b><small>بيفتح في رمضان — موجود في باقتك 🤎</small></button>';
+        t2 += '<button type="button" class="pk-tile off" data-go="ramadan-locked" aria-label="رمضان مرتب — بيفتح في رمضان"><span class="e">🌙</span><b>رمضان مرتب</b><small>بيفتح في رمضان — موجود في باقتك 🤎</small></button>';
     }
     return t2;
   }
@@ -162,7 +162,7 @@
       tries++;
       var card = document.getElementById('stock-card'), house = document.getElementById('view-house');
       if (card && house && card.parentNode !== house){ house.appendChild(card); clearInterval(t); }
-      if (tries > 40) clearInterval(t);
+      if (tries > 240) clearInterval(t); /* مهلة أمان طويلة بس — البناء ممكن يتأخر مع إدخال الكود */
     }, 500);
   }
   function ensureViews(){
@@ -206,6 +206,19 @@
     });
   }
   function go(view){
+    if (view === 'ramadan-locked'){
+      var house = document.getElementById('view-house');
+      var note = document.getElementById('ramadan-note');
+      if (!note && house){
+        note = document.createElement('div');
+        note.className = 'card'; note.id = 'ramadan-note';
+        note.innerHTML = '<h3>🌙 رمضان مرتب</h3><p class="sub">بيفتح في رمضان — موجود في باقتك 🤎 هتلاقيه هنا قبل الشهر بأسبوعين بمنيو الفطار والسحور وروتين العبادة، من غير ما تدفعي حاجة زيادة.</p>';
+        house.appendChild(note);
+      }
+      if (note){ note.scrollIntoView({behavior:'smooth', block:'center'}); note.classList.add('flash');
+        setTimeout(function(){ note.classList.remove('flash'); }, 1600); }
+      return;
+    }
     if (view === 'stock'){
       go('house');
       setTimeout(function(){
@@ -357,8 +370,19 @@
     }); });
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + items[0][0]); });
   }
+  /* خطة الـ١٤ يوم مكانها عدّاد الامتحانات اللي بيوعد بيها، مش الأسبوع الدراسي */
+  function moveExamPlan(){
+    var study = document.getElementById('view-study'), exams = document.getElementById('view-exams');
+    if (!study || !exams) return;
+    var body = exams.querySelector('.pk-body'); if (!body) return;
+    study.querySelectorAll('.card').forEach(function(card){
+      var h3 = card.querySelector('h3');
+      if (h3 && h3.textContent.indexOf('خطة الامتحانات') > -1 && card.parentNode !== body)
+        body.insertBefore(card, body.firstChild);
+    });
+  }
   function init(){
-    ensureViews(); listsAll();
+    ensureViews(); moveExamPlan(); listsAll();
     rmTrack(0);
     if (typeof initTexts === 'function') initTexts(document);
     circCount(); budgetCalc(); applyAccess();

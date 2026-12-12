@@ -280,6 +280,12 @@
     #do-now-card .ts-line b{color:#FFD9A8}
     #complete-card{border:1.5px dashed var(--rose);background:var(--blush-grad)}
     #stock-card.flash{outline:3px solid var(--rose-deep);outline-offset:3px;transition:outline-color .4s}
+    /* جولة انستينكت الثالثة: تسلسل الرئيسية — كارت واحد يقود العين */
+    #do-now-card{padding:24px 20px;margin-top:14px}
+    #do-now-card h3{font-size:25px;margin-bottom:12px}
+    #do-now-card .ts-line{font-size:18px;padding:16px;min-height:60px}
+    #view-home .card:not(#do-now-card){box-shadow:none;border-color:#F3E2D2}
+    #view-home .card:not(#do-now-card) h3{font-size:17px}
     </style>
   </head>
   <body>
@@ -318,7 +324,7 @@
           <div class="nani-msg" id="nani-msg" hidden><span class="nm-h">💬 ناني بتقولك</span><span id="nani-msg-t"></span></div>
           <div class="card" id="hist-card"><h3>📅 أيامي</h3><p class="sub" id="hist-sub"></p><div class="hist-row" id="hist-row"></div></div>
           <div class="card">
-            <h3>🌅 روتين الصبح — مختصر</h3>
+            <h3>🌅 روتين الصبح</h3>
             <div class="chk-list" id="today-morning"></div>
             <div class="progress"><i id="today-morning-bar"></i></div>
             <p class="progress-label" id="today-morning-label"></p>
@@ -689,7 +695,7 @@
       document.getElementById('brain-top3').innerHTML = top3HTML;
 
       /* ====== الرئيسية: النهاردة ====== */
-      renderPairs('today-morning', ROUTINE_MOM.slice(0, 5), 'day:rm:');
+      renderPairs('today-morning', ROUTINE_MOM, 'day:rm:');
       var hour = nowD.getHours();
       var greetWord = hour < 12 ? 'صباح الخير' : (hour < 18 ? 'أهلًا بيكي' : 'مساء الخير');
       document.getElementById('greet').textContent = greetWord + (S.name ? ' يا ' + S.name : '') + ' 🤎';
@@ -896,7 +902,7 @@
     }
     if (!accessSeenAt && window.NANI_ACCESS) accessSeenAt = Date.now();
     if (accessSeenAt && Date.now() - accessSeenAt > 2500) { initExtras(); clearInterval(t); }
-    if (tries > 150) clearInterval(t);
+    if (done) clearInterval(t);
   }, 200);
 })();
 </script>
@@ -909,7 +915,7 @@
 #today-summary .ts-line .e{font-size:20px;line-height:1.3}
 #today-summary .ts-line b{color:var(--choc)}
 #today-summary .ts-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ts-btn{padding:10px 16px;border:0;border-radius:12px;background:var(--terra);color:#fff;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
+.ts-btn{padding:10px 16px;border:0;border-radius:12px;background:#432712;color:#FAF3E7;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
 .ts-btn.ghost{background:var(--cream-deep);color:var(--brown);border:2px dashed var(--brown)}
 #install-card{border:2px dashed var(--mustard)}
 #install-card ol{margin:8px 0 0;padding-inline-start:22px;line-height:1.9;font-size:15px}
@@ -1707,7 +1713,6 @@
     }
     if (!accessAt && window.NANI_ACCESS) accessAt = Date.now();
     if (accessAt && Date.now() - accessAt > 600){ initPersonalize(); clearInterval(t); }
-    if (tries > 150) clearInterval(t);
   }, 200);
 })();
 </script>
@@ -1744,7 +1749,7 @@
   }
   function habitWeek(h){ var days=last7(); return days.filter(function(k){ return h.done&&h.done[k]; }).length; }
   var btn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--brown,#6B4226);background:var(--cream-deep,#F3E7D3);color:var(--brown,#6B4226);font:inherit;font-weight:700;cursor:pointer;margin:2px;';
-  var btnOn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--olive,#7A8450);background:var(--olive,#7A8450);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px;';
+  var btnOn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--olive,#7A8450);background:#4C5A2E;color:#FAF3E7;font:inherit;font-weight:700;cursor:pointer;margin:2px;';
 
   function momCard(){
     if(document.getElementById('mom-card'))return;
@@ -1797,7 +1802,7 @@
       return '<p class="sub">'+esc(h.name)+': <b>'+AR(habitWeek(h))+'</b> من ٧ أيام</p>'; }).join('');
     card.innerHTML='<h3>📊 تقرير أسبوعك</h3>'+
       '<p class="sub">مهام روتين خلصتيها آخر ٧ أيام: <b>'+AR(st.total)+'</b></p>'+
-      '<p class="sub">أيام في الأسبوع: <b>'+AR(st.activeDays)+'</b> من ٧ · خطوات النهاردة: <b>'+AR(st.todayN)+'</b></p>'+
+      '<p class="sub">أيام نشيطة في الأسبوع: <b>'+AR(st.activeDays)+'</b> من ٧ · خطوات النهاردة: <b>'+AR(st.todayN)+'</b></p>'+
       '<p class="sub">سلسلة أيامك المتتالية: <b>'+AR(st.streak)+'</b> 🔥</p>'+
       (habits||'<p class="sub">ضيفي عاداتك من كارت «ليكي انتي» وهتتعد هنا كل أسبوع.</p>');
   }
@@ -1879,14 +1884,26 @@
     try{stockCard();}catch(e){}
     try{stockSummaryLine();}catch(e){}
   }
-  var tries=0;
+  /* البناء يبدأ عند نجاح الكود وفتح التطبيق فعليًا (لفّ NANI_INIT)،
+     واللوب الاحتياطي من غير مهلة — العميلة اللي تاخد وقتها في شاشة
+     الكود لازم تلاقي الكروت من غير refresh. اللوب يقف بس لما الكروت تتبني. */
+  function waveReady(){
+    return document.getElementById('mom-card') && document.getElementById('week-report') && document.getElementById('stock-card');
+  }
+  function buildWave(){
+    initWave();
+    var mc=document.getElementById('mom-card'), fy=document.getElementById('view-foryou');
+    if(mc&&fy&&mc.parentNode!==fy)fy.appendChild(mc);
+  }
+  if (typeof window.NANI_INIT === 'function' && !window.NANI_INIT.__waveWrapped){
+    var origWaveInit = window.NANI_INIT;
+    var wrappedWaveInit = function(){ origWaveInit(); try{ buildWave(); }catch(e){} };
+    wrappedWaveInit.__waveWrapped = true;
+    window.NANI_INIT = wrappedWaveInit;
+  }
   var t=setInterval(function(){
-    tries++;
-    if(window.NANI_ACCESS){ initWave();
-      var mc=document.getElementById('mom-card'), fy=document.getElementById('view-foryou');
-      if(mc&&fy&&mc.parentNode!==fy)fy.appendChild(mc);
-    }
-    if(tries>40)clearInterval(t);
+    if(window.NANI_ACCESS){ try{ buildWave(); }catch(e){} }
+    if(waveReady())clearInterval(t);
   },500);
   /* الملخص اليومي بيترندر من جديد — نعيد سطر المخزون بعده */
   setInterval(function(){ try{stockSummaryLine();}catch(e){} },3000);
@@ -1902,7 +1919,7 @@
   var SUPABASE_URL='https://igijpbbrbuovubhmqnkp.supabase.co';
   var ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnaWpwYmJyYnVvdnViaG1xbmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTY3MDEsImV4cCI6MjExMjEzMjcwMX0.LrL9rBFt-yUkLbyzgh6AEDmTubp9Ro8subNHakrtBdM';
   var btn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--brown,#6B4226);background:var(--cream-deep,#F3E7D3);color:var(--brown,#6B4226);font:inherit;font-weight:700;cursor:pointer;margin:2px;';
-  var btnOn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--olive,#7A8450);background:var(--olive,#7A8450);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px;';
+  var btnOn='display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--olive,#7A8450);background:#4C5A2E;color:#FAF3E7;font:inherit;font-weight:700;cursor:pointer;margin:2px;';
 
   function supported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
   function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
@@ -2031,11 +2048,15 @@
     }).catch(function(){ fill(card,'off'); });
   }
 
-  var tries=0;
+  if (typeof window.NANI_INIT === 'function' && !window.NANI_INIT.__pushWrapped){
+    var origPushInit = window.NANI_INIT;
+    var wrappedPushInit = function(){ origPushInit(); try{ pushCard(); }catch(e){} };
+    wrappedPushInit.__pushWrapped = true;
+    window.NANI_INIT = wrappedPushInit;
+  }
   var t=setInterval(function(){
-    tries++;
     if(window.NANI_ACCESS){ try{pushCard();}catch(e){} }
-    if(tries>40)clearInterval(t);
+    if(document.getElementById('push-card'))clearInterval(t);
   },500);
 })();
 </script>

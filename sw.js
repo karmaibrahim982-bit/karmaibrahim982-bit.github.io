@@ -1,7 +1,7 @@
 /* ناني — Service Worker
    هيكل التطبيق بس في الكاش (يفتح بسرعة ويشتغل أوفلاين بالباقات المحفوظة على الجهاز).
    محتوى الباقات وAPI بتاع Supabase دايمًا من الشبكة — عمره ما يتجمد في الكاش. */
-var CACHE = 'nani-shell-v10';
+var CACHE = 'nani-shell-v11';
 var SHELL = [
   '/app.html',
   '/app-core.js',
