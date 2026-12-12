@@ -1,7 +1,7 @@
 /* ناني — Service Worker
    هيكل التطبيق بس في الكاش (يفتح بسرعة ويشتغل أوفلاين بالباقات المحفوظة على الجهاز).
    محتوى الباقات وAPI بتاع Supabase دايمًا من الشبكة — عمره ما يتجمد في الكاش. */
-var CACHE = 'nani-shell-v4';
+var CACHE = 'nani-shell-v5';
 var SHELL = [
   '/app.html',
   '/app-core.js',
@@ -63,4 +63,25 @@ self.addEventListener('fetch', function(e){
       return res;
     }).catch(function(){ return caches.match(e.request, { ignoreSearch: true }); })
   );
+});
+
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) {}
+  e.waitUntil(self.registration.showNotification(d.title || 'ناني 🤎', {
+    body: d.body || 'النهاردة وراكي حاجات في ناني 🤎',
+    icon: '/icons/icon.svg',
+    badge: '/icons/icon.svg',
+    dir: 'rtl', lang: 'ar',
+    data: { url: d.url || '/app.html' }
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) {
+      if (cs[i].url.indexOf('/app.html') > -1) return cs[i].focus();
+    }
+    return clients.openWindow(e.notification.data.url || '/app.html');
+  }));
 });
