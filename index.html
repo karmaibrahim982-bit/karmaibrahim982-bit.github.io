@@ -328,6 +328,12 @@
         .what-row,.what-art img{transition:none}
         .what-row:hover,.what-row:hover .what-art img{transform:none}
       }
+
+      /* hero nani art frame */
+      .hero-art .arch{position:relative;border:3px solid #F3C6D3;border-radius:200px 200px 28px 28px;padding:10px;background:linear-gradient(165deg,#FFF7EA,#FDE7EE);box-shadow:0 24px 50px rgba(201,111,74,.22)}
+      .hero-art .arch img{border-radius:190px 190px 20px 20px}
+      .hero-art .nani-chip{position:absolute;bottom:18px;inset-inline-start:-6px;background:#fff;border:2px solid #F3C6D3;color:var(--choc);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(107,66,38,.18);z-index:2}
+      @media (max-width:860px){.hero-art{margin-top:8px}.hero-art .arch{max-width:330px;width:100%}}
 </style>
   </head>
   <body>
@@ -553,9 +559,9 @@
         </a>
         <nav class="main-nav" aria-label="أقسام الصفحة">
           <a href="#about">مين ناني؟</a>
-          <a href="#product">الباقة</a>
+          <a href="#why">ليه ناني؟</a>
           <a href="#lineup">ناني عبارة عن إيه؟</a>
-          <a href="#lineup">من جوّه</a>
+          <a href="#phone">على موبايلك</a>
           <a href="#how">إزاي بتشتغل؟</a>
           <a href="#faq">الأسئلة</a>
         </nav>
@@ -572,7 +578,7 @@
             <h1>أنظمة جاهزة لحياة الأم والبيت… <span class="hl">مش بلانر فاضي تستنّي تملّيه</span></h1>
             <p class="lede">ناني نظام <strong>جاهز ومتولّد على بياناتك إنتِ</strong>: المذاكرة والواجبات والروتين والأكل والمواعيد — مكتوب ومتقسم خطوة بخطوة، وإنتِ بس تنفذي. زي ما يكون عندك ناني شغلتها ترتّب الأسبوع كله… بس على ورق.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="#product">اكتشفي الباقة الشاملة</a>
+              <a class="btn btn-primary" href="#lineup">اكتشفي الباقة الشاملة</a>
               <a class="btn btn-ghost" href="#lineup">شوفيها من جوّه</a>
             </div>
             <p class="hero-note">
@@ -585,6 +591,7 @@
               <img src="assets/hero.webp" alt="ناني بتكتب خطتها في النوتة" width="372" height="545" />
             </div>
             <div class="bubble">نرتبها سوا؟</div>
+            <div class="nani-chip">🌸 ناني.. نرتبها سوا</div>
           </div>
         </div>
       </div>
@@ -681,75 +688,115 @@
         </div>
       </section>
 
-      <!-- ======= PRODUCT ======= -->
-      <section id="product">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="tag">جوه الباقة الشاملة</span>
-            <h2>المذاكرة مش خناقة — باقة الأسبوع المدرسي</h2>
-            <p>أسبوع مدرسة كامل، متظبط برّه دماغك: مذاكرة وواجبات وروتين وأكل — على ورق واضح، خطوة بخطوة.</p>
-          </div>
-          <div class="product-grid">
-            <div class="cover-frame">
-              <img src="assets/cover.webp" alt="غلاف باقة «المذاكرة مش خناقة» — ناني مع طفلين بيذاكروا حوالين الترابيزة" width="1344" height="1792" loading="lazy" />
-              <span class="cover-badge">٣٠ صفحة — نسختان جوه الباقة</span>
+      <!-- ======= WHY ======= -->
+      <section id="why">
+        <div class="wrap why-grid">
+          <div>
+            <div class="sec-head" style="margin-bottom:26px">
+              <span class="tag">ليه ناني؟</span>
+              <h2>الفرق بين «بلانر» و«نظام»</h2>
             </div>
-            <div>
-              <div class="chips">
-                <span class="chip">PDF قابل للطباعة (A4)</span>
-                <span class="chip">+ نسخة للموبايل</span>
-                <span class="chip">ابتدائي</span>
-                <span class="chip">إعدادي / ثانوي</span>
-                <span class="chip">قوالب تتكرر كل أسبوع</span>
-              </div>
-              <div class="inside">
-                <div class="inside-group">
-                  <h3><span class="swatch" style="background:var(--terra)"></span>المذاكرة والمتابعة</h3>
-                  <ul>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بلانر المذاكرة الأسبوعي + متابع الواجبات</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>سجل التقييمات والدرجات الشهري</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ملف الطفل: المواد والمدرسين ونقط القوة والضعف</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>سجل التواصل مع المدرسة والمدرسين</li>
-                  </ul>
-                </div>
-                <div class="inside-group">
-                  <h3><span class="swatch" style="background:var(--mustard)"></span>الروتين والصبح</h3>
-                  <ul>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>روتين الصبح — نسخة للطفل، ونسخة للطالب، ونسخة ليكِ إنتِ</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Checklist الليلة اللي قبلها</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>جدول مواعيد الدروس والأنشطة الأسبوعي</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>جدول المسؤوليات والمكافآت</li>
-                  </ul>
-                </div>
-                <div class="inside-group">
-                  <h3><span class="swatch" style="background:var(--olive)"></span>الأكل من غير تفكير</h3>
-                  <ul>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بلانر اللانش بوكس الأسبوعي + ٣٠ فكرة لانش بوكس جاهزة</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>١٠ وجبات سريعة لأيام الدراسة — كلها في ٢٠ دقيقة أو أقل</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>قائمة المشتريات الأسبوعية الجاهزة على نفس الوجبات</li>
-                  </ul>
-                </div>
-                <div class="inside-group">
-                  <h3><span class="swatch" style="background:var(--brown)"></span>الامتحانات والطوارئ</h3>
-                  <ul>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#6B4226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تقويم الامتحانات + خطة المراجعة قبل الامتحان بأسبوعين</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#6B4226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة تعويض الدروس المتراكمة</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#6B4226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة إنقاذ «الأسبوع باظ؟» + مراجعة الشهر</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#6B4226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>صفحة Brain Dump — فرّغي دماغك على الورق</li>
-                  </ul>
+            <div class="why-list">
+              <div class="why-item">
+                <span class="ic" style="background:color-mix(in srgb, var(--terra) 16%, transparent)">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7-4.4-9-8.2C1.6 9.4 3.2 6 6.3 6c1.8 0 3.1 1 3.9 2.2h3.6C14.6 7 15.9 6 17.7 6c3.1 0 4.7 3.4 3.3 6.3-2 3.8-9 8.2-9 8.2Z" stroke="#C96F4A" stroke-width="1.9" transform="scale(.94) translate(.7,.4)"/></svg>
+                </span>
+                <div>
+                  <h3>جاهز ومليان — مش فاضي</h3>
+                  <p>البلانرات اللي في السوق قوالب فاضية وإنتِ اللي تبني النظام من الصفر. باقات ناني بتيجي مكتوبة ومتولّدة على بياناتك: أفكار أكل جاهزة، خطوات روتين مرسومة، وخطط مراجعة جاهزة على التنفيذ.</p>
                 </div>
               </div>
-              <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
-                <a class="btn btn-primary" href="#order">اطلبي الباقة</a>
-                <a class="btn btn-wa" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اسألي على واتساب</a>
-                <a class="btn btn-ghost" href="#versions">الفرق بين النسختين</a>
+              <div class="why-item">
+                <span class="ic" style="background:color-mix(in srgb, var(--olive) 18%, transparent)">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20Z" stroke="#7A8450" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 17.4s-2.9-1.8-2.9-3.6c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.3.8.2-.5.7-.8 1.3-.8.8 0 1.6.7 1.6 1.7 0 1.8-2.9 3.6-2.9 3.6Z" fill="#C96F4A"/></svg>
+                </span>
+                <div>
+                  <h3>متفصلة على مرحلة ولادك</h3>
+                  <p>نسخة ابتدائي ونسخة إعدادي/ثانوي في نفس الباقة — لأن اللي ينفع طفل عنده ٨ سنين مش هو اللي ينفع طالب عنده ١٤.</p>
+                </div>
               </div>
+              <div class="why-item">
+                <span class="ic" style="background:color-mix(in srgb, var(--mustard) 20%, transparent)">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#B97F14" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke="#B97F14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <h3>خفيفة على وقتك</h3>
+                  <p>النظام كله بيتلخص في قعدة ١٥ دقيقة في الأسبوع ودقيقتين في اليوم. أي نظام أتقل من كده… بيبقى هو نفسه عبء جديد.</p>
+                </div>
+              </div>
+              <div class="why-item">
+                <span class="ic" style="background:color-mix(in srgb, var(--brown) 14%, transparent)">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.2" stroke="#6B4226" stroke-width="1.9"/><path d="M10.5 17.8h3" stroke="#6B4226" stroke-width="1.9" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <h3>ورق أو موبايل — زي ما تحبي</h3>
+                  <p>اطبعي الصفحات على A4 وعلّقي روتين الصبح على التلاجة، أو استخدمي نسخة الموبايل على طول. نفس المحتوى بالحرف في النسختين.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="why-art">
+            <div class="arch2">
+              <img src="assets/heart.webp" alt="ناني حاضنة قلب وردي ومبتسمة" width="326" height="545" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ======= LINEUP ======= -->
+      <section id="lineup">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="tag">ناني</span>
+            <h2>ناني عبارة عن إيه؟</h2>
+            <p>باقة شاملة واحدة على موبايلك، متقسمة على حياتك — خطة جاهزة مكتوبة بدالك، مش بلانر فاضي.</p>
+          </div>
+          <div class="what-rows">
+            <article class="what-row house card">
+              <div class="what-art">
+                <img data-b64="assets/img-9.webp.b64" alt="ناني بترتب مطبخ وبيت دافئ، جنبها خضار وقائمة مهام" width="754" height="1000" loading="lazy" />
+                <span class="what-badge">ضمن ناني ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🏡 قسم البيت</span>
+                <h3>البيت مترتب من غير ما يفضل في دماغك</h3>
+                <p class="what-lead">الأكل والتنضيف والميزانية والمخزون في مكان واحد، بخطوات جاهزة تنفذيها على طول.</p>
+                <div class="chips"><span class="chip">أكل وسوق</span><span class="chip">تنضيف أسبوعي</span><span class="chip">ميزانية ومخزون</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>الأكل من غير حيرة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>جدول أكل أسبوعي + أفكار غدا جاهزة على قد ميزانيتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>قائمة سوق جاهزة على نفس الوجبات، من غير نسيان</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>بيت أهدى وفلوس أوضح</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خريطة تنضيف أسبوعية خفيفة، مهمة واحدة في اليوم</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ميزانية ومصاريف واضحة + مخزون البيت يقولك ناقصك إيه</li></ul></div></div>
+              </div>
+            </article>
+            <article class="what-row kids card">
+              <div class="what-art">
+                <img src="assets/cover.webp" alt="غلاف المذاكرة مش خناقة — ناني مع طفلين بيذاكروا حوالين الترابيزة" width="900" height="1200" loading="lazy" />
+                <span class="what-badge">ضمن ناني ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🎒 قسم الولاد</span>
+                <h3>المذاكرة مش خناقة</h3>
+                <p class="what-lead">أسبوع الولاد كله متظبط برّه دماغك: مذاكرة وواجبات وامتحانات وإجازة، خطوة بخطوة.</p>
+                <div class="chips"><span class="chip">ابتدائي</span><span class="chip">إعدادي / ثانوي</span><span class="chip">خطة جاهزة لكل ولد</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>المذاكرة والمتابعة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بلانر مذاكرة لكل ولد باسمه، على حسب مرحلته</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة امتحانات وعدّاد يقولك فاضل كام يوم</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#E3A72F"></span>لما الدنيا تلخبط</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة إنقاذ لما الأسبوع يبوظ، ترجعي من غير جلد ذات</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>إجازة مرتبة بأنشطة وروتين خفيف للولاد</li></ul></div></div>
+              </div>
+            </article>
+            <article class="what-row foryou card">
+              <div class="what-art">
+                <img data-b64="assets/img-10.webp.b64" alt="ناني في ركن وردي هادئ مع شاي وبلانر وورد" width="754" height="1000" loading="lazy" />
+                <span class="what-badge">ضمن ناني ✓</span>
+              </div>
+              <div class="what-copy">
+                <span class="tag">🌸 قسم ليكي</span>
+                <h3>ليكي انتي، مش بس للبيت والولاد</h3>
+                <p class="what-lead">روتينك ودماغك وعاداتك في ركن هادئ يخاطب البنوته اللي جواكي، وتشوفي إنجازك آخر الأسبوع.</p>
+                <div class="chips"><span class="chip">روتيني</span><span class="chip">دماغي</span><span class="chip">تقرير أسبوعك</span></div>
+                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#D97B96"></span>يومك يبدأ أهدى</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>روتينك الصبح وليل، خطوات صغيرة على قد طاقتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ملخص صبح يقولك النهاردة وراكي إيه</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>دماغك وعاداتك</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>دماغك في مكان واحد، كل اللي شاغلك مكتوب برّه دماغك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>عاداتك وتقرير أسبوعك، تشوفي إنجازك بعينك</li></ul></div></div>
+              </div>
+            </article>
+          </div>
+          <p style="text-align:center;margin:28px auto 6px;font-weight:700">أسئلة سريعة تصوغ خطتك + ملخص كل صبح + ضمان ٧ أيام</p>
+          <p style="text-align:center;margin:18px 0 6px"><a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اطلبي الشاملة — ٢٩٩ جنيه</a></p>
+        </div>
+      </section>
+
+      <!-- ======= PREVIEW ======= -->
       <!-- ======= PHONE ======= -->
       <section id="phone">
         <div class="wrap phone-wrap">
@@ -822,60 +869,6 @@
         </div>
       </section>
 
-      <section id="lineup">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="tag">ناني</span>
-            <h2>ناني عبارة عن إيه؟</h2>
-            <p>باقة شاملة واحدة على موبايلك، متقسمة على حياتك — خطة جاهزة مكتوبة بدالك، مش بلانر فاضي.</p>
-          </div>
-          <div class="what-rows">
-            <article class="what-row house card">
-              <div class="what-art">
-                <img data-b64="assets/img-9.webp.b64" alt="ناني بترتب مطبخ وبيت دافئ، جنبها خضار وقائمة مهام" width="754" height="1000" loading="lazy" />
-                <span class="what-badge">ضمن ناني ✓</span>
-              </div>
-              <div class="what-copy">
-                <span class="tag">🏡 قسم البيت</span>
-                <h3>البيت مترتب من غير ما يفضل في دماغك</h3>
-                <p class="what-lead">الأكل والتنضيف والميزانية والمخزون في مكان واحد، بخطوات جاهزة تنفذيها على طول.</p>
-                <div class="chips"><span class="chip">أكل وسوق</span><span class="chip">تنضيف أسبوعي</span><span class="chip">ميزانية ومخزون</span></div>
-                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>الأكل من غير حيرة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>جدول أكل أسبوعي + أفكار غدا جاهزة على قد ميزانيتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>قائمة سوق جاهزة على نفس الوجبات، من غير نسيان</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>بيت أهدى وفلوس أوضح</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خريطة تنضيف أسبوعية خفيفة، مهمة واحدة في اليوم</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ميزانية ومصاريف واضحة + مخزون البيت يقولك ناقصك إيه</li></ul></div></div>
-              </div>
-            </article>
-            <article class="what-row kids card">
-              <div class="what-art">
-                <img src="assets/cover.webp" alt="غلاف المذاكرة مش خناقة — ناني مع طفلين بيذاكروا حوالين الترابيزة" width="900" height="1200" loading="lazy" />
-                <span class="what-badge">ضمن ناني ✓</span>
-              </div>
-              <div class="what-copy">
-                <span class="tag">🎒 قسم الولاد</span>
-                <h3>المذاكرة مش خناقة</h3>
-                <p class="what-lead">أسبوع الولاد كله متظبط برّه دماغك: مذاكرة وواجبات وامتحانات وإجازة، خطوة بخطوة.</p>
-                <div class="chips"><span class="chip">ابتدائي</span><span class="chip">إعدادي / ثانوي</span><span class="chip">خطة جاهزة لكل ولد</span></div>
-                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#C96F4A"></span>المذاكرة والمتابعة</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بلانر مذاكرة لكل ولد باسمه، على حسب مرحلته</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#C96F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة امتحانات وعدّاد يقولك فاضل كام يوم</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#E3A72F"></span>لما الدنيا تلخبط</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>خطة إنقاذ لما الأسبوع يبوظ، ترجعي من غير جلد ذات</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#E3A72F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>إجازة مرتبة بأنشطة وروتين خفيف للولاد</li></ul></div></div>
-              </div>
-            </article>
-            <article class="what-row foryou card">
-              <div class="what-art">
-                <img data-b64="assets/img-10.webp.b64" alt="ناني في ركن وردي هادئ مع شاي وبلانر وورد" width="754" height="1000" loading="lazy" />
-                <span class="what-badge">ضمن ناني ✓</span>
-              </div>
-              <div class="what-copy">
-                <span class="tag">🌸 قسم ليكي</span>
-                <h3>ليكي انتي، مش بس للبيت والولاد</h3>
-                <p class="what-lead">روتينك ودماغك وعاداتك في ركن هادئ يخاطب البنوته اللي جواكي، وتشوفي إنجازك آخر الأسبوع.</p>
-                <div class="chips"><span class="chip">روتيني</span><span class="chip">دماغي</span><span class="chip">تقرير أسبوعك</span></div>
-                <div class="inside"><div class="inside-group"><h3><span class="swatch" style="background:#D97B96"></span>يومك يبدأ أهدى</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>روتينك الصبح وليل، خطوات صغيرة على قد طاقتك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#D97B96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ملخص صبح يقولك النهاردة وراكي إيه</li></ul></div><div class="inside-group"><h3><span class="swatch" style="background:#7A8450"></span>دماغك وعاداتك</h3><ul><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>دماغك في مكان واحد، كل اللي شاغلك مكتوب برّه دماغك</li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#7A8450" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>عاداتك وتقرير أسبوعك، تشوفي إنجازك بعينك</li></ul></div></div>
-              </div>
-            </article>
-          </div>
-          <p style="text-align:center;margin:28px auto 6px;font-weight:700">أسئلة سريعة تصوغ خطتك + ملخص كل صبح + ضمان ٧ أيام</p>
-          <p style="text-align:center;margin:18px 0 6px"><a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اطلبي الشاملة — ٢٩٩ جنيه</a></p>
-        </div>
-      </section>
-
-      <!-- ======= PREVIEW ======= -->
       <!-- ======= QUIZ ======= -->
       <section id="quiz">
         <div class="wrap">
@@ -967,61 +960,6 @@
             <div class="r"><b>قعدة واحدة في الأسبوع — ١٥ دقيقة</b>البلانر الأسبوعي + بلانر اللانش بوكس + قائمة المشتريات.</div>
             <div class="r"><b>كل يوم — دقيقتين بس</b>علامة في متابع الواجبات + سطر في Checklist الليلة اللي قبلها.</div>
             <div class="r"><b>عند الامتحانات</b>تقويم الامتحانات + خطة المراجعة قبلها بأسبوعين — جاهزة من الباقة.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======= WHY ======= -->
-      <section id="why">
-        <div class="wrap why-grid">
-          <div>
-            <div class="sec-head" style="margin-bottom:26px">
-              <span class="tag">ليه ناني؟</span>
-              <h2>الفرق بين «بلانر» و«نظام»</h2>
-            </div>
-            <div class="why-list">
-              <div class="why-item">
-                <span class="ic" style="background:color-mix(in srgb, var(--terra) 16%, transparent)">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7-4.4-9-8.2C1.6 9.4 3.2 6 6.3 6c1.8 0 3.1 1 3.9 2.2h3.6C14.6 7 15.9 6 17.7 6c3.1 0 4.7 3.4 3.3 6.3-2 3.8-9 8.2-9 8.2Z" stroke="#C96F4A" stroke-width="1.9" transform="scale(.94) translate(.7,.4)"/></svg>
-                </span>
-                <div>
-                  <h3>جاهز ومليان — مش فاضي</h3>
-                  <p>البلانرات اللي في السوق قوالب فاضية وإنتِ اللي تبني النظام من الصفر. باقات ناني بتيجي مكتوبة ومتولّدة على بياناتك: أفكار أكل جاهزة، خطوات روتين مرسومة، وخطط مراجعة جاهزة على التنفيذ.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="ic" style="background:color-mix(in srgb, var(--olive) 18%, transparent)">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20Z" stroke="#7A8450" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 17.4s-2.9-1.8-2.9-3.6c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.3.8.2-.5.7-.8 1.3-.8.8 0 1.6.7 1.6 1.7 0 1.8-2.9 3.6-2.9 3.6Z" fill="#C96F4A"/></svg>
-                </span>
-                <div>
-                  <h3>متفصلة على مرحلة ولادك</h3>
-                  <p>نسخة ابتدائي ونسخة إعدادي/ثانوي في نفس الباقة — لأن اللي ينفع طفل عنده ٨ سنين مش هو اللي ينفع طالب عنده ١٤.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="ic" style="background:color-mix(in srgb, var(--mustard) 20%, transparent)">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#B97F14" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke="#B97F14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <h3>خفيفة على وقتك</h3>
-                  <p>النظام كله بيتلخص في قعدة ١٥ دقيقة في الأسبوع ودقيقتين في اليوم. أي نظام أتقل من كده… بيبقى هو نفسه عبء جديد.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="ic" style="background:color-mix(in srgb, var(--brown) 14%, transparent)">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.2" stroke="#6B4226" stroke-width="1.9"/><path d="M10.5 17.8h3" stroke="#6B4226" stroke-width="1.9" stroke-linecap="round"/></svg>
-                </span>
-                <div>
-                  <h3>ورق أو موبايل — زي ما تحبي</h3>
-                  <p>اطبعي الصفحات على A4 وعلّقي روتين الصبح على التلاجة، أو استخدمي نسخة الموبايل على طول. نفس المحتوى بالحرف في النسختين.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="why-art">
-            <div class="arch2">
-              <img src="assets/heart.webp" alt="ناني حاضنة قلب وردي ومبتسمة" width="326" height="545" loading="lazy" />
-            </div>
           </div>
         </div>
       </section>
@@ -1134,9 +1072,9 @@
           <nav class="footer-nav" aria-label="روابط سفلية">
             <a data-wa="order-bundle" href="#" target="_blank" rel="noopener">واتساب</a>
             <a href="#about">مين ناني؟</a>
-            <a href="#product">الباقة</a>
+            <a href="#why">ليه ناني؟</a>
             <a href="#lineup">ناني عبارة عن إيه؟</a>
-            <a href="#lineup">من جوّه</a>
+            <a href="#phone">على موبايلك</a>
             <a href="#faq">الأسئلة</a>
             <a href="https://www.facebook.com/share/1ACf2Zikwb/?mibextid=wwXIfr" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
           </nav>
