@@ -182,6 +182,13 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
 .sticky .btn-primary{flex:1;font-size:17px;padding:11px 14px}
 .sticky.hide{transform:translateY(110%)}
 @media(min-width:900px){.sticky{display:none}footer{padding-bottom:40px}}
+.btn-soft{border-color:#B84A6455;color:var(--rose-d);background:#fff8;font-size:16px;padding:11px 22px;width:100%;margin-top:10px}
+.who-lead{max-width:640px;margin:0 auto 22px;text-align:center;font-size:17px;color:var(--ink)}
+.is-for{display:grid;gap:10px;max-width:720px;margin:0 auto;padding:0;list-style:none}
+.is-for li{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:20px;padding:13px 16px;box-shadow:var(--sh);font-weight:500;color:var(--choc)}
+.is-for li:before{content:"♡";flex:0 0 32px;height:32px;border-radius:50%;background:var(--blush);color:var(--rose-d);display:flex;align-items:center;justify-content:center;font-size:17px}
+.mid-cta{text-align:center;padding:6px 20px 0}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0 0;font-size:12.5px;color:#8F4A52}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -211,6 +218,32 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
       <div class="dev"><img src="assets/app-home.webp" alt="شاشة الرئيسية في تطبيق ناني" width="390" height="780" /></div>
       <img class="scene" src="assets/scene.webp" alt="ناني قاعدة على مكتبها ومعاها قطتها وكوباية ناني" width="810" height="692" />
     </div>
+  </div>
+</section>
+
+<section class="sec" id="who" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:14px"><h2>الناني اللي كل أم تقدر تجيبها</h2></div>
+    <p class="who-lead">الأغنياء بيجيبوا ناني ترتّب البيت والولاد. ناني بتاعتنا بتعمل نفس الشغلانة، بنظام جاهز على موبايلك وبسعر منتج.</p>
+    <div class="cards">
+      <article class="card sys c-peach"><img src="assets/ic-cal.png" alt="" loading="lazy" /><h3>تنظيم الوقت</h3><p>أسبوعك باين قدامك يوم بيوم</p></article>
+      <article class="card sys c-pink"><img src="assets/ic-cap.png" alt="" loading="lazy" /><h3>مذاكرة أحسن</h3><p>بلانر ومتابعة من غير خناق</p></article>
+      <article class="card sys c-butter"><img src="assets/ic-pot.png" alt="" loading="lazy" /><h3>وجبات أرتب</h3><p>أكل الأسبوع متقرر من قبلها</p></article>
+      <article class="card sys c-sage"><img src="assets/ic-house.png" alt="" loading="lazy" /><h3>بيت أهدى</h3><p>كل حاجة في مكانها ووقتها</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="is-for" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><h2>ناني ليكي لو…</h2></div>
+    <ul class="is-for">
+      <li>بتنسي مواعيد المدرسة والدروس وطلبات الولاد</li>
+      <li>المذاكرة كل يوم بتتحول لخناق</li>
+      <li>كل يوم بتسألي نفسك «هنطبخ إيه؟»</li>
+      <li>آخر الشهر الفلوس بتخلص ومش عارفة راحت فين</li>
+      <li>مفيش وقت ليكي إنتِ وسط كل ده</li>
+    </ul>
   </div>
 </section>
 
@@ -291,6 +324,7 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
     <figure class="card rv"><blockquote>عظيمة جدًا، شكرًا على البلانر دي.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
   </div>
   <p class="rv-note">آراء حقيقية من رسائل عميلاتنا، من غير أسماء حفاظًا على خصوصيتهم.</p>
+  <div class="mid-cta"><a class="btn btn-primary" href="#order" style="margin-top:20px">اشتري ناني الآن</a></div>
 </section>
 
 <section class="sec" id="order">
@@ -308,7 +342,8 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
         <li>ضمان ٧ أيام لاسترجاع فلوسك</li>
       </ul>
       <a class="btn btn-primary" data-wa="order-bundle" href="#" target="_blank" rel="noopener">اشتري ناني الآن</a>
-      <p class="fine">فودافون كاش أو InstaPay · دفعة واحدة من غير اشتراك</p>
+      <a class="btn btn-soft" data-wa="trial" href="#" target="_blank" rel="noopener">لسه مترددة؟ جرّبي تحدي ٣ أيام مجانًا</a>
+      <div class="trust"><span>ضمان ٧ أيام</span><span>دفعة واحدة من غير اشتراك</span><span>فودافون كاش أو InstaPay</span></div>
     </div>
   </div>
 </section>
@@ -333,6 +368,7 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
     <div class="sec-head"><h2>الأسئلة الشائعة</h2></div>
     <div class="faq">
       <details><summary>هستلم ناني إزاي؟</summary><p>ناني تطبيق بتدخليه بكود. بعد ما نتأكد من التحويل، الكود بيوصلك على واتساب، وتفتحي التطبيق من أي موبايل.</p></details>
+      <details><summary>ينفع أجرب قبل ما أدفع؟</summary><p>أيوه. اطلبي «تحدي ٣ أيام المجاني» على واتساب وجرّبي النظام بنفسك، ولو عجبك كمّلي بالباقة الشاملة.</p></details>
       <details><summary>لو ناني معجبتنيش؟</summary><p>عندك ضمان ٧ أيام: كلّمينا على واتساب خلال ٧ أيام من الطلب وهنرجّع لك فلوسك. والدفع مرة واحدة من غير اشتراك.</p></details>
       <details><summary>عندي أكتر من ولد، أشتري أكتر من مرة؟</summary><p>لأ. كل ولد بيتضاف باسمه وعمره جوه نفس الباقة، وبلانره بيتظبط على مرحلته.</p></details>
       <details><summary>التطبيق بيشتغل على أي موبايل؟</summary><p>بيشتغل من المتصفح على أي موبايل، وتقدري تضيفيه على الشاشة الرئيسية زي أي تطبيق.</p></details>
@@ -384,11 +420,17 @@ var NANI = {
     order: "أهلًا ناني 👋 عايزة أطلب الباقة الشاملة — السبع أنظمة (٢٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب التحويل (فودافون كاش أو إنستاباي) 🙏",
     "order-bundle": "أهلًا ناني 👋 عايزة أطلب الباقة الشاملة — السبع أنظمة (٢٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب التحويل (فودافون كاش أو إنستاباي) 🙏",
     "order-any": "أهلًا ناني 👋 عايزة أطلب الباقة الشاملة — السبع أنظمة (٢٩٩ جنيه).\nمن فضلكم ابعتوا لي حساب التحويل (فودافون كاش أو إنستاباي) 🙏",
+    trial: "أهلًا ناني 👋 عايزة تحدي ٣ أيام المجاني.",
     proof: "أهلًا ناني 👋 حوّلت مبلغ الباقة الشاملة (٢٩٩ جنيه) وده إثبات التحويل:"
   };
   document.querySelectorAll("[data-wa]").forEach(function(a){
     a.setAttribute("href", wa(msgs[a.getAttribute("data-wa")] || msgs.order));
-    a.addEventListener("click", function(){ track("Contact", {method: "whatsapp", kind: a.getAttribute("data-wa")}); });
+    a.addEventListener("click", function(){
+      var k = a.getAttribute("data-wa");
+      track("Contact", {method: "whatsapp", kind: k});
+      if (k === "trial") track("Lead", {content_name: "free_3_day_challenge"});
+      else if (k.indexOf("order") === 0) track("InitiateCheckout", {value: 299, currency: "EGP", content_name: "complete_bundle"});
+    });
   });
 
   /* hide sticky bar while the order section is on screen */
@@ -400,7 +442,7 @@ var NANI = {
   /* tracking (only if IDs are set) */
   if (NANI.metaPixelId) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq("init", NANI.metaPixelId); fbq("track", "PageView");
+    fbq("init", NANI.metaPixelId); fbq("track", "PageView"); fbq("track", "ViewContent", {content_name: "complete_bundle", value: 299, currency: "EGP"});
   }
   if (NANI.ga4Id) {
     var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + NANI.ga4Id; document.head.appendChild(g);
