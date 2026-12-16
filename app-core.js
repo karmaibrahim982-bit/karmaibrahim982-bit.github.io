@@ -96,6 +96,7 @@
     return !A || A === 'all' || A.indexOf(k) > -1;
   }
   function ramadanSeason(){
+    return true; /* قرار: رمضان مفتوح لكل مشتركة من أول يوم */
     try{
       var parts = new Intl.DateTimeFormat('en-u-ca-islamic', {month:'numeric', day:'numeric'}).formatToParts(new Date());
       var m = 0, d = 0;
