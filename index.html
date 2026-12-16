@@ -132,8 +132,10 @@ header{position:sticky;top:0;z-index:40;background:#FDEFE6EE;backdrop-filter:blu
 .rv:before{content:"”";font-family:Georgia,serif;font-size:56px;line-height:.6;color:#E9A5B0;display:block;height:26px}
 .rv blockquote{margin:0 0 12px;font-size:15.5px;line-height:1.85;color:var(--choc)}
 .rv figcaption{font-size:13px;color:var(--muted)}
-.rv-note{text-align:center;font-size:12.5px;color:var(--muted);margin:0}
-@media(min-width:900px){.rv-track{max-width:1120px;margin:auto;flex-wrap:wrap;justify-content:center;overflow:visible}.rv{flex:0 0 calc(25% - 14px)}}
+.rvi:before{display:none}.rv-track{align-items:center}
+.rvi{padding:10px;display:flex;align-items:center;justify-content:center;background:#fff}.rvi img{border-radius:14px;width:100%}
+.rv-note{padding:0 20px;text-align:center;font-size:12.5px;color:var(--muted);margin:0}
+@media(min-width:900px){.rv-track{display:block;columns:3;column-gap:16px;max-width:1120px;margin:auto;overflow:visible;padding:8px 20px 18px}.rv{break-inside:avoid;margin:0 0 16px}}
 
 /* price */
 .price-card{max-width:540px;margin:0 auto;background:#FADAD8;border-radius:36px;padding:36px 22px 24px;text-align:center;position:relative;box-shadow:var(--sh)}
@@ -312,18 +314,17 @@ footer .pm{display:flex;gap:10px;justify-content:center;align-items:center;margi
 </section>
 
 <section class="sec" id="reviews" style="padding-bottom:26px">
-  <div class="wrap"><div class="sec-head"><h2>ماذا تقول أمهات مثلك؟</h2></div></div>
+  <div class="wrap"><div class="sec-head"><h2>ماذا تقول أمهات مثلك؟</h2><p>دي رسائل حقيقية وصلتنا من عميلات ناني.</p></div></div>
   <div class="rv-track">
-    <figure class="card rv"><blockquote>الأبلكيشن جميل فعلًا وفيه تقسيمات كتير مفيدة جدًا. تسلم إيديكم حقيقي.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
-    <figure class="card rv"><blockquote>أول ما نزّلته كتبت كل المهام في يوم واحد. حقيقي مرتب ومنظم وخلاني متحمسة أخلّص كل المهام.</blockquote><figcaption>عميلة · فيسبوك</figcaption></figure>
-    <figure class="card rv"><blockquote>الفكرة تحفة، أنا كنت بعملها على ورق، وانتوا عملتوها أحسن كتير ومجمّعة كل حاجة. براڤو.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
-    <figure class="card rv"><blockquote>أجمل أبلكيشن شفته في حياتي. متعوب عليه أوي ويستاهل فلوسه وأكتر والله.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
-    <figure class="card rv"><blockquote>بلانر تحفة ماشاء الله، وحقيقي أفضل بلانر رقمي لاقيته.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
-    <figure class="card rv"><blockquote>البرنامج جميل جدًا بجد ومريح لأي أم. شكرًا كبير.</blockquote><figcaption>عميلة · فيسبوك</figcaption></figure>
-    <figure class="card rv"><blockquote>تحفة بجد، أنا مبهورة.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
-    <figure class="card rv"><blockquote>عظيمة جدًا، شكرًا على البلانر دي.</blockquote><figcaption>عميلة · واتساب</figcaption></figure>
+    <figure class="card rv rvi"><img src="assets/rv-1.webp" alt="رسالة واتساب من عميلة بتبعت لقطة من مخزون البيت في التطبيق: تحفه بجد أنا مبهورة" width="719" height="621" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-2.webp" alt="رسالة من عميلة: الأبلكيشن فكرته تحفة، أنا بعملها على ورق وانتوا عملتوها أحسن كتير ومجمّعة كل حاجة. براڤو" width="720" height="349" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-3.webp" alt="رسائل من عميلة: بجد شغل تحفة، أجمل أبلكيشن شفته في حياتي، متعوب عليه أوي ويستاهل فلوسه وأكتر" width="768" height="384" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-4.webp" alt="رسالة من عميلة: وحبه أشكركم بجد على البلانر دي عظيمة جدًا" width="720" height="160" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-5.webp" alt="رسالة من عميلة: حابة أشكركم على الأبليكشن جميل فعلًا وفيه تقسيمات كتير مفيدة جدًا، تسلم إيديكم حقيقي" width="580" height="188" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-6.webp" alt="رسالة من عميلة: هو بلانر تحفة ماشاء الله، وحقيقي أفضل بلانر رقمي لاقيته" width="554" height="156" loading="lazy" /></figure>
+    <figure class="card rv rvi"><img src="assets/rv-7.webp" alt="رسالة من عميلة: البرنامج جميل جدًا بجد ومريح لأي أم، شكرًا كبير" width="400" height="196" loading="lazy" /></figure>
   </div>
-  <p class="rv-note">آراء حقيقية من رسائل عميلاتنا، من غير أسماء حفاظًا على خصوصيتهم.</p>
+  <p class="rv-note">لقطات حقيقية من رسائل عميلاتنا على واتساب وفيسبوك، بدون أسماء أو صور حفاظًا على خصوصيتهم.</p>
   <div class="mid-cta"><a class="btn btn-primary" href="#order" style="margin-top:20px">اشتري ناني الآن</a></div>
 </section>
 
