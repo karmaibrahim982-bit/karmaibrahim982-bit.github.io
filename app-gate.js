@@ -148,7 +148,7 @@
         '<input type="text" id="gate-input" placeholder="NANI-XXXXXX" autocomplete="off" dir="ltr">' +
         '<p class="gate-err" id="gate-err"></p>' +
         '<button type="button" id="gate-btn">افتحي ناني</button>' +
-        '<p class="gate-note">الكود بيشتغل على ٣ أجهزة بحد أقصى، وبيتحفظ على جهازك فمش هتكتبيه كل مرة.</p>' +
+        '<p class="gate-note">الكود بيشتغل على 3 أجهزة بحد أقصى، وبيتحفظ على جهازك فمش هتكتبيه كل مرة.</p>' +
         '</div>';
       document.body.appendChild(gateEl);
       gateEl.querySelector('#gate-btn').addEventListener('click', submitGate);
@@ -164,8 +164,8 @@
   function gateErrorText(k) {
     return {
       invalid_code: 'الكود ده مش شغال. اتأكدي من الحروف والأرقام، ولو لسه، كلمينا على الصفحة وهنساعدك.',
-      device_limit: 'الكود ده اتفتح على ٣ أجهزة قبل كده. كلمينا وهنظبطهولك.',
-      rate_limited: 'محاولات كتير ورا بعض. استني ١٠ دقايق وجرّبي تاني.',
+      device_limit: 'الكود ده اتفتح على 3 أجهزة قبل كده. كلمينا وهنظبطهولك.',
+      rate_limited: 'محاولات كتير ورا بعض. استني 10 دقايق وجرّبي تاني.',
       network: 'مفيش اتصال دلوقتي. اتأكدي من النت وجرّبي تاني.'
     }[k] || 'حصلت مشكلة. جرّبي تاني.';
   }

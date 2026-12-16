@@ -1,12 +1,12 @@
 /* ناني — أقسام إضافية داخل التطبيق: الامتحانات، رمضان، الميزانية، الإجازة.
-   الهيكل (قرار كارما ١٢ ديسمبر ٢٠٢٦): باقة واحدة متقسمة على حياة العميلة —
+   الهيكل (قرار كارما 12 ديسمبر 2026): باقة واحدة متقسمة على حياة العميلة —
    الرئيسية / البيت / الولاد / ليكي. المحتوى والبيانات زي ما هي، التنقل بس اتغير. */
 (function(){
   'use strict';
   if (typeof S === 'undefined') return;
   S.lists = S.lists || {};
   function E(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function AR(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function AR(n){ return String(n); }
   var DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 
   /* ---------- مكوّنات ---------- */
@@ -77,11 +77,11 @@
   /* ---------- الأقسام: البيت / الولاد / ليكي ---------- */
   var HUB = [
     ['study','📚','الأسبوع الدراسي','بلانر أسبوعي لكل ولد باسمه'],
-    ['exams','📝','عدّاد الامتحانات','مراجعة، غلطاتي، خطة الـ١٤ يوم'],
+    ['exams','📝','عدّاد الامتحانات','مراجعة، غلطاتي، خطة الـ14 يوم'],
     ['ramadan','🌙','رمضان مرتب','فطار، سحور، عبادة، عيد'],
     ['budget','💰','فلوس البيت مش بتكفي؟','ميزانية بتتحسب لوحدها'],
     ['vacation','🏖️','الإجازة مش فوضى','روتين، أنشطة، شاشات'],
-    ['food','🍲','٣٠ فكرة غدا وعشا','جدول الشهر والمشتريات'],
+    ['food','🍲','30 فكرة غدا وعشا','جدول الشهر والمشتريات'],
     ['clean','🧹','البيت مش مشروع تخرّج','تنضيف أسبوعي بالغرف']
   ];
   var SECTIONS = [
@@ -274,7 +274,7 @@
         }
         var arDate = '';
         if (c.t === 'date' && v){
-          try { arDate = '<span class="pk-days">' + new Date(v + 'T00:00:00').toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}) + '</span>'; } catch(e){}
+          try { arDate = '<span class="pk-days">' + new Date(v + 'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn', {day:'numeric', month:'long', year:'numeric'}) + '</span>'; } catch(e){}
         }
         var disp = c.t==='date' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().map(function(x){return AR(+x);}).join('/') : v;
         return '<div class="pk-cell">' + lab + '<input ' + inp + ' value="' + E(disp) + '" data-lr="' + ri + '" data-lc="' + ci + '" />' + arDate + extra + '</div>';
@@ -343,7 +343,7 @@
     }
     if (t.matches && t.matches('.pk-c input')) circCount();
   });
-  /* متابع رمضان: ٤ تبويبات × ٣٠ يوم */
+  /* متابع رمضان: 4 تبويبات × 30 يوم */
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-rmt]'); if (!b) return;
     document.querySelectorAll('[data-rmt]').forEach(function(x){ x.classList.toggle('on', x === b); });
@@ -375,7 +375,7 @@
     document.querySelectorAll('.pk-back').forEach(function(b){ b.remove(); });
     var items = [];
     if (A.indexOf('study') > -1) items.push(['home','🏠','الرئيسية'], ['routine','🌅','روتيني'], ['study','📚','الأسبوع الدراسي']);
-    else A.forEach(function(k){ var h = HUB.filter(function(x){ return x[0] === k; })[0]; if (h) items.push([k, h[1], h[2].split(' ')[0] === '٣٠' ? 'الأكل' : h[2]]); });
+    else A.forEach(function(k){ var h = HUB.filter(function(x){ return x[0] === k; })[0]; if (h) items.push([k, h[1], h[2].split(' ')[0] === '30' ? 'الأكل' : h[2]]); });
     items.push(['brain','🧠','دماغي']);
     var nav = document.querySelector('nav.bottom .in');
     nav.innerHTML = items.map(function(it, i){ return '<button type="button" data-nav="' + it[0] + '"' + (i ? '' : ' class="on"') + '><span class="ic">' + it[1] + '</span>' + it[2] + '</button>'; }).join('');
@@ -387,7 +387,7 @@
     }); });
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + items[0][0]); });
   }
-  /* خطة الـ١٤ يوم مكانها عدّاد الامتحانات اللي بيوعد بيها، مش الأسبوع الدراسي */
+  /* خطة الـ14 يوم مكانها عدّاد الامتحانات اللي بيوعد بيها، مش الأسبوع الدراسي */
   function moveExamPlan(){
     var study = document.getElementById('view-study'), exams = document.getElementById('view-exams');
     if (!study || !exams) return;

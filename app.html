@@ -371,7 +371,7 @@
             <div class="chk-list" id="today-clean-chk"></div>
           </div>
           <div class="card" id="home-top3">
-            <h3>🧠 ٣ حاجات بس لبكرة</h3>
+            <h3>🧠 3 حاجات بس لبكرة</h3>
             <p class="sub">اكتبيهم الليلة، ودماغك تنام فاضية. (بيتعدلوا من قسم «دماغي» كمان.)</p>
             <div id="today-top3" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
           </div>
@@ -422,13 +422,13 @@
           <p class="sec-sub">فرّغي اللي شاغل دماغك على «ورقة»، ودماغك ترتاح. كل اللي هنا بيتحفظ على جهازك.</p>
           <div class="card">
             <h3>🧠 Brain Dump — فرّغي دماغك</h3>
-            <p class="sub">١٠ دقائق: اكتبي كل اللي شاغلك من غير ترتيب ومن غير حكم. بعدين علّمي: ★ الأسبوع ده · ○ ممكن يستنى · ✕ مش بتاعي. الـ★ بس هي اللي بتتنقل لخطتك.</p>
+            <p class="sub">10 دقائق: اكتبي كل اللي شاغلك من غير ترتيب ومن غير حكم. بعدين علّمي: ★ الأسبوع ده · ○ ممكن يستنى · ✕ مش بتاعي. الـ★ بس هي اللي بتتنقل لخطتك.</p>
             <textarea data-txt="brain:dump" placeholder="اكتبي كل حاجة هنا… مواعيد، واجبات، مشتريات، أفكار، قلق… كله يطلع برّه دماغك."></textarea>
             <div class="nani-tip"><b>من ناني:</b> الصفحة الفاضية مش فشل، والأسبوع اللي ما مشيش زي الخطة مش كارثة. النظام معمول يخدمك، مش يحاسبك.</div>
           </div>
           <div class="card">
-            <h3>⭐ ٣ حاجات بس لبكرة</h3>
-            <p class="sub">بكرة له ٣ أولويات بس — لو خلصوا، اليوم نجح. الباقي بونص.</p>
+            <h3>⭐ 3 حاجات بس لبكرة</h3>
+            <p class="sub">بكرة له 3 أولويات بس — لو خلصوا، اليوم نجح. الباقي بونص.</p>
             <div id="brain-top3" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
           </div>
           <div class="card">
@@ -463,7 +463,7 @@
       try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ S = {}; }
       S.checks = S.checks || {}; S.texts = S.texts || {}; S.track = S.track || 'prim';
       function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
-      function AR(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+      function AR(n){ return String(n); }
       /* ====== اليوم الجديد تلقائي + سجلّ الأيام ====== */
       function ymd(d){ d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
       function dayDone(){ return Object.keys(S.checks).filter(function(k){ return k.indexOf('day:') === 0 && S.checks[k]; }).length; }
@@ -675,18 +675,18 @@
         document.getElementById('planner-badge').textContent = prep ? 'إعدادي/ثانوي' : 'ابتدائي';
         document.getElementById('planner-badge').className = 'badge ' + (prep ? 'brown' : '');
         document.getElementById('planner-hint').textContent = prep
-          ? 'الطالب يكتب خطته بنفسه: الجلسة ٢٥–٤٠ دقيقة مركزة، ولكل جلسة «ناتج» واضح (درس خلص، ١٥ مسألة اتحلت). دورك مراجعة سريعة آخر الأسبوع بس.'
-          : 'كل يوم ٣ خانات مذاكرة بس كحد أقصى: مادة أساسية + واجب + مراجعة خفيفة. لما المهمة تخلص، الطفل يعلّم بنفسه.';
-        document.getElementById('pl-c1').textContent = prep ? 'جلسة ١ (مادة + ناتج)' : 'مذاكرة ١ (أساسية)';
-        document.getElementById('pl-c2').textContent = prep ? 'جلسة ٢ (مادة + ناتج)' : 'مذاكرة ٢ (واجب)';
-        document.getElementById('pl-c3').textContent = prep ? 'جلسة ٣ (اختيارية)' : 'مراجعة خفيفة/قراءة';
+          ? 'الطالب يكتب خطته بنفسه: الجلسة 25–40 دقيقة مركزة، ولكل جلسة «ناتج» واضح (درس خلص، 15 مسألة اتحلت). دورك مراجعة سريعة آخر الأسبوع بس.'
+          : 'كل يوم 3 خانات مذاكرة بس كحد أقصى: مادة أساسية + واجب + مراجعة خفيفة. لما المهمة تخلص، الطفل يعلّم بنفسه.';
+        document.getElementById('pl-c1').textContent = prep ? 'جلسة 1 (مادة + ناتج)' : 'مذاكرة 1 (أساسية)';
+        document.getElementById('pl-c2').textContent = prep ? 'جلسة 2 (مادة + ناتج)' : 'مذاكرة 2 (واجب)';
+        document.getElementById('pl-c3').textContent = prep ? 'جلسة 3 (اختيارية)' : 'مراجعة خفيفة/قراءة';
         document.querySelectorAll('#track-chips .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-track') === S.track); });
         var body = document.getElementById('planner-body');
         body.innerHTML = DAYS.map(function(d, di){
           var cells = '';
           for (var c = 0; c < 3; c++){
             var ph = (di === 6 && c === 0) ? (prep ? 'مراجعة عامة / تعويض' : 'قراءة حرة / مراجعة لعبة')
-              : (di === 0 && c === 0) ? (prep ? 'مثال: رياضيات — ١٥ مسألة' : 'مثال: عربي — درس القراءة')
+              : (di === 0 && c === 0) ? (prep ? 'مثال: رياضيات — 15 مسألة' : 'مثال: عربي — درس القراءة')
               : (di === 0 && c === 1) ? (prep ? 'مثال: إنجليزي — كلمات الوحدة' : 'مثال: واجب الحساب')
               : (di === 1 && c === 0) ? (prep ? 'مثال: فيزياء — درس وحل' : 'مثال: حساب — جدول الضرب')
               : '';
@@ -748,7 +748,7 @@
 
       /* ====== دماغي + 3 حاجات لبكرة ====== */
       var top3HTML = [1,2,3].map(function(n){
-        return '<input type="text" data-txt="top3:' + n + '" placeholder="' + ['','١','٢','٣'][n] + ' — حاجة مهمة لبكرة">';
+        return '<input type="text" data-txt="top3:' + n + '" placeholder="' + ['','1','2','3'][n] + ' — حاجة مهمة لبكرة">';
       }).join('');
       document.getElementById('today-top3').innerHTML = top3HTML;
       document.getElementById('brain-top3').innerHTML = top3HTML;
@@ -759,7 +759,7 @@
       var greetWord = hour < 12 ? 'صباح الخير' : (hour < 18 ? 'أهلًا بيكي' : 'مساء الخير');
       document.getElementById('greet').textContent = greetWord + (S.name ? ' يا ' + S.name : '') + ' 🤎';
       try {
-        document.getElementById('dateline').textContent = nowD.toLocaleDateString('ar-EG', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' — أسبوع ' + AR(weekIdx+1) + ' من تدوير الشهر';
+        document.getElementById('dateline').textContent = nowD.toLocaleDateString('ar-EG-u-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' — أسبوع ' + AR(weekIdx+1) + ' من تدوير الشهر';
       } catch(e){
         document.getElementById('dateline').textContent = DAYS[satIdx] + ' — أسبوع ' + AR(weekIdx+1) + ' من تدوير الشهر';
       }
@@ -775,7 +775,7 @@
       }
       if (CLEAN_WEEK.length) {
       document.getElementById('today-clean').textContent = DAYS[satIdx] + ' — ' + CLEAN_WEEK[satIdx][0];
-      document.getElementById('today-clean-sub').textContent = CLEAN_WEEK[satIdx][1] + ' (٢٠–٣٠ دقيقة بالكتير — خلص الوقت والشغلانة ما خلصتش؟ وقفي وكمليها في يومها الأسبوع الجاي).';
+      document.getElementById('today-clean-sub').textContent = CLEAN_WEEK[satIdx][1] + ' (20–30 دقيقة بالكتير — خلص الوقت والشغلانة ما خلصتش؟ وقفي وكمليها في يومها الأسبوع الجاي).';
       }
       document.getElementById('today-clean-chk').innerHTML = chkHTML('wk:cw:' + satIdx, 'عملت مهمة النهاردة', '');
 
@@ -822,7 +822,7 @@
   var M={
    m:["صباح الفل! القهوة الأول وبعدين الدنيا 😄","النهاردة يوم جديد، والكراسة هتلاقيها في مكانها… بإذن الله 😅","خطوة صغيرة الصبح بتوفّر صريخ كبير بعدين ☀️","مش لازم تبقي سوبر ماما. كفاية تبدأي بأول خطوة في الروتين.","الشنطة جاهزة؟ لو آه، إنتي أسطورة. لو لأ، لسه فيه وقت 😉","اشربي كوباية مية قبل ما تبدأي الجري. جسمك هيشكرك.","الصبح الهادي مش حظ، دي تحضير الليلة اللي فاتت 🌿"],
    a:["لو الغدا لسه مش متحدد، بصّي على الجدول… هو مستنيكي 🍲","استراحة دقيقتين مش رفاهية، دي صيانة 😌","الواجب مش هيتحل لوحده، بس يتحل أسرع لو اتقسّم 📚","لو يومك زحمة، اعملي بس الحاجة الأهم وسيبي الباقي.","مش لازم كل حاجة تتعمل النهاردة. اللي اتعمل كفاية ❤️","فاضل كام ساعة وتخلصي. فوّتي على نفسك الكمال 😄","سلة الغسيل مش هتهرب منك، بس برضه بصي عليها 🧺"],
-   e:["الليلة الشنطة، بكرة الصبح ورد 🎒","لانش بوكس بكرة اتفكّر فيه؟ لو لأ، دلوقتي أحسن وقت 🍱","اكتبي ٣ حاجات بس لبكرة، ودماغك تنام فاضية 🧠","اللي مخلّصتيهوش النهاردة هيستنّاكي بكرة، وده تمام.","نضّفي الرخامة بس، وخلّي الباقي لبكرة. البيت مش مسابقة 😄","اتعشّي من غير ما تفكري في الدنيا… ولو ٥ دقايق.","وقّتي النهاردة كان مزدحم؟ بكرة أخف. ناني معاكي."],
+   e:["الليلة الشنطة، بكرة الصبح ورد 🎒","لانش بوكس بكرة اتفكّر فيه؟ لو لأ، دلوقتي أحسن وقت 🍱","اكتبي 3 حاجات بس لبكرة، ودماغك تنام فاضية 🧠","اللي مخلّصتيهوش النهاردة هيستنّاكي بكرة، وده تمام.","نضّفي الرخامة بس، وخلّي الباقي لبكرة. البيت مش مسابقة 😄","اتعشّي من غير ما تفكري في الدنيا… ولو 5 دقايق.","وقّتي النهاردة كان مزدحم؟ بكرة أخف. ناني معاكي."],
    n:["كفاية كده النهاردة. اللي عملتيه حلو 🌙","نامي بدري لو تقدري، بكرة يبقى أسهل بكتير.","سيبي الموبايل بعد ما تقفلي التطبيق 😴","النهاردة خلص. بكرة نبدأ سوا 🤍","ريّحي دماغك، هي شايلة كفاية طول اليوم.","تصبحي على خير يا أحلى ناني في البيت 🌟"]
   };
   var d=new Date(),h=d.getHours(),k=h<12?"m":h<17?"a":h<22?"e":"n",arr=M[k];
@@ -866,7 +866,7 @@
     card.style.border = '2px solid var(--terra)';
     card.innerHTML =
       '<h3>🤎 أهلًا بيكي في ناني — ابدئي هنا</h3>' +
-      '<p class="sub">٣ خطوات صغيرة وتبقي ماشية بالنظام من النهاردة:</p>' +
+      '<p class="sub">3 خطوات صغيرة وتبقي ماشية بالنظام من النهاردة:</p>' +
       '<ol class="pk-steps">' +
       '<li><b>اختاري قسمك</b><span>البيت ولا الولاد ولا ليكي — اللي محتاجاه دلوقتي فعلًا، ودوسي عليه يفتح على طول.</span>' +
       '<span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + packBtns + '</span></li>' +
@@ -1023,15 +1023,15 @@
   var started = false;
 
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function AR(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-  /* وقت عربي واضح: ٠٦:٣٠ صباحًا بدل 06:30 AM */
+  function AR(n){ return String(n); }
+  /* وقت عربي واضح: 06:30 صباحًا بدل 06:30 AM */
   function fmtTimeAr(hm){
     var m = String(hm||'').match(/^(\d{1,2}):(\d{2})/); if (!m) return AR(hm||'');
     var hh = +m[1], period = hh < 12 ? 'صباحًا' : 'مساءً';
     var h12 = hh % 12; if (h12 === 0) h12 = 12;
     return AR(('0'+h12).slice(-2) + ':' + m[2]) + ' ' + period;
   }
-  /* تاريخ عربي واضح: السبت ٢٧ ديسمبر ٢٠٢٦ بدل mm/dd/yyyy */
+  /* تاريخ عربي واضح: السبت 27 ديسمبر 2026 بدل mm/dd/yyyy */
   function fmtDateAr(ymdStr){
     var m = String(ymdStr||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return '';
     var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -1104,7 +1104,7 @@
     }
     if (owned('clean') && D.clean && D.clean.CLEAN_WEEK && D.clean.CLEAN_WEEK[di]){
       if (P && P.busyDay === di){
-        lines.push({pack:'clean', e:'🧹', html:'النهاردة <b>يومك الأزحم</b> — التنضيف التقيل متأجل، بس ١٠ دقايق الصبح وبالليل كفاية'});
+        lines.push({pack:'clean', e:'🧹', html:'النهاردة <b>يومك الأزحم</b> — التنضيف التقيل متأجل، بس 10 دقايق الصبح وبالليل كفاية'});
       } else {
         lines.push({pack:'clean', e:'🧹', html:'تنضيف النهاردة: <b>' + esc(D.clean.CLEAN_WEEK[di][0]) + '</b>'});
       }
@@ -1273,7 +1273,7 @@
   }
 
 
-  /* ---------- إصلاحات تجربة حقيقية (١٠ ديسمبر) ---------- */
+  /* ---------- إصلاحات تجربة حقيقية (10 ديسمبر) ---------- */
   function hmToMin(hm){ var p = String(hm||'').split(':'); return (+p[0]||0)*60 + (+p[1]||0); }
   function minToHM(m){ m = ((m % 1440) + 1440) % 1440; return fmtTimeAr(('0'+Math.floor(m/60)).slice(-2) + ':' + ('0'+(m%60)).slice(-2)); }
   function routineTimes(){
@@ -1362,7 +1362,7 @@
     document.querySelectorAll('.owner-badge').forEach(function(x){ x.remove(); });
     if (!P || !P.help || P.help === 'alone') return;
     var heavy = {maid:'على الشغالة', family:'على اللي بيساعدك', kids:'مشتركة مع الولاد'}[P.help];
-    var daily = {maid:'عليكي — ١٠ دقايق', family:'عليكي — ١٠ دقايق', kids:'عليكي'}[P.help];
+    var daily = {maid:'عليكي — 10 دقايق', family:'عليكي — 10 دقايق', kids:'عليكي'}[P.help];
     function badge(item, text){
       var t = item.querySelector('.t'); if (!t) return;
       var b = document.createElement('span'); b.className = 'owner-badge'; b.textContent = text;
@@ -1531,10 +1531,10 @@
     }
     closeQuiz(); applyProfile();
   }
-  /* الأسئلة المعتمدة: كل سؤال مربوط بتغيير فعلي، والتدفق الأول ٥–٦ بالكتير حسب الباقات */
+  /* الأسئلة المعتمدة: كل سؤال مربوط بتغيير فعلي، والتدفق الأول 5–6 بالكتير حسب الباقات */
   function quizSteps(editing){
     if (!editing){
-      /* أول ٣ دقايق: ٣ أسئلة بس وبعدها «ده أسبوعك» — الباقي اختياري بعدين */
+      /* أول 3 دقايق: 3 أسئلة بس وبعدها «ده أسبوعك» — الباقي اختياري بعدين */
       var first = (draft.momName && draft.momName.trim()) ? [] : ['mom'];
       if (owned('study') || owned('exams')) first.push('kids');
       if (owned('exams')) first.push('exams');
@@ -1612,11 +1612,11 @@
       chips('cook', [['daily','كل يوم'],['weekly','مرة في الأسبوع وأجهّز'],['mix','على حسب الأسبوع']], draft.cook);
     if (key === 'help') return '<h3>🤝 مين بيساعدك في البيت؟</h3><p class="qz-sub">منه يتوزع التنضيف — ما تشيليش كله لوحدك.</p>' +
       chips('help', [['alone','لوحدي'],['maid','فيه شغالة'],['family','أهلي بيساعدوا'],['kids','الولاد بيشاركوا']], draft.help);
-    if (key === 'exams') return '<h3>📝 امتحاناتهم إمتى؟</h3><p class="qz-sub">منه تتبني خطة الـ١٤ يوم ويظهر العدّاد في ملخصك. لو لسه مش معروف، تخطي.</p>' +
+    if (key === 'exams') return '<h3>📝 امتحاناتهم إمتى؟</h3><p class="qz-sub">منه تتبني خطة الـ14 يوم ويظهر العدّاد في ملخصك. لو لسه مش معروف، تخطي.</p>' +
       '<div class="qz-row"><label>أول امتحان</label>' + dateSel(draft.examDate||'') + '</div>' +
       '<p class="qz-sub" id="q-exam-ar" style="margin:2px 0 8px">' + (draft.examDate ? 'أول امتحان: ' + fmtDateAr(draft.examDate) : '') + '</p>';
     if (key === 'budget') return '<h3>💰 ميزانية البيت في حدود كام؟</h3><p class="qz-sub">رقم تقريبي شهري — منه تبدأ صفحة الميزانية جاهزة مش فاضية.</p>' +
-      chips('budget', [['8000','حوالي ٨ آلاف'],['12000','حوالي ١٢ ألف'],['18000','حوالي ١٨ ألف'],['25000','٢٥ ألف أو أكتر']], draft.budgetRange);
+      chips('budget', [['8000','حوالي 8 آلاف'],['12000','حوالي 12 ألف'],['18000','حوالي 18 ألف'],['25000','25 ألف أو أكتر']], draft.budgetRange);
     if (key === 'work') return '<h3>💼 شغلك دوام ثابت ولا مرن؟</h3><p class="qz-sub">منه تتوزع المهام على اليوم حوالين شغلك.</p>' +
       chips('worktype', [['fixed','دوام ثابت'],['flex','مرن / من البيت'],['none','البيت شغلي']], draft.workType) +
       (draft.workType === 'fixed'
@@ -1638,7 +1638,7 @@
       examLine = '<div class="ts-line" style="cursor:default"><span class="e">📝</span><span>عدّاد الامتحانات شغال: أول امتحان ' + fmtDateAr(draft.examDate) + (d >= 0 ? ' — فاضل <b>' + AR(d) + (d===1?' يوم':d===2?' يومين':' أيام') + '</b>' : '') + '</span></div>';
     }
     return '<h3>🌸 ده أسبوعك يا ' + esc((draft && draft.momName && draft.momName.trim()) || S.name || 'قمر') + '</h3>' +
-      '<p class="qz-sub">اتصاغ على إجاباتك' + (kids.length ? ' — ' + kids.map(function(k){ return '<b>' + esc(k.name.trim()) + '</b> (' + stageName(k.stage || 'prim') + ')'; }).join(' و') + ' كل واحد له بلانره في الأسبوع الدراسي' : '') + '. أول أسبوع ٣ خطوات صغيرة بس — دي بداية النهاردة:</p>' +
+      '<p class="qz-sub">اتصاغ على إجاباتك' + (kids.length ? ' — ' + kids.map(function(k){ return '<b>' + esc(k.name.trim()) + '</b> (' + stageName(k.stage || 'prim') + ')'; }).join(' و') + ' كل واحد له بلانره في الأسبوع الدراسي' : '') + '. أول أسبوع 3 خطوات صغيرة بس — دي بداية النهاردة:</p>' +
       examLine +
       lines.map(function(l){ return '<div class="ts-line" style="cursor:default"><span class="e">' + l.e + '</span><span>' + l.html + '</span></div>'; }).join('') +
       '<p class="qz-sub" style="margin-top:12px">باقي البيانات اختيارية — كمّليها وقت ما تحبي من كارت «كملي بياناتك» في الرئيسية أو «بياناتي وولادي» في قسم ليكي.</p>';
@@ -1857,7 +1857,7 @@
 </script>
 
 <script>
-/* ====== موجة ١١ ديسمبر ٢٠٢٦: تقرير الأسبوع + عادات الأم + مخزون البيت ======
+/* ====== موجة 11 ديسمبر 2026: تقرير الأسبوع + عادات الأم + مخزون البيت ======
    أدوات عامة لكل العميلات (مش محتوى باقات). كل كارت في try/catch لوحده.
    التخزين: مفتاح naniWaveV1 + مرآة داخل naniAppV1 (لأن save() في التطبيق
    بيكتب S من الذاكرة ويمسح أي مفتاح خارجي — المفتاح المستقل هو الضمان). */
@@ -1872,7 +1872,7 @@
          localStorage.setItem('naniAppV1',JSON.stringify(s)); }catch(e){}
   }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function AR(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function AR(n){ return String(n); }
   function ymd(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function appS(){ try{ return JSON.parse(localStorage.getItem('naniAppV1')||'{}'); }catch(e){ return {}; } }
   function last7(){ var out=[]; for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); out.push(ymd(d)); } return out; }
@@ -1938,10 +1938,10 @@
   function fillReport(card){
     var st=weekStats();
     var habits=W.habits.map(function(h){
-      return '<p class="sub">'+esc(h.name)+': <b>'+AR(habitWeek(h))+'</b> من ٧ أيام</p>'; }).join('');
+      return '<p class="sub">'+esc(h.name)+': <b>'+AR(habitWeek(h))+'</b> من 7 أيام</p>'; }).join('');
     card.innerHTML='<h3>📊 تقرير أسبوعك</h3>'+
-      '<p class="sub">مهام روتين خلصتيها آخر ٧ أيام: <b>'+AR(st.total)+'</b></p>'+
-      '<p class="sub">أيام نشيطة في الأسبوع: <b>'+AR(st.activeDays)+'</b> من ٧ · خطوات النهاردة: <b>'+AR(st.todayN)+'</b></p>'+
+      '<p class="sub">مهام روتين خلصتيها آخر 7 أيام: <b>'+AR(st.total)+'</b></p>'+
+      '<p class="sub">أيام نشيطة في الأسبوع: <b>'+AR(st.activeDays)+'</b> من 7 · خطوات النهاردة: <b>'+AR(st.todayN)+'</b></p>'+
       '<p class="sub">سلسلة أيامك المتتالية: <b>'+AR(st.streak)+'</b> 🔥</p>'+
       (habits||'<p class="sub">ضيفي عاداتك من كارت «ليكي انتي» وهتتعد هنا كل أسبوع.</p>');
   }
@@ -2050,7 +2050,7 @@
 </script>
 
 <script>
-/* ===== ناني — تنبيهات Web Push (١١ ديسمبر ٢٠٢٦) =====
+/* ===== ناني — تنبيهات Web Push (11 ديسمبر 2026) =====
    كارت تفعيل في الرئيسية. الاشتراك بيتحفظ عبر RPC بكود العميلة.
    المفتاح العام VAPID آمن في الكود؛ الخاص في أسرار Supabase بس. */
 (function(){
@@ -2112,8 +2112,8 @@
 
   function timeOptions(sel){
     return ['05:00','06:00','07:00','08:00','09:00'].map(function(t){
-      var h=+t.slice(0,2), label=(h===12?'١٢ ظهرًا':(h>12?(h-12):h)+' صباحًا');
-      var ar=String(label).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+      var h=+t.slice(0,2), label=(h===12?'12 ظهرًا':(h>12?(h-12):h)+' صباحًا');
+      var ar=String(label);
       return '<option value="'+t+'"'+(t===sel?' selected':'')+'>'+ar+'</option>';
     }).join('');
   }
@@ -2211,12 +2211,12 @@
       var tag = p.nodeName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return NodeFilter.FILTER_REJECT;
       if (p.id === 'code-val' || (p.closest && p.closest('#code-row'))) return NodeFilter.FILTER_REJECT;
-      return /[0-9]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      return /[٠-٩]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }});
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function(n){ n.nodeValue = n.nodeValue.replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); });
+    nodes.forEach(function(n){ n.nodeValue = n.nodeValue.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); });
     root.querySelectorAll('[placeholder]').forEach(function(el){
-      el.setAttribute('placeholder', el.getAttribute('placeholder').replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }));
+      el.setAttribute('placeholder', el.getAttribute('placeholder').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }));
     });
   }
   function run(){ try { arabize(document.querySelector('main')); arabize(document.getElementById('nani-quiz')); } catch(e){} }
@@ -2225,7 +2225,7 @@
 </script>
 
 <script>
-/* جولة انستينكت ٦: تايلات عاداتي/رمضان تشتغل فعليًا + فهرس صفحات طويلة + اختصارات أيام */
+/* جولة انستينكت 6: تايلات عاداتي/رمضان تشتغل فعليًا + فهرس صفحات طويلة + اختصارات أيام */
 (function(){
   function flash(el){ if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},1800); }
   function showView(id){ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+id);});
