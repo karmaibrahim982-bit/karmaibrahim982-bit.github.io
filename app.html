@@ -18,7 +18,7 @@
     <title>تطبيق ناني | NANI — نرتبها سوا</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
     <style>
       :root{
         --cream:#FAF3E7; --paper:#FFFDF8; --cream-deep:#F3E6CF;
@@ -207,7 +207,7 @@
     #nani-gate .gate-note{font-size:13px;opacity:.75;margin-top:12px}
   </style>
 <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#FAF3E7">
+    <meta name="theme-color" content="#FAF8F4">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2271,5 +2271,82 @@
     if(document.querySelector('#view-budget .page-index')||tries>240) clearInterval(iv); },500);
 })();
 </script>
+<style id="nani-calm">
+/* ===== ناني — شكل التطبيق الهادي (طبقة نهائية فوق الألوان القديمة) =====
+   خلفية أوف-وايت، كروت بيضاء، أخضر مريمية أساسي، وردي هادي ثانوي، خردل للتمييز فقط */
+:root{
+  --cream:#FAF8F4;--paper:#FFFFFF;--cream-deep:#F2EEE6;--line:#EAE3D8;
+  --choc:#3A2E27;--brown:#5A4A3F;--ink:#43362E;--muted:#7A6C61;
+  --olive:#7E9C82;--olive-deep:#4F7355;--terra:#4F7355;--terra-deep:#3F6046;
+  --rose:#D98FA0;--rose-soft:#FBEDEF;--rose-deep:#A64862;--mustard:#E3A72F;
+  --blush-grad:#FFFFFF;
+  --shadow:0 1px 2px rgba(60,45,35,.05),0 6px 18px rgba(60,45,35,.05);--radius:18px;
+}
+body{background:var(--cream)!important}
+h1,h2,h3,.display,.greet,.sec-title,.card h3,.pk-tile b,.chip,.btn,.newday-btn,.idea .nm,.pk-h,.pk-back{font-family:"Cairo","Rubik",sans-serif}
+.greet{font-size:24px;font-weight:800}
+.greet::after,.sec-title::after{content:none!important}
+#mom-card::before,#welcome-card::before,#week-report::before{content:none!important}
+.card{background:#fff;border:1px solid var(--line)!important;border-radius:18px;box-shadow:var(--shadow)}
+#mom-card,#welcome-card,#week-report,#push-card,#complete-card,#install-card{background:#fff!important;border:1px solid var(--line)!important;border-inline-start:4px solid var(--rose)!important;box-shadow:var(--shadow)}
+#install-card{border-inline-start-color:var(--mustard)!important}
+#mom-card h3,#welcome-card h3,#week-report h3,#week-report b{color:var(--choc)}
+#today-summary{background:#fff!important;border:1px solid var(--line)!important;border-inline-start:4px solid var(--mustard)!important}
+#cook-mode-card{border:1px solid var(--line)!important}
+#view-home .card:not(#do-now-card){box-shadow:var(--shadow);border-color:var(--line)}
+/* الكارت الأساسي: اعملي ده دلوقتي */
+#do-now-card{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-inline-start:5px solid var(--olive-deep)!important;box-shadow:0 8px 24px rgba(60,45,35,.08)!important}
+#do-now-card h3{color:var(--choc)!important}
+#do-now-card .ts-line{background:#F3F7F3!important;border:1px solid #D7E4D8!important;color:var(--ink)!important}
+#do-now-card .ts-line b{color:var(--olive-deep)!important}
+/* الأزرار */
+.btn-primary,#gate-enter,#nani-gate button,.ts-btn{background:var(--olive-deep)!important;color:#fff!important;box-shadow:none!important;border-color:transparent}
+.btn-primary:active,.ts-btn:active{filter:brightness(.94)}
+.btn-ghost,.ts-btn.ghost{background:#fff!important;color:var(--olive-deep)!important;border:1.5px solid var(--olive)!important}
+.newday-btn{border-color:var(--olive)}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--brown)}
+.chip.on{background:var(--olive-deep)!important;border-color:var(--olive-deep)!important;color:#fff!important}
+.pk-add{background:#fff;border:1.5px dashed var(--olive);color:var(--olive-deep)}
+.page-index button{background:#fff;border-color:var(--line)}
+/* القوائم والعلامات */
+.chk{background:#fff;border:1px solid var(--line);border-radius:14px}
+.chk input[type=checkbox],details.room .chk input[type=checkbox],.pk-ck input{accent-color:var(--olive-deep)}
+.chk.done{background:#F3F7F3}
+.progress{background:#EEE9E0}.progress i{background:var(--olive)}
+.hist-d.on i{background:var(--olive);border-color:var(--olive);color:#fff}.hist-d.today i{border-color:var(--rose-deep)}
+.badge{background:var(--olive-deep)}.badge.mustard{background:var(--mustard);color:#3A2E27}.badge.terra{background:var(--rose-deep)}
+/* رسائل ناني */
+.nani-msg{background:#FFF8E6;border:1px solid #F0E1B5;border-radius:14px}
+.nani-msg .nm-h{color:var(--rose-deep)}
+.nani-tip{background:var(--rose-soft);border:1px solid #F1D4DB;border-radius:14px}.nani-tip b{color:var(--rose-deep)}
+/* الأقسام والبطاقات الداخلية */
+.pk-tile{background:#fff!important;border:1px solid var(--line);border-radius:18px}
+.pk-tile.off{background:#F6F3EC!important;border-style:solid;opacity:.8}
+.pk-tile .e{filter:saturate(.55)}
+.idea,.pk-row,.pk-steps li,.pk-sumgrid div,details.room{border:1px solid var(--line);border-radius:14px;background:#fff}
+.pk-steps li::before,#nani-quiz .qz-dots i.on{background:var(--olive-deep)}
+.pk-days.soon{color:var(--rose-deep)}
+th{background:#F4F0E8}.tblwrap{border-color:var(--line)}
+tr.today-row td{background:#FFF6DD}
+.rt-time{background:#FFF6DD;border-color:#F0E1B5}
+.owner-badge{background:#EEF3EE;border-color:var(--olive);color:var(--olive-deep)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--olive);border-color:var(--olive)}
+.qz-chip.on{border-color:var(--olive-deep);background:#EEF3EE;color:var(--olive-deep)}
+/* التنقل السفلي */
+nav.bottom{background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(60,45,35,.05)}
+nav.bottom button{color:#85796E}
+nav.bottom button:not(.on) .ic{filter:grayscale(1) opacity(.7)}
+nav.bottom button.on{color:var(--olive-deep)}
+nav.bottom button.on .ic{transform:none}
+nav.bottom button.on::after{content:"";width:22px;height:3px;border-radius:3px;background:var(--olive-deep);margin-top:2px}
+/* البوابة */
+#nani-gate,#gate{background:var(--cream)!important}
+#nani-gate .gate-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px;box-shadow:var(--shadow)}
+#nani-gate .gate-logo,#nani-gate h2,#nani-gate p{color:var(--choc)}
+#nani-gate .gate-logo span{color:var(--olive-deep)}
+#nani-gate input{border:1.5px solid var(--line);background:#FAF8F4;color:var(--choc)}
+#nani-gate input:focus{border-color:var(--olive);outline:none}
+#nani-gate .gate-err{color:#B3261E}
+</style>
 </body>
 </html>
